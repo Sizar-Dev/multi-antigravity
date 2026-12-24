@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Multi-Antigravity</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23006fe0'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='6' y='6' width='8' height='8' rx='2'/%3E%3Crect x='18' y='6' width='8' height='8' rx='2'/%3E%3Crect x='6' y='18' width='8' height='8' rx='2'/%3E%3Crect x='18' y='18' width='8' height='8' rx='2'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/glass.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <script src="js/i18n.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/components.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="nav.skip_to_main">Skip to main content</a>
+
+  <div class="app-shell">
+    <aside class="app-sidebar" data-i18n-aria-label="nav.label" aria-label="Primary navigation">
+      <div class="sidebar-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="8" height="8" rx="2"></rect>
+            <rect x="13" y="3" width="8" height="8" rx="2"></rect>
+            <rect x="3" y="13" width="8" height="8" rx="2"></rect>
+            <rect x="13" y="13" width="8" height="8" rx="2"></rect>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <span class="brand-name" data-i18n="app.name">Multi-Antigravity</span>
+          <span class="brand-sub tabular" id="sidebar-version"></span>
+        </div>
+      </div>
+
+      <nav class="side-nav" id="side-nav" data-i18n-aria-label="nav.label" aria-label="Primary navigation"></nav>
+
+      <div class="sidebar-footer">
+        <div class="live-indicator" id="live-indicator" role="status" aria-live="polite">
+          <span class="status-dot" id="live-dot" aria-hidden="true"></span>
+          <span class="live-label" id="live-label"></span>
+        </div>
+        <button type="button" class="btn btn-ghost" id="btn-quit-sidebar" data-i18n-title="action.quit" title="Quit">
+          <svg class="icon icon-dir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span class="quit-label" data-i18n="action.quit">Quit</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="app-column">
+      <header class="app-header">
+        <div class="header-start">
+          <span class="header-app-name" data-i18n="app.name">Multi-Antigravity</span>
+          <span class="pill tabular" id="header-version-pill">v1.0.0</span>
+          <button type="button" class="pill pill-btn" id="header-compat-pill" data-i18n-title="compat.pill_tooltip" title="View compatibility details in Doctor">
+            <span class="status-dot" id="header-compat-dot" aria-hidden="true"></span>
+            <span class="compat-text-full" id="header-compat-full"></span>
+            <span class="compat-text-compact tabular" id="header-compat-compact"></span>
+          </button>
+        </div>
+
+        <div class="header-end">
+          <span class="status-dot mobile-only-live" id="live-dot-header" role="status" aria-live="polite" data-i18n-title="status.live_reconnecting" title="Reconnecting..."></span>
+          <div class="lang-switch" role="group" data-i18n-aria-label="nav.lang_label" aria-label="Language">
+            <button type="button" class="lang-btn" data-lang="en" lang="en" dir="ltr" aria-pressed="true">English</button>
+            <button type="button" class="lang-btn" data-lang="fr" lang="fr" dir="ltr" aria-pressed="false">Français</button>
+            <button type="button" class="lang-btn" data-lang="ar" lang="ar" dir="rtl" aria-pressed="false">العربية</button>
+          </div>
+          <button type="button" class="btn btn-icon" id="header-theme-btn" data-i18n-title="nav.theme_label" title="Theme"></button>
+          <button type="button" class="btn btn-ghost btn-icon-sm mobile-only-quit" id="btn-quit-header" data-i18n-title="action.quit" data-i18n-aria-label="action.quit" title="Quit" aria-label="Quit">
+            <svg class="icon icon-dir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="app-main" id="main-content" tabindex="-1">
+        <div class="panel empty-state" id="boot-loading">
+          <p class="empty-title" data-i18n="app.loading">Loading...</p>
+        </div>
+      </main>
+
+      <footer class="app-footer">
+        <span>
+          <span data-i18n="footer.created_by">Created by</span>
+          <a id="footer-author-link" href="https://github.com/Sizar-Dev" target="_blank" rel="noopener noreferrer">Sizar-Dev</a>
+        </span>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a id="footer-repo-link" href="https://github.com/Sizar-Dev/multi-antigravity" target="_blank" rel="noopener noreferrer" data-i18n="footer.repo">GitHub Repo</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a id="footer-guide-link" href="/guide.html" target="_blank" rel="noopener noreferrer" data-i18n="footer.guide">Guide</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <button type="button" class="footer-link-btn" id="footer-license-btn" data-i18n="footer.license">License</button>
+      </footer>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" id="bottom-nav" data-i18n-aria-label="nav.label" aria-label="Primary navigation"></nav>
+
+  <section class="job-tray" id="job-tray" hidden data-i18n-aria-label="jobs.tray_title" aria-label="Background Tasks"></section>
+
+  <div class="toast-region" id="toast-region" role="region" data-i18n-aria-label="nav.notifications" aria-label="Notifications"></div>
+  <div class="visually-hidden" id="sr-polite" aria-live="polite" aria-atomic="true"></div>
+  <div class="visually-hidden" id="sr-assertive" aria-live="assertive" aria-atomic="true"></div>
+
+  <div id="dialog-root"></div>
+</body>
+</html>

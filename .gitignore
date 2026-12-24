@@ -1,0 +1,65 @@
+# Multi-Antigravity — Ignore local data, backups, credentials, and machine-specific files
+
+# Local portable profile storage, browser app profile & backups (anchored to repo root — NEVER commit!)
+/data/
+/profiles/
+/backups/
+/Backups/
+/backup-*/
+/FAILED-backup-*/
+/pre-restore-safety-*/
+/Antigravity-Safety-Backups/
+/logs/
+/ui-profile/
+registry.json*
+registry.json.corrupt-*
+registry.json.moved-*
+settings.json
+/runtime.json
+*.log
+*.lnk
+*.zip
+*.tmp
+*.partial
+*.part
+*.lock
+*.pid
+
+# Auth, config secrets, session, and SQLite/protobuf artifacts (defense in depth)
+*.db*
+*.sqlite*
+*.pb*
+oauth_creds.json
+google_accounts.json
+config.json
+mcp_config.json
+antigravity-oauth-token*
+jetski-standalone-oauth-token*
+antigravity-unified-session
+credential-user-scope
+keyring-marker-*
+manifest.json
+RESTORE_GUIDE.md
+
+# Local Impeccable runtime state & third-party dev skill (keep PRODUCT.md / DESIGN.md / ROADMAP.md tracked)
+.impeccable/*
+.agent/
+.agents/
+
+# Staging / build / cache / local-only dev files
+/local-dev/
+github-ready/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+.ruff_cache/
+
+# OS / Editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

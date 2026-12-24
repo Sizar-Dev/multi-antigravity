@@ -1,0 +1,3484 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Multi-Antigravity — User Guide (EN / FR / AR)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23006fe0'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='6' y='6' width='8' height='8' rx='2'/%3E%3Crect x='18' y='6' width='8' height='8' rx='2'/%3E%3Crect x='6' y='18' width='8' height='8' rx='2'/%3E%3Crect x='18' y='18' width='8' height='8' rx='2'/%3E%3C/g%3E%3C/svg%3E">
+  <style>
+    /* =====================================================================
+       Multi-Antigravity Offline User Guide — Apple Liquid Glass (Read Mode)
+       Required Notice: Copyright (c) 2026 Sizar-Dev
+       Licensed under the PolyForm Noncommercial License 1.0.0.
+       Zero external fonts, images, scripts, or network requests.
+       ===================================================================== */
+
+    :root,
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg-canvas:        #0a0e16;
+      --bg-ambient-1:     rgba(10, 132, 255, 0.14);
+      --bg-ambient-2:     rgba(56, 189, 248, 0.08);
+      --glass-chrome:     rgba(19, 26, 39, 0.78);
+      --prose-surface:    rgba(24, 32, 47, 0.86);
+      --prose-subtle:     rgba(15, 22, 34, 0.62);
+      --glass-input:      rgba(10, 15, 25, 0.78);
+      --specular-border:  rgba(255, 255, 255, 0.12);
+      --specular-strong:  rgba(255, 255, 255, 0.22);
+      --hairline:         rgba(148, 163, 184, 0.16);
+
+      --text-primary:     #f5f7fb;
+      --text-secondary:   #b4c0d4;
+      --text-muted:       #8d9cb5;
+
+      --accent:           #006fe0;
+      --accent-hover:     #005ec4;
+      --accent-soft:      rgba(10, 132, 255, 0.15);
+      --accent-border:    rgba(105, 184, 255, 0.30);
+      --accent-text:      #69b8ff;
+
+      --ok:               #30d158;
+      --ok-tint:          rgba(48, 209, 88, 0.12);
+      --ok-border:        rgba(107, 230, 138, 0.28);
+      --ok-text:          #6be68a;
+
+      --warn:             #ffd60a;
+      --warn-tint:        rgba(255, 214, 10, 0.11);
+      --warn-border:      rgba(255, 227, 102, 0.30);
+      --warn-text:        #ffe366;
+
+      --danger:           #ff453a;
+      --danger-tint:      rgba(255, 69, 58, 0.12);
+      --danger-border:    rgba(255, 138, 130, 0.30);
+      --danger-text:      #ff8a82;
+
+      --code-bg:          rgba(8, 13, 22, 0.72);
+      --code-border:      rgba(148, 163, 184, 0.20);
+      --code-text:        #dce8f8;
+
+      --shadow-sheet:     0 14px 36px rgba(0, 0, 0, 0.34), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+      --shadow-chrome:    0 8px 28px rgba(0, 0, 0, 0.28);
+      --selection-bg:     rgba(10, 132, 255, 0.34);
+      --scrollbar-thumb:  rgba(148, 163, 184, 0.28);
+      --scrollbar-hover:  rgba(148, 163, 184, 0.44);
+
+      --sw-sky:           #0a84ff;
+      --sw-indigo:        #5e5ce6;
+      --sw-cyan:          #32ade6;
+      --sw-green:         #30d158;
+      --sw-amber:         #ffd60a;
+      --sw-orange:        #ff9f0a;
+      --sw-rose:          #ff375f;
+      --sw-graphite:      #8e8e93;
+    }
+
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg-canvas:        #eef2f7;
+      --bg-ambient-1:     rgba(0, 113, 227, 0.10);
+      --bg-ambient-2:     rgba(56, 189, 248, 0.08);
+      --glass-chrome:     rgba(255, 255, 255, 0.80);
+      --prose-surface:    rgba(255, 255, 255, 0.94);
+      --prose-subtle:     rgba(241, 245, 249, 0.88);
+      --glass-input:      rgba(241, 245, 249, 0.96);
+      --specular-border:  rgba(15, 23, 42, 0.10);
+      --specular-strong:  rgba(15, 23, 42, 0.18);
+      --hairline:         rgba(15, 23, 42, 0.09);
+
+      --text-primary:     #14181f;
+      --text-secondary:   #475467;
+      --text-muted:       #5c697d;
+
+      --accent:           #0071e3;
+      --accent-hover:     #0060c4;
+      --accent-soft:      rgba(0, 113, 227, 0.10);
+      --accent-border:    rgba(0, 91, 184, 0.24);
+      --accent-text:      #005bb8;
+
+      --ok:               #1f9d4c;
+      --ok-tint:          rgba(31, 157, 76, 0.09);
+      --ok-border:        rgba(20, 108, 52, 0.24);
+      --ok-text:          #146c34;
+
+      --warn:             #b25e00;
+      --warn-tint:        rgba(217, 119, 6, 0.10);
+      --warn-border:      rgba(138, 71, 0, 0.26);
+      --warn-text:        #8a4700;
+
+      --danger:           #d70015;
+      --danger-tint:      rgba(215, 0, 21, 0.08);
+      --danger-border:    rgba(163, 0, 16, 0.24);
+      --danger-text:      #a30010;
+
+      --code-bg:          #eef2f8;
+      --code-border:      rgba(15, 23, 42, 0.12);
+      --code-text:        #1d2939;
+
+      --shadow-sheet:     0 10px 28px rgba(15, 23, 42, 0.07), 0 1px 0 rgba(255, 255, 255, 0.90) inset;
+      --shadow-chrome:    0 6px 22px rgba(15, 23, 42, 0.07);
+      --selection-bg:     rgba(0, 113, 227, 0.22);
+      --scrollbar-thumb:  rgba(71, 84, 103, 0.26);
+      --scrollbar-hover:  rgba(71, 84, 103, 0.42);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html {
+        scroll-behavior: smooth;
+      }
+    }
+
+    body {
+      margin: 0;
+      min-block-size: 100vh;
+      font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-size: 0.96rem;
+      line-height: 1.62;
+      color: var(--text-primary);
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(64rem 40rem at 12% -6%, var(--bg-ambient-1), transparent 64%),
+        radial-gradient(56rem 36rem at 88% 4%, var(--bg-ambient-2), transparent 62%);
+      background-attachment: fixed;
+      overflow-x: clip;
+      caret-color: var(--accent);
+    }
+
+    [lang="ar"],
+    [dir="rtl"] body,
+    html[dir="rtl"] body {
+      font-family: "Segoe UI", "Tahoma", Arial, sans-serif;
+      line-height: 1.72;
+    }
+
+    [dir="rtl"],
+    [dir="rtl"] * {
+      letter-spacing: 0;
+    }
+
+    ::selection {
+      background: var(--selection-bg);
+      color: var(--text-primary);
+    }
+
+    ::-webkit-scrollbar {
+      inline-size: 10px;
+      block-size: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb);
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--scrollbar-hover);
+      background-clip: content-box;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    a {
+      color: var(--accent-text);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    a:hover {
+      opacity: 0.88;
+    }
+
+    bdi {
+      unicode-bidi: isolate;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .inline-code,
+    code,
+    pre {
+      font-family: "Cascadia Code", "Consolas", ui-monospace, monospace;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    pre {
+      text-align: start;
+    }
+
+    .inline-code {
+      display: inline-block;
+      max-inline-size: 100%;
+      vertical-align: baseline;
+      font-size: 0.87em;
+      padding-block: 0.09em;
+      padding-inline: 0.36em;
+      border-radius: 7px;
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      color: var(--code-text);
+      overflow-wrap: anywhere;
+    }
+
+    .skip-link {
+      position: fixed;
+      inset-block-start: -100px;
+      inset-inline-start: 16px;
+      z-index: 200;
+      padding-block: 10px;
+      padding-inline: 16px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .skip-link:focus {
+      inset-block-start: 12px;
+    }
+
+    /* Static Chrome ONLY gets backdrop-filter (local-dev/DESIGN.md §3) */
+    .topbar {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 100;
+      background: var(--glass-chrome);
+      border-block-end: 1px solid var(--specular-border);
+      box-shadow: var(--shadow-chrome);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+    }
+
+    .topbar-inner {
+      max-inline-size: 1280px;
+      margin-inline: auto;
+      padding-block: 12px;
+      padding-inline: clamp(14px, 3vw, 28px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+      min-inline-size: 0;
+    }
+
+    .brand-mark {
+      inline-size: 34px;
+      block-size: 34px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-text);
+    }
+
+    .brand-text {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-inline-size: 0;
+    }
+
+    .brand-name {
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .version-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding-block: 2px;
+      padding-inline: 8px;
+      border-radius: 999px;
+      background: var(--prose-subtle);
+      border: 1px solid var(--specular-border);
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .segmented {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--glass-input);
+      border: 1px solid var(--specular-border);
+      gap: 2px;
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding-block: 5px;
+      padding-inline: 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+                  color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 90ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .seg-btn:hover {
+      color: var(--text-primary);
+    }
+    .seg-btn:active {
+      transform: scale(0.97);
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .seg-btn-icon {
+      padding-inline: 9px;
+    }
+
+    .action-pill {
+      appearance: none;
+      border: 1px solid var(--specular-border);
+      background: var(--glass-input);
+      color: var(--text-primary);
+      font: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding-block: 7px;
+      padding-inline: 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 90ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .action-pill:hover {
+      border-color: var(--specular-strong);
+      background: var(--accent-soft);
+    }
+    .action-pill:active {
+      transform: scale(0.98);
+    }
+    .action-pill-primary {
+      background: var(--accent);
+      border-color: transparent;
+      color: #ffffff;
+    }
+    .action-pill-primary:hover {
+      background: var(--accent-hover);
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .icon {
+      inline-size: 18px;
+      block-size: 18px;
+      flex-shrink: 0;
+      display: block;
+    }
+    .icon-sm {
+      inline-size: 16px;
+      block-size: 16px;
+    }
+    .icon-lg {
+      inline-size: 20px;
+      block-size: 20px;
+    }
+
+    /* Main Responsive Shell */
+    .shell {
+      max-inline-size: 1280px;
+      margin-inline: auto;
+      padding-block: 24px 48px;
+      padding-inline: clamp(14px, 3vw, 28px);
+      display: grid;
+      grid-template-columns: 268px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Desktop Sticky TOC Sidebar (static chrome -> backdrop-filter allowed) */
+    .toc-sidebar {
+      position: sticky;
+      inset-block-start: 82px;
+      max-block-size: calc(100vh - 104px);
+      overflow-y: auto;
+      padding: 16px;
+      border-radius: 18px;
+      background: var(--glass-chrome);
+      border: 1px solid var(--specular-border);
+      box-shadow: var(--shadow-sheet);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+    }
+
+    .search-box {
+      position: relative;
+      margin-block-end: 14px;
+    }
+
+    .search-icon {
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-start: 11px;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      inline-size: 100%;
+      font: inherit;
+      font-size: 0.87rem;
+      color: var(--text-primary);
+      background: var(--glass-input);
+      border: 1px solid var(--specular-border);
+      border-radius: 12px;
+      padding-block: 9px;
+      padding-inline-start: 36px;
+      padding-inline-end: 34px;
+    }
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+    .search-input:focus {
+      border-color: var(--accent);
+      outline: none;
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    .search-input::-webkit-search-cancel-button,
+    .search-input::-webkit-search-decoration {
+      -webkit-appearance: none;
+      appearance: none;
+      display: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-end: 6px;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+    }
+    .search-clear:hover {
+      color: var(--text-primary);
+      background: var(--accent-soft);
+    }
+    .search-clear[hidden] {
+      display: none;
+    }
+
+    .toc-heading {
+      margin-block: 0 8px;
+      margin-inline: 8px;
+      font-size: 0.78rem;
+      font-weight: 650;
+      color: var(--text-muted);
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding-block: 7px;
+      padding-inline: 10px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.87rem;
+      font-weight: 500;
+      line-height: 1.35;
+      border: 1px solid transparent;
+      transition: background-color 140ms cubic-bezier(0.22, 1, 0.36, 1),
+                  color 140ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toc-link:hover {
+      background: var(--prose-subtle);
+      color: var(--text-primary);
+    }
+
+    .toc-link[aria-current="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+
+    .toc-link.is-hidden {
+      display: none;
+    }
+
+    .search-status {
+      margin-block: 8px 0;
+      margin-inline: 6px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .search-status:empty {
+      margin-block: 0;
+    }
+
+    /* Main Column */
+    .main-col {
+      min-inline-size: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    #guide-main {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-inline-size: 0;
+    }
+
+    /* Hero Block (no backdrop-filter on scrolling prose) */
+    .hero {
+      padding: clamp(22px, 3vw, 32px);
+      border-radius: 22px;
+      background: var(--prose-surface);
+      border: 1px solid var(--specular-border);
+      box-shadow: var(--shadow-sheet);
+    }
+
+    .hero h1 {
+      margin-block: 0 12px;
+      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.025em;
+    }
+
+    [dir="rtl"] .hero h1 {
+      line-height: 1.4;
+      letter-spacing: 0;
+    }
+
+    .hero-lead {
+      margin-block: 0 18px;
+      max-inline-size: 68ch;
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-block-end: 18px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding-block: 4px;
+      padding-inline: 11px;
+      border-radius: 999px;
+      font-size: 0.81rem;
+      font-weight: 600;
+      background: var(--prose-subtle);
+      border: 1px solid var(--specular-border);
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chip-ok {
+      background: var(--ok-tint);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Mobile / Tablet Chip Bar (hidden on wide desktop) */
+    .mobile-toc-wrap {
+      display: none;
+    }
+
+    /* Guide Sections — clean prose sheet, ZERO backdrop-filter, ZERO nested cards */
+    .guide-section {
+      padding: clamp(20px, 2.8vw, 28px);
+      border-radius: 18px;
+      background: var(--prose-surface);
+      border: 1px solid var(--specular-border);
+      box-shadow: var(--shadow-sheet);
+      scroll-margin-block-start: 88px;
+    }
+
+    .guide-section.is-hidden {
+      display: none;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding-block-end: 14px;
+      margin-block-end: 18px;
+      border-block-end: 1px solid var(--hairline);
+    }
+
+    .section-icon {
+      inline-size: 36px;
+      block-size: 36px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-text);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.28rem;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      padding-block-start: 4px;
+    }
+
+    [dir="rtl"] .section-title {
+      line-height: 1.48;
+      letter-spacing: 0;
+    }
+
+    .prose {
+      max-inline-size: 70ch;
+    }
+
+    .prose p {
+      margin-block: 0 13px;
+      color: var(--text-primary);
+      max-inline-size: 68ch;
+      text-wrap: pretty;
+    }
+
+    .prose h3 {
+      margin-block: 22px 10px;
+      font-size: 1.02rem;
+      font-weight: 650;
+      color: var(--text-primary);
+    }
+
+    .prose ul,
+    .prose ol {
+      margin-block: 0 14px;
+      padding-inline-start: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .prose li {
+      color: var(--text-secondary);
+    }
+
+    .prose li strong {
+      color: var(--text-primary);
+      font-weight: 650;
+    }
+
+    /* Hairline Step List (no nested card borders) */
+    .step-list {
+      list-style: none;
+      margin-block: 14px 18px;
+      padding: 0;
+      border-block-start: 1px solid var(--hairline);
+    }
+
+    .step-item {
+      display: grid;
+      grid-template-columns: 30px minmax(0, 1fr);
+      gap: 12px;
+      padding-block: 12px;
+      border-block-end: 1px solid var(--hairline);
+      align-items: start;
+    }
+
+    .step-num {
+      inline-size: 28px;
+      block-size: 28px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-text);
+    }
+
+    .step-num-locked {
+      background: var(--warn-tint);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .step-body > strong {
+      display: block;
+      margin-block-end: 3px;
+      color: var(--text-primary);
+      font-size: 0.96rem;
+    }
+
+    .step-body > span {
+      display: block;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    /* Callouts — full subtle border + soft semantic tint + leading icon (NO one-sided bars) */
+    .callout {
+      margin-block: 16px;
+      padding-block: 12px;
+      padding-inline: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      max-inline-size: 70ch;
+    }
+
+    .callout-ok {
+      background: var(--ok-tint);
+      border-color: var(--ok-border);
+    }
+    .callout-warn {
+      background: var(--warn-tint);
+      border-color: var(--warn-border);
+    }
+    .callout-danger {
+      background: var(--danger-tint);
+      border-color: var(--danger-border);
+    }
+
+    .callout-icon {
+      margin-block-start: 2px;
+      color: var(--accent-text);
+    }
+    .callout-ok .callout-icon {
+      color: var(--ok-text);
+    }
+    .callout-warn .callout-icon {
+      color: var(--warn-text);
+    }
+    .callout-danger .callout-icon {
+      color: var(--danger-text);
+    }
+
+    .callout-body {
+      min-inline-size: 0;
+      font-size: 0.92rem;
+    }
+
+    .callout-title {
+      display: block;
+      font-weight: 650;
+      margin-block-end: 3px;
+      color: var(--text-primary);
+    }
+
+    .callout-text {
+      color: var(--text-primary);
+    }
+    .callout-warn .callout-title {
+      color: var(--warn-text);
+    }
+    .callout-danger .callout-title {
+      color: var(--danger-text);
+    }
+
+    /* Responsive Hairline Tables */
+    .table-wrap {
+      margin-block: 14px 18px;
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--hairline);
+      background: var(--prose-subtle);
+    }
+
+    table {
+      inline-size: 100%;
+      border-collapse: collapse;
+      text-align: start;
+      font-size: 0.9rem;
+    }
+
+    th,
+    td {
+      padding-block: 10px;
+      padding-inline: 13px;
+      border-block-end: 1px solid var(--hairline);
+      vertical-align: top;
+      text-align: start;
+    }
+
+    tr:last-child td {
+      border-block-end: none;
+    }
+
+    th {
+      font-size: 0.82rem;
+      font-weight: 650;
+      color: var(--text-secondary);
+      background: var(--glass-input);
+    }
+
+    td {
+      color: var(--text-secondary);
+    }
+
+    td strong {
+      color: var(--text-primary);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding-block: 2px;
+      padding-inline: 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 650;
+      border: 1px solid var(--specular-border);
+      background: var(--glass-input);
+      color: var(--text-secondary);
+    }
+    .badge-ok {
+      background: var(--ok-tint);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+    .badge-warn {
+      background: var(--warn-tint);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+    .badge-danger {
+      background: var(--danger-tint);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+    .badge-info {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+    }
+
+    /* Profile Identity Swatches Preview Strip */
+    .swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-block: 10px 14px;
+    }
+
+    .swatch-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding-block: 4px;
+      padding-inline: 10px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: var(--prose-subtle);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .swatch-dot {
+      inline-size: 10px;
+      block-size: 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .swatch-dot[data-swatch="sky"]      { background: var(--sw-sky); }
+    .swatch-dot[data-swatch="indigo"]   { background: var(--sw-indigo); }
+    .swatch-dot[data-swatch="cyan"]     { background: var(--sw-cyan); }
+    .swatch-dot[data-swatch="green"]    { background: var(--sw-green); }
+    .swatch-dot[data-swatch="amber"]    { background: var(--sw-amber); }
+    .swatch-dot[data-swatch="orange"]   { background: var(--sw-orange); }
+    .swatch-dot[data-swatch="rose"]     { background: var(--sw-rose); }
+    .swatch-dot[data-swatch="graphite"] { background: var(--sw-graphite); }
+
+    /* Expandable Disclosures (Technical Details & FAQ) */
+    .disclosure {
+      margin-block: 14px 0;
+      border-radius: 12px;
+      border: 1px solid var(--hairline);
+      background: var(--prose-subtle);
+      max-inline-size: 70ch;
+    }
+
+    .disclosure-summary {
+      list-style: none;
+      cursor: pointer;
+      padding-block: 11px;
+      padding-inline: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.93rem;
+      color: var(--text-primary);
+      border-radius: 12px;
+    }
+
+    .disclosure-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .disclosure-summary:hover {
+      background: var(--accent-soft);
+    }
+
+    .disclosure-chevron {
+      color: var(--text-muted);
+      transform: rotate(0deg);
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [dir="rtl"] .disclosure-chevron {
+      transform: rotate(180deg);
+    }
+
+    .disclosure[open] .disclosure-chevron {
+      transform: rotate(90deg);
+    }
+    [dir="rtl"] .disclosure[open] .disclosure-chevron {
+      transform: rotate(90deg);
+    }
+
+    .disclosure-content {
+      padding-block: 2px 14px;
+      padding-inline: 14px;
+      border-block-start: 1px solid var(--hairline);
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .disclosure-content p {
+      margin-block: 10px 8px;
+      color: var(--text-secondary);
+    }
+    .disclosure-content p:last-child,
+    .disclosure-content ul:last-child {
+      margin-block-end: 0;
+    }
+
+    .disclosure-content ul {
+      margin-block: 8px 10px;
+      padding-inline-start: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-inline-size: 70ch;
+    }
+
+    .faq-list .disclosure {
+      margin-block: 0;
+    }
+
+    .faq-list .disclosure.is-hidden {
+      display: none;
+    }
+
+    .notice-box {
+      margin-block: 14px;
+      padding-block: 12px;
+      padding-inline: 14px;
+      border-radius: 12px;
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      font-family: "Cascadia Code", "Consolas", ui-monospace, monospace;
+      font-size: 0.85rem;
+      color: var(--code-text);
+      overflow-x: auto;
+      max-inline-size: 70ch;
+    }
+
+    .link-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-block-start: 14px;
+    }
+
+    .section-foot {
+      margin-block-start: 18px;
+      padding-block-start: 12px;
+      border-block-start: 1px solid var(--hairline);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .back-top {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .back-top:hover {
+      color: var(--accent-text);
+    }
+
+    /* Empty Search State */
+    .empty-state {
+      padding: 28px;
+      border-radius: 18px;
+      background: var(--prose-surface);
+      border: 1px solid var(--specular-border);
+      text-align: center;
+    }
+    .empty-state[hidden] {
+      display: none;
+    }
+    .empty-state h3 {
+      margin-block: 0 6px;
+      font-size: 1.08rem;
+    }
+    .empty-state p {
+      margin-block: 0 14px;
+      color: var(--text-secondary);
+    }
+
+    /* Footer */
+    .footer {
+      margin-block-start: 8px;
+      padding-block: 18px;
+      padding-inline: 4px;
+      border-block-start: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1039px) {
+      .shell {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        padding-block-start: 16px;
+      }
+
+      .toc-sidebar {
+        display: none;
+      }
+
+      .mobile-toc-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        position: sticky;
+        inset-block-start: 76px;
+        z-index: 80;
+        padding: 12px;
+        border-radius: 16px;
+        background: var(--glass-chrome);
+        border: 1px solid var(--specular-border);
+        box-shadow: var(--shadow-chrome);
+        backdrop-filter: blur(22px) saturate(165%);
+        -webkit-backdrop-filter: blur(22px) saturate(165%);
+      }
+
+      .mobile-toc-wrap .search-box {
+        margin-block-end: 0;
+      }
+
+      .guide-section {
+        scroll-margin-block-start: 216px;
+      }
+
+      .mobile-toc-wrap .search-status {
+        margin-block: 0;
+        margin-inline: 4px;
+      }
+
+      .chip-nav {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        padding-block-end: 2px;
+        scrollbar-width: thin;
+      }
+
+      .chip-nav-link {
+        flex-shrink: 0;
+        text-decoration: none;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+        background: var(--glass-input);
+        border: 1px solid var(--specular-border);
+        border-radius: 999px;
+        padding-block: 5px;
+        padding-inline: 12px;
+      }
+
+      .chip-nav-link[aria-current="true"] {
+        background: var(--accent-soft);
+        border-color: var(--accent-border);
+        color: var(--accent-text);
+      }
+
+      .chip-nav-link.is-hidden {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner {
+        padding-block: 10px;
+      }
+      .seg-btn {
+        font-size: 0.78rem;
+        padding-inline: 9px;
+      }
+      .mobile-toc-wrap {
+        position: static;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: var(--prose-surface);
+      }
+      .guide-section {
+        scroll-margin-block-start: 120px;
+      }
+      .main-col,
+      #guide-main {
+        gap: 16px;
+      }
+    }
+
+    /* Reduced Transparency Fallback */
+    @supports not (backdrop-filter: blur(2px)) {
+      .topbar,
+      .toc-sidebar,
+      .mobile-toc-wrap {
+        background: #141c2b;
+      }
+      [data-theme="light"] .topbar,
+      [data-theme="light"] .toc-sidebar,
+      [data-theme="light"] .mobile-toc-wrap {
+        background: #ffffff;
+      }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .topbar,
+      .toc-sidebar,
+      .mobile-toc-wrap {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: #141c2b;
+      }
+      [data-theme="light"] .topbar,
+      [data-theme="light"] .toc-sidebar,
+      [data-theme="light"] .mobile-toc-wrap {
+        background: #ffffff;
+      }
+      .hero,
+      .guide-section {
+        background: #18202f;
+      }
+      [data-theme="light"] .hero,
+      [data-theme="light"] .guide-section {
+        background: #ffffff;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-name: none !important;
+        animation-duration: 0ms !important;
+        transition-property: opacity, background-color, border-color, color !important;
+        transition-duration: 120ms !important;
+      }
+    }
+
+    /* Print-Friendly Styles */
+    @page {
+      size: auto;
+      margin: 14mm 14mm 16mm;
+    }
+
+    @media print {
+      :root,
+      [data-theme="dark"],
+      [data-theme="light"] {
+        color-scheme: light;
+        --bg-canvas: #ffffff;
+        --prose-surface: #ffffff;
+        --prose-subtle: #f8fafc;
+        --glass-input: #f1f5f9;
+        --text-primary: #111827;
+        --text-secondary: #374151;
+        --text-muted: #4b5563;
+        --specular-border: #cbd5e1;
+        --hairline: #cbd5e1;
+        --accent-text: #005bb8;
+        --accent-soft: #eff6ff;
+        --accent-border: #bfdbfe;
+        --ok-text: #146c34;
+        --ok-tint: #ecfdf5;
+        --ok-border: #a7f3d0;
+        --warn-text: #8a4700;
+        --warn-tint: #fffbeb;
+        --warn-border: #fde68a;
+        --danger-text: #a30010;
+        --danger-tint: #fef2f2;
+        --danger-border: #fecaca;
+        --code-bg: #f3f4f6;
+        --code-border: #d1d5db;
+        --code-text: #111827;
+      }
+
+      html,
+      body {
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #111827;
+      }
+
+      body {
+        font-size: 9.5pt;
+        line-height: 1.45;
+      }
+
+      [lang="ar"],
+      [dir="rtl"] body,
+      html[dir="rtl"] body {
+        line-height: 1.56;
+      }
+
+      .topbar,
+      .toc-sidebar,
+      .mobile-toc-wrap,
+      .hero-actions,
+      .section-foot,
+      .skip-link,
+      .empty-state {
+        display: none !important;
+      }
+
+      .shell,
+      .main-col,
+      #guide-main,
+      .faq-list,
+      .prose ul,
+      .prose ol,
+      .disclosure-content ul {
+        display: block !important;
+      }
+
+      .shell {
+        max-inline-size: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .hero {
+        border: none;
+        border-block-end: 1.5pt solid #cbd5e1;
+        border-radius: 0;
+        padding: 0 0 12pt;
+        margin-block-end: 10pt;
+        box-shadow: none;
+        background: transparent;
+        break-inside: auto;
+        page-break-inside: auto;
+      }
+
+      .hero h1 {
+        font-size: 16pt;
+        margin-block: 0 6pt;
+      }
+
+      .hero-lead {
+        max-inline-size: none;
+        margin-block: 0 10pt;
+        font-size: 9.8pt;
+      }
+
+      .meta-chips {
+        margin-block-end: 0;
+      }
+
+      .guide-section {
+        border: none;
+        border-block-start: 1pt solid #cbd5e1;
+        border-radius: 0;
+        padding: 12pt 0 6pt;
+        margin-block: 0 10pt;
+        box-shadow: none;
+        background: transparent;
+        break-inside: auto;
+        page-break-inside: auto;
+      }
+
+      #guide-main > .guide-section:first-child {
+        border-block-start: none;
+        padding-block-start: 4pt;
+      }
+
+      .guide-section.is-hidden,
+      .faq-list .disclosure.is-hidden {
+        display: block !important;
+      }
+
+      .section-header,
+      h1,
+      h2,
+      h3,
+      .callout-title,
+      .disclosure-summary {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      .callout,
+      .step-item,
+      tr,
+      .notice-box,
+      pre,
+      .swatch-row,
+      .meta-chips,
+      .disclosure-summary {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .section-header {
+        padding-block-end: 6pt;
+        margin-block-end: 8pt;
+      }
+
+      .section-icon {
+        inline-size: 28px;
+        block-size: 28px;
+        border-radius: 7px;
+      }
+
+      .section-icon .icon {
+        inline-size: 15px;
+        block-size: 15px;
+      }
+
+      .section-title {
+        font-size: 12pt;
+        padding-block-start: 2px;
+      }
+
+      .prose,
+      .callout,
+      .disclosure,
+      .notice-box,
+      .faq-list {
+        max-inline-size: none;
+      }
+
+      .prose p {
+        margin-block: 0 7pt;
+        max-inline-size: none;
+      }
+
+      .prose h3 {
+        margin-block: 10pt 5pt;
+        font-size: 10pt;
+      }
+
+      .prose ul,
+      .prose ol {
+        margin-block: 0 8pt;
+      }
+
+      .prose li,
+      .disclosure-content li {
+        margin-block-end: 3.5pt;
+      }
+
+      .step-list {
+        margin-block: 8pt 10pt;
+      }
+
+      .step-item {
+        padding-block: 7pt;
+        gap: 9pt;
+      }
+
+      .callout {
+        margin-block: 8pt;
+        padding-block: 7pt;
+        padding-inline: 10pt;
+        border-radius: 4pt;
+      }
+
+      .table-wrap {
+        overflow: visible;
+        border-radius: 4pt;
+        margin-block: 8pt 10pt;
+      }
+
+      table {
+        font-size: 8.5pt;
+      }
+
+      thead {
+        display: table-header-group;
+      }
+
+      th,
+      td {
+        padding-block: 5pt;
+        padding-inline: 7pt;
+      }
+
+      .disclosure {
+        border-radius: 4pt;
+        margin-block: 6pt;
+        background: #f8fafc;
+        border: 1px solid #d1d5db;
+      }
+
+      .faq-list .disclosure {
+        margin-block: 0 6pt;
+      }
+
+      .disclosure-summary {
+        display: block;
+        padding-block: 6pt;
+        padding-inline: 9pt;
+        border-radius: 4pt;
+        font-size: 9.2pt;
+      }
+
+      .disclosure-content {
+        padding-block: 2pt 8pt;
+        padding-inline: 9pt;
+        font-size: 9pt;
+      }
+
+      .disclosure-chevron {
+        display: none !important;
+      }
+
+      .inline-code {
+        border-radius: 3pt;
+        padding-block: 0.05em;
+        padding-inline: 0.28em;
+      }
+
+      .notice-box {
+        margin-block: 8pt;
+        padding-block: 7pt;
+        padding-inline: 10pt;
+        border-radius: 4pt;
+        overflow: visible;
+        white-space: pre-wrap;
+      }
+
+      .link-row {
+        margin-block-start: 8pt;
+        gap: 6pt;
+      }
+
+      .footer {
+        margin-block-start: 10pt;
+        padding-block: 10pt 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      a::after {
+        content: "";
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#guide-main" id="skip-link">Skip to guide content</a>
+
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" id="brand-link">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="11" height="11" rx="3"></rect>
+            <rect x="10" y="9" width="11" height="11" rx="3"></rect>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name"><bdi dir="ltr">Multi-Antigravity</bdi></span>
+          <span class="version-pill"><bdi dir="ltr">v1.0.0</bdi></span>
+        </span>
+      </a>
+
+      <div class="topbar-controls">
+        <div class="segmented" role="group" id="lang-group" aria-label="Language">
+          <button type="button" class="seg-btn" data-lang="en" lang="en" dir="ltr" aria-pressed="true">English</button>
+          <button type="button" class="seg-btn" data-lang="fr" lang="fr" dir="ltr" aria-pressed="false">Français</button>
+          <button type="button" class="seg-btn" data-lang="ar" lang="ar" dir="rtl" aria-pressed="false">العربية</button>
+        </div>
+
+        <div class="segmented" role="group" id="theme-group" aria-label="Theme">
+          <button type="button" class="seg-btn seg-btn-icon" data-theme-choice="dark" aria-pressed="true" title="Dark">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+            </svg>
+          </button>
+          <button type="button" class="seg-btn seg-btn-icon" data-theme-choice="light" aria-pressed="false" title="Light">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+            </svg>
+          </button>
+          <button type="button" class="seg-btn seg-btn-icon" data-theme-choice="system" aria-pressed="false" title="System">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+              <path d="M8 20h8M12 16v4"></path>
+            </svg>
+          </button>
+        </div>
+
+        <button type="button" class="action-pill" id="print-btn">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9V3h12v6"></path>
+            <rect x="6" y="14" width="12" height="7" rx="1"></rect>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          </svg>
+          <span id="print-label">Print</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell" id="top">
+    <aside class="toc-sidebar" id="toc-sidebar" aria-label="Table of contents">
+      <div class="search-box">
+        <svg class="icon icon-sm search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <input type="search" class="search-input" id="search-desktop" autocomplete="off" spellcheck="false" aria-label="Search guide" aria-describedby="search-status" placeholder="Search guide...">
+        <button type="button" class="search-clear" id="clear-desktop" hidden aria-label="Clear search">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <p class="toc-heading" id="toc-heading">Contents</p>
+      <nav id="toc-nav-desktop" aria-label="Guide sections">
+        <ul class="toc-list" id="toc-list"></ul>
+      </nav>
+      <p class="search-status" id="search-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    </aside>
+
+    <div class="main-col">
+      <div class="mobile-toc-wrap" id="mobile-toc-wrap" role="region" aria-label="Quick navigation">
+        <div class="search-box">
+          <svg class="icon icon-sm search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <input type="search" class="search-input" id="search-mobile" autocomplete="off" spellcheck="false" aria-label="Search guide" aria-describedby="search-status-mobile" placeholder="Search guide...">
+          <button type="button" class="search-clear" id="clear-mobile" hidden aria-label="Clear search">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+        <p class="search-status" id="search-status-mobile" role="status" aria-live="polite" aria-atomic="true"></p>
+        <nav class="chip-nav" id="chip-nav" aria-label="Quick section links"></nav>
+      </div>
+
+      <section class="hero" id="hero-box"></section>
+
+      <main id="guide-main" tabindex="-1"></main>
+
+      <div class="empty-state" id="empty-state" hidden>
+        <h3 id="empty-title">No matching sections</h3>
+        <p id="empty-body">Try a shorter keyword or reset the search filter.</p>
+        <button type="button" class="action-pill" id="empty-reset">Reset search</button>
+      </div>
+
+      <footer class="footer" id="guide-footer" role="contentinfo"></footer>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="shell">
+      <section class="guide-section">
+        <h1 class="section-title">Multi-Antigravity Offline User Guide</h1>
+        <p>Enable JavaScript in your browser to render the interactive trilingual guide (English, Français, العربية).</p>
+        <p>Required Notice: Copyright (c) 2026 Sizar-Dev (https://github.com/Sizar-Dev) — PolyForm Noncommercial License 1.0.0.</p>
+      </section>
+    </div>
+  </noscript>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* Embedded trilingual guide content — 100% key parity across en / fr / ar.
+         Double-quoted strict JSON shape so automated parity validators can parse cleanly. */
+      const GUIDE_I18N = {
+        "en": {
+          "doc_title": "Multi-Antigravity — User Guide",
+          "skip": "Skip to guide content",
+          "nav_label": "Contents",
+          "aria_toc_sidebar": "Table of contents",
+          "aria_nav_desktop": "Guide sections",
+          "aria_mobile_quick_nav": "Quick navigation",
+          "aria_nav_mobile": "Quick section links",
+          "search_placeholder": "Search guide...",
+          "search_clear": "Clear search",
+          "search_count": "{count} section(s) shown",
+          "empty_title": "No matching sections",
+          "empty_body": "Try a simpler word (for example: backup, shortcut, Move, NTFS, or Chrome).",
+          "empty_reset": "Show all sections",
+          "print": "Print",
+          "back_top": "Back to top",
+          "lang_aria": "Language",
+          "theme_aria": "Appearance",
+          "theme_dark": "Dark",
+          "theme_light": "Light",
+          "theme_system": "System",
+          "hero_title": "Multi-Antigravity User Guide",
+          "hero_lead": "Run multiple Google Antigravity accounts side by side on Windows without cross-account sign-outs, and back up or transfer conversations safely — completely offline, with zero login secrets copied.",
+          "hero_chip_os": "Windows 10 / 11",
+          "hero_chip_ag": "Verified: Antigravity v2.43.1",
+          "hero_chip_offline": "100% Offline",
+          "hero_chip_langs": "EN · FR · AR",
+          "hero_cta_start": "Quick Start",
+          "hero_cta_faq": "Troubleshooting",
+          "toc_quick_start": "Quick Start",
+          "toc_isolation": "How Isolation Works",
+          "toc_profiles": "Profiles & Shortcuts",
+          "toc_storage": "Storage & Switching",
+          "toc_backups": "Backups & Restore",
+          "toc_transfer": "Safe Chat Transfer",
+          "toc_compat": "Compatibility Guard",
+          "toc_admin": "Admin Repair Helper",
+          "toc_reset_recovery": "Reset & Recovery",
+          "toc_faq": "Troubleshooting & FAQ",
+          "toc_license": "License & Credits",
+          "s1_title": "Quick Start",
+          "s1_p1": "Double-click `Run-Multi-Antigravity.bat` to open the control center. It runs as your normal Windows account (no Administrator prompt) and automatically finds a real Python `3.10+` installation while skipping empty Microsoft Store `WindowsApps` stubs.",
+          "s1_h_onboard": "First-run 3-step onboarding",
+          "s1_step1_t": "Choose language and appearance",
+          "s1_step1_b": "Pick **English**, **Français**, or **العربية** (instant live layout switch, including right-to-left mirroring) and choose **Dark**, **Light**, or **System** theme.",
+          "s1_step2_t": "Choose where profiles live",
+          "s1_step2_b": "Pick one of three equal options: **Beside This App (Portable)**, **Desktop Folder**, or **Custom Folder**. You can safely move or switch later inside **Settings & Storage**.",
+          "s1_step3_t": "Import existing profiles or start fresh",
+          "s1_step3_b": "If `%USERPROFILE%\\AntigravityProfiles` is detected, you can run a non-destructive **Import Existing**. Otherwise, create your first profile right away or jump straight to the dashboard.",
+          "s1_h_window": "App Window vs Browser Tab",
+          "s1_p2": "By default, `Multi-Antigravity` opens in a clean chromeless **App Window** using your already-installed Microsoft Edge or Google Chrome (`--app=` mode with an isolated browser profile under `%LOCALAPPDATA%\\Multi-Antigravity\\ui-profile`). Zero bundled browser weight is added. If you prefer your normal browser tabs, switch to **Browser Tab** inside **Settings & Storage**.",
+          "s1_callout_t": "Launching your first isolated profile",
+          "s1_callout_b": "Click **New Profile**, type a display name, pick a color dot and icon, then click **Launch**. Sign in inside the newly opened Antigravity window with your second Google account — your main account stays untouched. Use the generated shortcut inside `Desktop\\Antigravity Profiles\\` anytime to launch that profile directly without even opening the control center.",
+          "s2_title": "How Multi-Account Isolation Works",
+          "s2_p1": "Think of each profile as its own quiet desk on the same PC. Its settings, extensions (when set to **Separate Extensions**), conversation history, and login session stay inside that profile's own folder — so opening your personal account and work account at the same time will not sign either one out.",
+          "s2_callout_ok_t": "Zero reading or copying of secrets",
+          "s2_callout_ok_b": "`Multi-Antigravity` never reads, logs, exports, or copies your OAuth tokens, browser cookies, or Windows Credential Manager contents. Even **Clone** and **Back Up** strip authentication files by filename only.",
+          "s2_tech_sum": "Technical Details: Environment, Chrome Accounts & Auth",
+          "s2_tech_li1": "**Child-only environment variables:** Every launch clones `os.environ` only for the new Antigravity process. Your parent Windows shell and other apps are never modified.",
+          "s2_tech_li2": "**Real `LOCALAPPDATA` preserved:** Windows `SHGetKnownFolderPath` keeps your real OS `LOCALAPPDATA`, so when Chrome opens during Sign In, you see your real existing Google accounts instead of a blank browser.",
+          "s2_tech_li3": "**Keyring bypass flags:** Launches redirect `USERPROFILE`, `HOME`, `HOMEDRIVE`, `HOMEPATH`, and `APPDATA`, pass `--user-data-dir=<profile>\\AppData\\Roaming\\Antigravity` and `--extensions-dir=<profile>\\(.antigravity|.antigravity-ide)\\extensions`, clear `SSH_AUTH_SOCK`, `DISPLAY`, and `XAUTHORITY`, and inject `SSH_CONNECTION=\"127.0.0.1 50000 127.0.0.1 22\"` and/or `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1`.",
+          "s2_tech_li4": "**Three isolation modes:** **Standard Isolation (Recommended)** (`strict`) combines both `SSH_CONNECTION` and `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1`. **Compatibility Mode A (SSH)** (`ssh-only`) and **Compatibility Mode B (File Flag)** (`force-file-only`) remain available for testing future updates.",
+          "s2_tech_li5": "**Immutable profile IDs:** Folders are named with a permanent ID like `p-a1b2c3d4` (`^p-[0-9a-f]{8}$`), never the display name. That keeps Arabic, French accents, spaces, and manual renames 100% reliable.",
+          "s2_tech_li6": "**Optional integrated-terminal cleanup:** Enabling **Fix remote/SSH tool detection in integrated terminal** (`clear_ssh_in_terminal`) inside **Settings & Storage** merges `SSH_CONNECTION: null` into that profile's `terminal.integrated.env.windows` so tools like `git` or `ssh` inside Antigravity's terminal behave normally.",
+          "s2_note_t": "Honest note about `AntigravityHubAuthProvider`",
+          "s2_note_b": "`AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1` targets the CLI and `language_server` path. The desktop `AntigravityHubAuthProvider` component may still inspect keyring state independently. That is why **Standard Isolation (Recommended)** combines both `SSH_CONNECTION` and the file-storage flag.",
+          "s2_h_inspector": "Side-by-side Inspector (metadata only)",
+          "s2_p_inspector": "Open **Inspector** anytime to compare **Main Antigravity** against any profile: folder paths, active extensions mode and count, conversation database count, on-demand disk size, desktop shortcuts, injected environment variables, running PIDs, and auth-marker filenames or Credential Manager target names — never reading token contents.",
+          "s3_title": "Creating, Renaming, Cloning & Deleting Profiles",
+          "s3_h_create": "Single vs Batch Create",
+          "s3_p1": "Use **New Profile** for one account, or **Batch Create** to generate **1–50** isolated profiles at once with a shared prefix (for example `Client`). Upfront you only pick a **Display Name**, a **Color Dot**, an **Icon**, and a short **Label** (such as **Work**, **Personal**, or **Client A**).",
+          "s3_sw_sky": "Sky",
+          "s3_sw_indigo": "Indigo",
+          "s3_sw_cyan": "Cyan",
+          "s3_sw_green": "Green",
+          "s3_sw_amber": "Amber",
+          "s3_sw_orange": "Orange",
+          "s3_sw_rose": "Rose",
+          "s3_sw_graphite": "Graphite",
+          "s3_p2": "All technical settings live inside the collapsed **Advanced options** drawer: **Separate Extensions** vs **Share Main Extensions**, App Target (`Auto`, `Antigravity App`, or `Antigravity IDE`), and the Isolation Mode.",
+          "s3_h_shortcuts": "Rename-safe Desktop shortcuts",
+          "s3_li1": "**Always linked by ID:** Every `.lnk` shortcut inside `Desktop\\Antigravity Profiles\\` invokes `pythonw.exe` (or `pyw -3`) with `ag_cli.py --launch-id p-xxxxxxxx`. If you rename a profile or even rename the `.lnk` file itself on your Desktop, it still opens the exact right profile.",
+          "s3_li2": "**Safe filenames:** Reserved Windows names (`CON`, `PRN`, `AUX`, `NUL`, `COM1`–`COM9`, `LPT1`–`LPT9`) are sanitized automatically, and duplicate display names receive a short `(<last4>)` suffix.",
+          "s3_li3": "**OneDrive-aware Desktop:** Shortcut location is resolved through Windows `SHGetKnownFolderPath`, so redirected OneDrive Desktop folders are detected automatically. Click **Repair Shortcuts** anytime after moving the portable app folder.",
+          "s3_h_clone": "Clean Clone",
+          "s3_p3": "**Clone** duplicates a profile's layout, settings, and extensions while automatically stripping OAuth tokens, cookies, `credential-user-scope`, `keyring-marker-*`, `google_accounts.json`, and temporary caches so the copy always starts signed out and safe.",
+          "s3_h_delete": "Safe Delete (junction-safe)",
+          "s3_p4": "Deleting is blocked whenever that profile is **Running** or **Running (Admin)**. In the UI delete dialog, **Also delete profile files on disk** starts **unchecked for ALL profiles** (managed and external/imported); external or imported profiles also require **double confirmation** before removing files. When deleting files, `Multi-Antigravity` walks directories top-down iteratively and unlinks any NTFS junction (like shared extensions) with `rmdir` *before* entering it — your main extensions folder can never be wiped. Deleting also removes managed `--launch-id` shortcuts and any matching legacy `.lnk` shortcuts pointing to the deleted profile folder. Unlinked managed `p-*` folders removed with that checkbox unchecked can be re-linked or deleted later in **Settings & Storage → Unlinked & Leftover Folders** (also reachable via the **Leftover Folders** button next to **Batch Create** in **Profiles**, which stays visible until hidden inside that section and reappears automatically whenever a new leftover folder is detected).",
+          "s4_title": "Storage Modes & Safe Switching",
+          "s4_p1": "You always control where your profiles live. Pick one of three equal modes during onboarding or anytime later in **Settings & Storage**:",
+          "s4_th_mode": "Storage Mode",
+          "s4_th_path": "Profile Folder Path",
+          "s4_th_note": "Best For & Notes",
+          "s4_r1_m": "Beside This App (Portable)",
+          "s4_r1_n": "USB drives and self-contained folders. Move the whole folder together and run **Repair Shortcuts**.",
+          "s4_r2_m": "Desktop Folder",
+          "s4_r2_n": "Easy visibility. Data lives in `Desktop\\Multi-Antigravity-Data\\`, separate from the `Desktop\\Antigravity Profiles\\` shortcuts folder. OneDrive may sync large profile files if Desktop sync is on.",
+          "s4_r3_m": "Custom Folder",
+          "s4_r3_n": "Secondary SSDs such as `D:\\Multi-Antigravity\\`. Blocks drive roots (`C:\\`), `.gemini`, system folders, and UNC network paths.",
+          "s4_callout_t": "NTFS required for Share Main Extensions",
+          "s4_callout_b": "`Multi-Antigravity` checks the filesystem via `GetVolumeInformationW`. Shared extensions use admin-free NTFS junctions (`mklink /J`), so on `exFAT` or `FAT32` USB drives the option is disabled automatically and profiles use **Separate Extensions** instead.",
+          "s4_h_switch": "Safe Storage Switch wizard",
+          "s4_p2": "Switching storage locations is strictly blocked while any profile or background task is active. When safe, you choose one of four explicit strategies (never silently hiding old profiles):",
+          "s4_sw_li1": "**Move:** Transfers existing profiles to the new folder (checks free space ≥ `1.2x` first) and re-links junctions.",
+          "s4_sw_li2": "**Copy:** Duplicates profiles to the new folder while keeping the original copy intact as a fallback.",
+          "s4_sw_li3": "**Connect:** Opens an existing `registry.json` already stored inside the folder you selected.",
+          "s4_sw_li4": "**Fresh:** Leaves your old folder untouched and starts an empty profile list at the new location (recorded in `recent_roots` for quick return).",
+          "s4_p3": "The registry (`registry.json` v2) uses file locking, atomic same-folder temp replacement, and an automatic `registry.json.bak` backup. Orphan `p-*` folder recovery runs only when `registry.json` is missing or corrupt.",
+          "s5_title": "Backups, Verify & Restore",
+          "s5_p1": "Open **Backups & Transfer** and stay on the **Snapshots** tab to back up **Main**, a single **Profile**, or **All** (Main plus active profiles; empty profiles are skipped cleanly). The affected target (Main or Profile) must be **completely closed** before backing up, and multi-item backups check aggregate free disk space (`total * 1.2 + 512 MiB`) before writing.",
+          "s5_h_how": "How backups stay reliable",
+          "s5_li1": "**SQLite Online Backup API:** Databases are backed up consistently via `?mode=ro` → `.backup(pages=256)` → `PRAGMA quick_check`. If a database is locked, `Multi-Antigravity` copies `.db`, `-wal`, `-shm`, and `-journal` together and flags the snapshot `degraded` — it never silently saves a WAL-less copy.",
+          "s5_li2": "**SHA-256 `manifest.json` (`schema_version: 3`):** Stores file hashes, source kind, profile ID, and UTC timestamp (`YYYYMMDDTHHMMSSZ-<4hex>`). Snapshots stage inside `.partial` first; failed runs move to `FAILED-backup-*` and skip rotation.",
+          "s5_li3": "**What is excluded:** Login tokens, cookies, `credential-user-scope`, keyring markers, browser caches, lock files, and updaters are always skipped. Optional files `config/config.json` and `config/mcp_config.json` have an explicit toggle so you can exclude API secrets if desired.",
+          "s5_li4": "**Rotation & gentle reminders:** Rotation keeps the newest **7** healthy snapshots by default (safety rollbacks and failed folders never count). A dismissible amber badge reminds you after **7 / 14 / 30 days** or can be set to **Off** — purely a local metadata check with zero background scheduler.",
+          "s5_h_verify": "Full read-only Verify",
+          "s5_p2": "Click **Verify** on any snapshot to stream **1 MiB** SHA-256 hash checks across every file, run `PRAGMA quick_check` on every `.db`, run a read-only FTS5 `integrity-check`, parse `agyhub_summaries_proto.pb`, check for stray `-journal` files, and confirm no root database is missing.",
+          "s5_h_restore": "Restore (replace) with automatic rollback",
+          "s5_p3": "Restoring requires the target (Main or that Profile) to be **completely closed** — there is no force bypass. Before touching anything, `Multi-Antigravity` creates an automatic `pre-restore-safety-YYYYMMDDTHHMMSSZ-<4hex>` rollback copy, preserves fresh login credentials, `installation_id`, and any excluded `config.json` / `mcp_config.json`, cleans stale `-wal` / `-shm` / `-journal` sidecars, and warns if the Antigravity version differs.",
+          "s6_title": "Safe Chat Transfer",
+          "s6_p1": "Switch to **Transfer Chats** inside **Backups & Transfer** to copy or move individual conversations between **Main ↔ Profile** or **Profile ↔ Profile** (use the **Snapshots** tab to restore a saved snapshot). The picker loads **50 chats per page** with server-side search so even installs with thousands of chats stay responsive.",
+          "s6_h_labels": "Plain labels & automatic helper-chat bundling",
+          "s6_li1": "**Full chat:** Local conversation `.db` exists and can be copied or moved completely.",
+          "s6_li2": "**Title only (no local history):** Only a summary entry exists (no local `.db`). These rows are shown honestly and cannot be **Moved**.",
+          "s6_li3": "**Include helper chats (ON by default):** Recursively bundles linked sub-agent chats (`parent_conversation_id` ∪ `conversation_parents`) plus directly linked `battle_id` chains so transferred threads never lose context. Rows show badges such as **+3 linked**.",
+          "s6_li4": "**Already exists — skipped:** Matching conversation IDs already present in the target are never overwritten.",
+          "s6_p2": "Always review the **Dry-Run Preview** first. **Copy (Safe)** is the default, requires the target to be **completely closed**, and never deletes from the source. Optional **Move (Double Confirm)** requires **both** source and target to be completely closed (no force bypass), checks free space on both sides, warns clearly, requires double confirmation, and creates rollback safety backups on **both** source and target.",
+          "s6_h_phases": "4-phase atomic commit (and why Cancel locks in Phase 3)",
+          "s6_ph1_t": "Phase 1 — Safety backups (Cancel available)",
+          "s6_ph1_b": "Creates rollback safety snapshots on both target and source before modifying any data.",
+          "s6_ph2_t": "Phase 2 — Stage & commit target (Cancel available)",
+          "s6_ph2_b": "Copies selected databases, `brain`, annotations, summaries, and protobuf entries inside `.staging-<tx_id>` with cancel-aware SQLite backup (`pages=256`). Cancelling here rolls back cleanly.",
+          "s6_ph3_t": "Phase 3 — Commit source (Cancel locked)",
+          "s6_ph3_b": "For **Move**, transferred source artifacts shift into `.move-quarantine/<tx_id>/`. **Cancel is locked during Phase 3** so you can never end up with a half-deleted source or lost conversation.",
+          "s6_ph4_t": "Phase 4 — Final cleanup",
+          "s6_ph4_b": "Removes `.move-quarantine/<tx_id>/` only after Phase 3 completes cleanly and passes verification.",
+          "s6_tech_sum": "Technical Details: Media, URI Rewrite & Database Safety",
+          "s6_tech_li1": "**Referenced `media_cas/` blobs:** Optional toggle copies only the hash-addressed media files referenced by your selected chats — never copies the entire media store blindly, and never deletes shared blobs during **Move**.",
+          "s6_tech_li2": "**Cross-machine-only URI rewrite:** Rewrites `config/projects/*.json` and `workspace_uris` only when moving between different usernames or drives (for example restoring onto another PC). Same-machine **Main ↔ Profile** transfers leave your real project folder paths intact.",
+          "s6_tech_li3": "**Safe protobuf & FTS5 updates:** Updates `agyhub_summaries_proto.pb` losslessly via `.pb.tmp` validate + `os.replace`, checks FTS5 and column schema compatibility, and **never** calls `Antigravity-Database-Manager repair --summaries --all` (which wipes custom conversation titles).",
+          "s7_title": "Compatibility Guard & Updates",
+          "s7_p1": "Whenever `Multi-Antigravity` starts or runs a check, it inspects your installed `Antigravity.exe` / `Antigravity IDE.exe` version directly via Windows PE version info (`GetFileVersionInfoW`) and performs a fast, cached, read-only scan of `resources/bin/language_server.exe` isolation markers (plus `~/.gemini` and Credential Manager target names).",
+          "s7_th_state": "Status Badge",
+          "s7_th_meaning": "What It Means",
+          "s7_th_action": "Recommended Action",
+          "s7_r1_s": "Verified",
+          "s7_r1_m": "Matches baseline `v2.43.1` with all core and secondary isolation markers intact.",
+          "s7_r1_a": "Safe to launch and use normally.",
+          "s7_r2_s": "Newer — Test 1st",
+          "s7_r2_m": "Newer Antigravity version detected, all isolation markers still present.",
+          "s7_r2_a": "Test Sign In on 1 secondary profile before daily use.",
+          "s7_r3_s": "Changed — Caution",
+          "s7_r3_m": "Core markers exist, but a secondary marker, version string, or credential target changed.",
+          "s7_r3_a": "Check **Doctor & Help** and test 1 secondary profile first.",
+          "s7_r4_s": "Incompatible",
+          "s7_r4_m": "Core marker (`shouldBypassKeyring` or `SSH_CONNECTION`) or `language_server.exe` is missing.",
+          "s7_r4_a": "Stop before signing in — a pre-launch warning modal protects your session.",
+          "s7_r5_s": "AG Not Found",
+          "s7_r5_m": "Executable not detected at standard locations.",
+          "s7_r5_a": "Install Antigravity or pick a custom `.exe` path in **Settings & Storage**.",
+          "s7_r6_s": "Updater Running",
+          "s7_r6_m": "`antigravity-updater` process is active right now.",
+          "s7_r6_a": "Wait until updating finishes before launching, backing up, or transferring.",
+          "s7_p2": "Open **Doctor & Help** anytime to inspect exact marker status, read the `AntigravityHubAuthProvider` note, check the activity log, open this guide, or view license details. Good habit: before a major Antigravity update, take a quick backup of your main profile and test Sign In on one secondary profile first.",
+          "s7_cli_sum": "Technical Details: Command-Line Flags (`ag_cli.py`)",
+          "s7_cli_th_cmd": "Command",
+          "s7_cli_th_desc": "Purpose",
+          "s7_cli_r1_d": "List registered profiles (optional `--folder` override and JSON output).",
+          "s7_cli_r2_d": "Headless rename-safe shortcut launcher using immutable profile ID.",
+          "s7_cli_r3_d": "Run the read-only environment and isolation audit.",
+          "s7_cli_r4_d": "Inspect Antigravity PE version and `language_server.exe` markers.",
+          "s7_cli_r5_d": "Inspect and repair profile `.lnk` shortcuts after moving or renaming.",
+          "s7_cli_r6_d": "Discrete DACL permission-repair helper invoked by `Run-As-Admin.bat`.",
+          "s7_cli_note": "Passing `--folder <storage_root>` overrides the storage folder for that command without changing `data\\settings.json`.",
+          "s8_title": "Optional Admin Permission Repair",
+          "s8_callout_t": "Never run the app or Antigravity as Administrator",
+          "s8_callout_b": "`Multi-Antigravity`, Edge/Chrome `--app=`, and `Antigravity.exe` **always** run as your normal standard user. Running them elevated can lock your `data\\` folder with Admin-only permissions, break drag-and-drop (UIPI), elevate integrated terminals, and point Antigravity at the wrong `%USERPROFILE%`.",
+          "s8_p1": "Normal launching, isolation, NTFS junctions (`mklink /J`), Desktop shortcuts, backups, and chat transfers need **zero** Administrator rights.",
+          "s8_p2": "If an older tool or crash ever leaves `data\\` stuck with locked permissions, run the optional `Run-As-Admin.bat` helper (or trigger it from **Settings & Storage**). It captures your standard-user Windows SID *before* UAC elevation, launches a short-lived discrete `ag_cli.py --admin-repair --app-dir <dir> --target-user-sid <SID>` command to restore standard-user DACL access strictly on the `data\\` folder, and exits immediately.",
+          "sr_title": "Reset to First Run, Cache & Recovery",
+          "sr_p1": "`Multi-Antigravity` keeps its first-run state, registry, logs, and UI browser cache strictly in local files — zero Windows Registry entries and zero hidden cloud state.",
+          "sr_h_locations": "Where first-run state & cache live",
+          "sr_th_path": "Local Path",
+          "sr_th_stores": "What It Stores",
+          "sr_r1_s": "First-run flag `\"onboarding_done\"` (`true` / `false`), language, theme, chosen storage location, backup reminder, and preferences.",
+          "sr_r2_s": "Profile list when using **Beside This App (Portable)** storage (otherwise saved in `<Desktop>\\Multi-Antigravity-Data\\` or your custom folder).",
+          "sr_r3_s": "App manager activity log (`manager.log`).",
+          "sr_r4_s": "Isolated Edge/Chrome `--app=` browser window cache and UI preferences.",
+          "sr_r5_s": "Fallback server log (`server.log`) under `pythonw.exe` and shortcut launch log (`cli-launch.log`).",
+          "sr_h_inapp": "In-app reset (Settings & Storage → Reset & Clear Cache)",
+          "sr_p_inapp": "Open **Settings & Storage → Reset & Clear Cache** and pick one of three explicit options:",
+          "sr_inapp_li1": "**Re-run first-run wizard (keep settings & profiles):** Resets `\"onboarding_done\"` to `false` in `data\\settings.json` without erasing preferences or profiles.",
+          "sr_inapp_li2": "**Reset app settings & clear UI cache (keep profiles safe):** Resets `data\\settings.json` and clears `%LOCALAPPDATA%\\Multi-Antigravity\\ui-profile\\` while keeping `registry.json` and `profiles\\` intact.",
+          "sr_inapp_li3": "**Full app-state & logs reset (keep profiles safe):** Also clears `data\\logs\\` and `%LOCALAPPDATA%\\Multi-Antigravity\\logs\\`, without touching your `profiles\\` folders.",
+          "sr_p_window_mode": "**Window mode behavior:** In **App Window** (`--app=`) mode, `Multi-Antigravity` automatically closes the isolated UI browser window so `ui-profile\\` can be cleared cleanly. In normal **Browser Tab** mode, it leaves your regular Chrome/Edge windows and tabs open (close the app tab first if you want to clear `ui-profile\\` manually).",
+          "sr_h_manual": "Manual close-first fallback steps",
+          "sr_man1_t": "Close Multi-Antigravity completely",
+          "sr_man1_b": "Click **Quit** (or close the `--app=` window and wait a few seconds for the local server to exit).",
+          "sr_man2_t": "Edit or remove only app-state files",
+          "sr_man2_b": "To replay onboarding only, edit `data\\settings.json` and set `\"onboarding_done\": false`. To reset settings and UI cache, delete `data\\settings.json` and `%LOCALAPPDATA%\\Multi-Antigravity\\ui-profile\\`. To clear logs too, empty `data\\logs\\` and `%LOCALAPPDATA%\\Multi-Antigravity\\logs\\`.",
+          "sr_man3_t": "Relaunch normally",
+          "sr_man3_b": "Double-click `Run-Multi-Antigravity.bat`. Onboarding opens cleanly, and you can reconnect any Desktop or Custom storage folder via **Connect**.",
+          "sr_h_recovery": "Re-download & recovery expectations (honest guide)",
+          "sr_rec_th_case": "Scenario",
+          "sr_rec_th_outcome": "What Happens & How to Recover",
+          "sr_rec1_c": "Legacy `%USERPROFILE%\\AntigravityProfiles`",
+          "sr_rec1_o": "Auto-detected non-destructively during onboarding and on the dashboard via **Import Existing**. Original folders stay untouched.",
+          "sr_rec2_c": "Desktop or Custom storage folder",
+          "sr_rec2_o": "Survives deleting or replacing the app folder. Reconnect in **Settings & Storage → Switch Storage Folder → Connect**, then click **Repair Shortcuts**.",
+          "sr_rec3_c": "Portable `data\\` folder",
+          "sr_rec3_o": "**Lost if you delete the whole app folder.** Copy or back up `data\\profiles\\` and `data\\registry.json` before replacing the app directory.",
+          "sr_rec4_c": "Deleting `data\\settings.json` only",
+          "sr_rec4_o": "Reverts the active storage pointer to **Beside This App (Portable)** until you reconnect your Desktop or Custom folder via **Connect**. Profiles on disk remain safe.",
+          "sr_rec5_c": "Orphan `p-*` folder recovery",
+          "sr_rec5_o": "Runs **only** when `registry.json` is missing or corrupt (restores a valid `.bak` first, then scans `profiles\\p-*`). An intact `registry.json` is loaded as-is.",
+          "sr_h_delete_note": "Legacy vs new profile deletion & shortcut cleanup",
+          "sr_p_delete_note": "In the UI, the checkbox **Also delete profile files on disk** starts **unchecked for ALL profiles** (both managed and external/imported). Deleting an external or imported profile with file deletion checked requires **double confirmation**. Deleting a profile removes managed `--launch-id` shortcuts **and** matching legacy `.lnk` shortcuts pointing to the deleted profile folder.",
+          "sr_callout_t": "Never delete your profiles folder by mistake",
+          "sr_callout_b": "NEVER delete `profiles\\` (`data\\profiles\\`, `Desktop\\Multi-Antigravity-Data\\`, or your Custom storage folder) unless you explicitly intend to permanently remove those profiles.",
+          "s9_title": "Troubleshooting & FAQ",
+          "s9_q1": "Sign In still shows my old Antigravity account.",
+          "s9_a1": "First verify the profile was launched with **Standard Isolation (Recommended)** (`strict`) and check **Doctor & Help** to ensure Antigravity did not drop a core marker. Remember: seeing your real Google accounts inside the **Chrome** picker is intentional (real `LOCALAPPDATA` is preserved) — just pick the account you want for that profile. If the desktop app itself still recalls another session, check the `AntigravityHubAuthProvider` note in **Doctor & Help** and make sure no stray Antigravity window was left open.",
+          "s9_q2": "My Desktop shortcut stopped working after I moved the portable folder.",
+          "s9_a2": "Open `Multi-Antigravity` from its new folder and click **Repair Shortcuts** in **Settings & Storage** (or run `python ag_cli.py --repair-shortcuts`). Every `.lnk` keeps its immutable `--launch-id` and only its target path needs updating.",
+          "s9_q3": "A profile shows Running (Admin) and blocks Delete, Backup, or Transfer.",
+          "s9_a3": "An elevated Antigravity process cannot always expose its command line to a standard user, so `Multi-Antigravity` blocks destructive actions honestly rather than guessing. Close that Antigravity window normally (or close it from Task Manager) and wait a few seconds for live status to refresh.",
+          "s9_q4": "I see a warning that `antigravity-updater` is running.",
+          "s9_a4": "Antigravity is updating in the background. Wait for the update to finish so files and `language_server.exe` are not half-replaced while you launch profiles, create backups, or transfer chats.",
+          "s9_q5": "Backup or Transfer fails with a disk space error.",
+          "s9_a5": "To prevent corrupt partial writes, `Multi-Antigravity` requires free space ≥ `1.2x` the data size plus `512 MiB` safety buffer (and checks **both** source and destination during **Move** because dual safety backups are created). Free some space or pick a larger drive in **Settings & Storage**.",
+          "s9_q6": "Share Main Extensions is disabled on my USB drive.",
+          "s9_a6": "Shared extensions rely on NTFS directory junctions (`mklink /J`). Drives formatted as `exFAT` or `FAT32` do not support NTFS junctions, so the option is safely disabled. Use **Separate Extensions** on `exFAT`/`FAT32` drives, or move storage to an NTFS folder.",
+          "s9_q7": "`Run-Multi-Antigravity.bat` says Python was not found even though I typed python before.",
+          "s9_a7": "Windows ships a `0`-byte Microsoft Store shortcut stub inside `WindowsApps` that is not a real Python interpreter. `Run-Multi-Antigravity.bat` skips `WindowsApps` stubs automatically. Install Python `3.10+` from `python.org` and check **Add python.exe to PATH**.",
+          "s9_q8": "The Cancel button turned disabled during Move Phase 3.",
+          "s9_a8": "That is intentional safety protection. In **Phase 3**, your conversations are already safely committed in the target and the source artifacts are moving into `.move-quarantine/<tx_id>/`. Locking **Cancel** for those final moments prevents partial source deletion or mismatched indexes. Wait a moment for **Phase 4** to finish cleanly.",
+          "s9_q9": "What is the amber backup reminder badge and how do I change it?",
+          "s9_a9": "It is a gentle, dismissible reminder showing that a profile has not been backed up within your chosen interval (**7**, **14**, or **30** days). It runs purely when the UI checks local backup metadata — no background task or scheduler is ever installed. Dismiss it or set it to **Off** in **Settings & Storage**.",
+          "s9_q10": "Does `guide.html` work offline (`file://`) and via `/guide.html?lang=...`, and does it remember my preferences?",
+          "s9_a10": "Yes! Double-clicking `guide.html` directly opens it via `file://` with zero Python server and zero internet access. Opening it from the app serves `/guide.html?lang=en` (or `fr` / `ar`) with a per-request CSP nonce, and clicking a language button updates `?lang=` automatically so refreshing keeps your choice. Language and theme preferences are also saved in `localStorage` wrapped in `try/catch` — if a browser restricts `localStorage` on `file://`, the guide still works cleanly with defaults.",
+          "s10_title": "License & Credits",
+          "s10_p1": "`Multi-Antigravity` is **source-available, non-commercial** software licensed under the **PolyForm Noncommercial License 1.0.0**. It is **not** an OSI Open Source license: personal use, research, hobby projects, educational institutions, charities, and non-commercial organizations are permitted; commercial use requires separate permission from the author.",
+          "s10_notice": "Required Notice: Copyright (c) 2026 Sizar-Dev (https://github.com/Sizar-Dev)",
+          "s10_link_author": "Created by Sizar-Dev",
+          "s10_link_repo": "GitHub Repo",
+          "s10_link_license": "PolyForm Noncommercial 1.0.0",
+          "footer_created": "Created by",
+          "footer_repo": "GitHub Repo",
+          "footer_license": "License"
+        },
+        "fr": {
+          "doc_title": "Multi-Antigravity — Guide d'utilisation",
+          "skip": "Aller au contenu du guide",
+          "nav_label": "Sommaire",
+          "aria_toc_sidebar": "Table des matières",
+          "aria_nav_desktop": "Sections du guide",
+          "aria_mobile_quick_nav": "Navigation rapide",
+          "aria_nav_mobile": "Liens rapides vers les sections",
+          "search_placeholder": "Rechercher dans le guide...",
+          "search_clear": "Effacer la recherche",
+          "search_count": "{count} section(s) affichée(s)",
+          "empty_title": "Aucune section trouvée",
+          "empty_body": "Essayez un mot plus simple (par exemple\u00a0: sauvegarde, raccourci, Déplacer, NTFS ou Chrome).",
+          "empty_reset": "Afficher toutes les sections",
+          "print": "Imprimer",
+          "back_top": "Haut de page",
+          "lang_aria": "Langue",
+          "theme_aria": "Apparence",
+          "theme_dark": "Sombre",
+          "theme_light": "Clair",
+          "theme_system": "Système",
+          "hero_title": "Guide complet de Multi-Antigravity",
+          "hero_lead": "Utilisez plusieurs comptes Google Antigravity côte à côte sous Windows sans déconnexions croisées, et sauvegardez ou transférez vos conversations en toute sécurité — 100 % hors ligne et sans jamais copier vos identifiants.",
+          "hero_chip_os": "Windows 10 / 11",
+          "hero_chip_ag": "Vérifié\u00a0: Antigravity v2.43.1",
+          "hero_chip_offline": "100 % hors ligne",
+          "hero_chip_langs": "EN · FR · AR",
+          "hero_cta_start": "Démarrage rapide",
+          "hero_cta_faq": "Dépannage",
+          "toc_quick_start": "Démarrage rapide",
+          "toc_isolation": "Isolation des comptes",
+          "toc_profiles": "Profils & raccourcis",
+          "toc_storage": "Stockage & bascule",
+          "toc_backups": "Sauvegardes & restauration",
+          "toc_transfer": "Transfert de chats",
+          "toc_compat": "Garde de compatibilité",
+          "toc_admin": "Réparation Admin",
+          "toc_reset_recovery": "Réinitialisation",
+          "toc_faq": "Dépannage & FAQ",
+          "toc_license": "Licence & crédits",
+          "s1_title": "Démarrage rapide",
+          "s1_p1": "Double-cliquez sur `Run-Multi-Antigravity.bat` pour ouvrir le centre de contrôle. Il s'exécute avec votre compte Windows habituel (sans droits Administrateur) et détecte automatiquement un vrai Python `3.10+` en ignorant les raccourcis vides du Microsoft Store (`WindowsApps`).",
+          "s1_h_onboard": "Configuration initiale en 3 étapes",
+          "s1_step1_t": "Choisir la langue et le thème",
+          "s1_step1_b": "Sélectionnez **English**, **Français** ou **العربية** (bascule immédiate, avec mise en page de droite à gauche pour l'arabe) ainsi que le thème **Sombre**, **Clair** ou **Système**.",
+          "s1_step2_t": "Choisir l'emplacement des profils",
+          "s1_step2_b": "Trois choix égaux s'offrent à vous\u00a0: **Près de l'application**, **Dossier du Bureau** ou **Dossier personnalisé**. Vous pourrez en changer en toute sécurité dans **Paramètres**.",
+          "s1_step3_t": "Importer d'anciens profils ou démarrer",
+          "s1_step3_b": "Si `%USERPROFILE%\\AntigravityProfiles` existe, l'application propose un bouton **Importer** non destructif. Sinon, créez votre premier profil ou accédez directement au tableau de bord.",
+          "s1_h_window": "Fenêtre dédiée ou onglet de navigateur",
+          "s1_p2": "Par défaut, `Multi-Antigravity` s'ouvre dans une fenêtre épurée dédiée grâce à Microsoft Edge ou Google Chrome déjà installé (mode `--app=` avec un profil navigateur isolé dans `%LOCALAPPDATA%\\Multi-Antigravity\\ui-profile`), sans aucun navigateur supplémentaire à télécharger. Si vous préférez un onglet classique, changez ce mode dans **Paramètres**.",
+          "s1_callout_t": "Lancer votre premier profil isolé",
+          "s1_callout_b": "Cliquez sur **Nouveau profil**, indiquez un nom, choisissez une couleur et une icône, puis cliquez sur **Lancer**. Connectez-vous avec votre deuxième compte Google dans la nouvelle fenêtre\u00a0: votre compte principal reste intact. Le raccourci créé dans `Desktop\\Antigravity Profiles\\` permet ensuite d'ouvrir ce profil directement sans passer par l'interface.",
+          "s2_title": "Comment fonctionne l'isolation",
+          "s2_p1": "Imaginez chaque profil comme un bureau séparé sur le même PC. Ses réglages, ses extensions (avec **Extensions séparées**), ses conversations et sa session restent rangés dans son propre dossier\u00a0: ouvrir vos comptes personnel et professionnel ensemble ne déconnecte jamais l'un ni l'autre.",
+          "s2_callout_ok_t": "Aucune lecture ni copie de vos secrets",
+          "s2_callout_ok_b": "`Multi-Antigravity` ne lit, ne journalise, n'exporte et ne copie jamais vos jetons OAuth, cookies ou entrées du Gestionnaire d'informations d'identification Windows. Même **Dupliquer** et **Sauvegarder** excluent les fichiers d'authentification uniquement par leur nom.",
+          "s2_tech_sum": "Détails techniques\u00a0: environnement, comptes Chrome et authentification",
+          "s2_tech_li1": "**Variables locales au processus enfant\u00a0:** Chaque lancement copie `os.environ` uniquement pour la nouvelle fenêtre Antigravity. Votre terminal Windows et vos autres applications restent inchangés.",
+          "s2_tech_li2": "**Vrai `LOCALAPPDATA` conservé\u00a0:** Windows `SHGetKnownFolderPath` préserve votre véritable dossier `LOCALAPPDATA`, afin que Chrome affiche vos vrais comptes Google lors de la connexion.",
+          "s2_tech_li3": "**Contournement du trousseau\u00a0:** Le lanceur redirige `USERPROFILE`, `HOME`, `HOMEDRIVE`, `HOMEPATH` et `APPDATA`, passe `--user-data-dir=<profil>\\AppData\\Roaming\\Antigravity` et `--extensions-dir=<profil>\\(.antigravity|.antigravity-ide)\\extensions`, retire `SSH_AUTH_SOCK`, `DISPLAY` et `XAUTHORITY`, puis injecte `SSH_CONNECTION=\"127.0.0.1 50000 127.0.0.1 22\"` et/ou `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1`.",
+          "s2_tech_li4": "**Trois modes d'isolation\u00a0:** **Isolation standard (Recommandé)** (`strict`) combine `SSH_CONNECTION` et `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1`. **Mode compatibilité A (SSH)** (`ssh-only`) et **Mode compatibilité B (Fichier)** (`force-file-only`) servent aux tests en cas de future mise à jour.",
+          "s2_tech_li5": "**Identifiants immuables\u00a0:** Les dossiers utilisent un ID permanent tel que `p-a1b2c3d4` (`^p-[0-9a-f]{8}$`), jamais le nom affiché. Les accents français, l'arabe, les espaces et les renommages manuels fonctionnent sans casser quoi que ce soit.",
+          "s2_tech_li6": "**Nettoyage optionnel du terminal intégré\u00a0:** Activer **Corriger la détection SSH dans le terminal intégré** (`clear_ssh_in_terminal`) dans **Paramètres** ajoute `SSH_CONNECTION: null` dans `terminal.integrated.env.windows` pour que des outils comme `git` ou `ssh` dans le terminal d'Antigravity fonctionnent normalement.",
+          "s2_note_t": "Note transparente sur `AntigravityHubAuthProvider`",
+          "s2_note_b": "`AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1` cible le chemin CLI et `language_server`\u00a0; le composant bureau `AntigravityHubAuthProvider` peut encore consulter le trousseau séparément. C'est pourquoi **Isolation standard (Recommandé)** combine `SSH_CONNECTION` et ce drapeau fichier.",
+          "s2_h_inspector": "Inspecteur côte à côte (métadonnées uniquement)",
+          "s2_p_inspector": "Ouvrez **Inspecteur** à tout moment pour comparer **Antigravity principal** avec n'importe quel profil\u00a0: dossiers, mode et nombre d'extensions, nombre de conversations locales, taille sur demande, raccourcis du Bureau, variables d'environnement injectées, PID actifs et noms des marqueurs d'authentification ou entrées du Gestionnaire d'identifiants — sans jamais lire le contenu des jetons.",
+          "s3_title": "Créer, renommer, dupliquer et supprimer des profils",
+          "s3_h_create": "Profil unique ou création par lot",
+          "s3_p1": "Utilisez **Nouveau profil** pour un compte unique, ou **Création par lot** pour préparer **1 à 50** profils isolés d'un coup avec un préfixe commun (par exemple `Client`). À l'écran, vous choisissez simplement un nom, une pastille de couleur, une icône et une étiquette courte (**Travail**, **Perso**, **Client A**).",
+          "s3_sw_sky": "Ciel",
+          "s3_sw_indigo": "Indigo",
+          "s3_sw_cyan": "Cyan",
+          "s3_sw_green": "Vert",
+          "s3_sw_amber": "Ambre",
+          "s3_sw_orange": "Orange",
+          "s3_sw_rose": "Rose",
+          "s3_sw_graphite": "Graphite",
+          "s3_p2": "Les réglages avancés restent repliés dans **Options avancées**\u00a0: **Extensions séparées** ou **Partager les extensions**, cible (`Auto`, `Antigravity App`, `Antigravity IDE`) et mode d'isolation.",
+          "s3_h_shortcuts": "Raccourcis du Bureau résistants au renommage",
+          "s3_li1": "**Toujours liés par ID\u00a0:** Chaque raccourci `.lnk` dans `Desktop\\Antigravity Profiles\\` appelle `pythonw.exe` (ou `pyw -3`) avec `ag_cli.py --launch-id p-xxxxxxxx`. Renommer le profil — ou même le fichier `.lnk` sur le Bureau — ne casse jamais le lancement.",
+          "s3_li2": "**Noms de fichiers sûrs\u00a0:** Les noms Windows réservés (`CON`, `PRN`, `AUX`, `NUL`, `COM1`–`COM9`, `LPT1`–`LPT9`) sont filtrés automatiquement, et les noms en double reçoivent un suffixe des 4 derniers caractères de l'ID (par exemple `(c3d4)`).",
+          "s3_li3": "**Compatible OneDrive\u00a0:** Le dossier du Bureau est résolu via `SHGetKnownFolderPath`, même s'il est synchronisé avec OneDrive. Cliquez sur **Réparer les raccourcis** après avoir déplacé un dossier portable.",
+          "s3_h_clone": "Duplication propre",
+          "s3_p3": "**Dupliquer** copie l'agencement, les réglages et les extensions d'un profil tout en supprimant systématiquement les jetons OAuth, cookies, `credential-user-scope`, `keyring-marker-*`, `google_accounts.json` et caches temporaires\u00a0: la copie démarre toujours déconnectée.",
+          "s3_h_delete": "Suppression sécurisée (sans danger pour les jonctions)",
+          "s3_p4": "La suppression est bloquée si le profil est **Actif** ou **Actif (Admin)**. Dans la fenêtre de suppression, la case **Supprimer aussi les fichiers du profil sur le disque** est **décochée par défaut pour TOUS les profils** (gérés, externes ou importés)\u00a0; les profils externes ou importés exigent en plus une **double confirmation** avant d'effacer les fichiers. L'outil parcourt les dossiers du haut vers le bas et détache chaque jonction NTFS (comme les extensions partagées) avec `rmdir` *avant* d'y entrer\u00a0: vos extensions principales ne risquent jamais d'être effacées. La suppression retire aussi les raccourcis `--launch-id` gérés et les anciens raccourcis `.lnk` pointant vers le dossier du profil supprimé. Les dossiers gérés `p-*` déliés (case décochée lors de la suppression) peuvent ensuite être rattachés ou supprimés dans **Paramètres et stockage → Dossiers non liés et restants** (accessible aussi via le bouton **Dossiers restants** près de **Création par lot** dans **Profils**, qui reste affiché jusqu'à son masquage dans cette section et réapparaît automatiquement si un nouveau dossier restant est détecté).",
+          "s4_title": "Modes de stockage et changement sécurisé",
+          "s4_p1": "Vous choisissez librement où vivent vos profils, à l'installation comme plus tard dans **Paramètres**\u00a0:",
+          "s4_th_mode": "Mode de stockage",
+          "s4_th_path": "Emplacement des profils",
+          "s4_th_note": "Usage conseillé et remarques",
+          "s4_r1_m": "Près de l'application",
+          "s4_r1_n": "Clé USB ou dossier portable autonome. Déplacez tout le dossier puis cliquez sur **Réparer les raccourcis**.",
+          "s4_r2_m": "Dossier du Bureau",
+          "s4_r2_n": "Accès rapide. Les données sont placées dans `Desktop\\Multi-Antigravity-Data\\`, à part du dossier de raccourcis `Desktop\\Antigravity Profiles\\`. Attention\u00a0: OneDrive peut synchroniser de gros fichiers si le Bureau est sauvegardé.",
+          "s4_r3_m": "Dossier personnalisé",
+          "s4_r3_n": "Autre disque tel que `D:\\Multi-Antigravity\\`. Refuse les racines (`C:\\`), `.gemini`, les dossiers système et les chemins réseau UNC.",
+          "s4_callout_t": "NTFS requis pour Partager les extensions",
+          "s4_callout_b": "Le système de fichiers est vérifié via `GetVolumeInformationW`. Les extensions partagées utilisent des jonctions NTFS sans droits Admin (`mklink /J`)\u00a0: sur une clé `exFAT` ou `FAT32`, cette option est automatiquement désactivée au profit d'**Extensions séparées**.",
+          "s4_h_switch": "Assistant de changement de stockage",
+          "s4_p2": "Le changement est bloqué tant qu'un profil ou une tâche de fond tourne. Une fois tout arrêté, quatre choix explicites évitent de masquer d'anciens profils\u00a0:",
+          "s4_sw_li1": "**Déplacer\u00a0:** Transfère vos profils vers le nouvel emplacement (vérifie d'abord ≥ `1.2x` d'espace libre) et reconnecte les jonctions.",
+          "s4_sw_li2": "**Copier\u00a0:** Duplique les profils au nouvel endroit en conservant le dossier d'origine intact.",
+          "s4_sw_li3": "**Connecter\u00a0:** Ouvre un fichier `registry.json` déjà présent dans le dossier sélectionné.",
+          "s4_sw_li4": "**Repartir à neuf\u00a0:** Garde l'ancien dossier intact et démarre une liste vide (l'ancien chemin reste mémorisé dans `recent_roots`).",
+          "s4_p3": "Le registre (`registry.json` v2) utilise un verrou de fichier, un remplacement atomique dans le même dossier et une copie `registry.json.bak`. La récupération des dossiers `p-*` orphelins ne s'exécute que si `registry.json` est absent ou corrompu.",
+          "s5_title": "Sauvegardes, vérification et restauration",
+          "s5_p1": "Ouvrez **Sauvegardes et transfert** puis l'onglet **Sauvegardes** pour sauvegarder **Antigravity principal**, un **Profil** précis ou **Tout** (les profils vides sont ignorés et l'espace disque total est vérifié\u00a0: `total * 1.2 + 512 MiB`). La cible concernée doit être **entièrement fermée** avant la sauvegarde.",
+          "s5_h_how": "Fiabilité des instantanés",
+          "s5_li1": "**API de sauvegarde en ligne SQLite\u00a0:** Chaque base est copiée proprement via `?mode=ro` → `.backup(pages=256)` → `PRAGMA quick_check`. En cas de verrou, `.db`, `-wal`, `-shm` et `-journal` sont copiés ensemble et marqués `degraded` (jamais de copie `.db` isolée silencieuse).",
+          "s5_li2": "**`manifest.json` SHA-256 (`schema_version: 3`)\u00a0:** Enregistre empreintes, source, ID et date UTC (`YYYYMMDDTHHMMSSZ-<4hex>`). Tout démarre dans `.partial`\u00a0; un échec part vers `FAILED-backup-*` sans déclencher la rotation.",
+          "s5_li3": "**Exclusions de sécurité\u00a0:** Jetons, cookies, `credential-user-scope`, marqueurs de trousseau, caches, verrous et installateurs sont toujours exclus. Une case dédiée permet aussi d'exclure `config/config.json` et `config/mcp_config.json` (souvent porteurs de clés).",
+          "s5_li4": "**Rotation et rappel discret\u00a0:** Par défaut, les **7** dernières sauvegardes saines sont conservées (les sauvegardes de secours et échecs ne comptent pas). Un badge ambre discret vous rappelle l'échéance après **7 / 14 / 30 jours** (ou **Désactivé**), sans aucune tâche planifiée en arrière-plan.",
+          "s5_h_verify": "Vérification complète en lecture seule",
+          "s5_p2": "Le bouton **Vérifier** contrôle l'empreinte SHA-256 de chaque fichier par blocs de **1 MiB**, exécute `PRAGMA quick_check` sur chaque base, lance `integrity-check` FTS5 en lecture seule, relit `agyhub_summaries_proto.pb`, repère tout `-journal` résiduel et vérifie qu'aucune base racine ne manque.",
+          "s5_h_restore": "Restauration sécurisée avec retour arrière",
+          "s5_p3": "Pour restaurer, la cible doit être **entièrement fermée** (aucun contournement forcé). Avant toute modification, une copie `pre-restore-safety-YYYYMMDDTHHMMSSZ-<4hex>` est créée automatiquement, vos identifiants récents, `installation_id` et fichiers `config.json` / `mcp_config.json` exclus sont préservés, les anciens `-wal` / `-shm` / `-journal` sont nettoyés et tout écart de version est signalé.",
+          "s6_title": "Transfert sécurisé des conversations",
+          "s6_p1": "Passez à l'onglet **Transférer** pour copier ou déplacer des conversations choisies entre **Principal ↔ Profil** ou **Profil ↔ Profil** (utilisez l'onglet **Sauvegardes** pour restaurer une sauvegarde). La liste est paginée (**50 lignes par page**) avec recherche côté serveur pour rester fluide même avec des milliers de discussions.",
+          "s6_h_labels": "Étiquettes claires et sous-tâches incluses",
+          "s6_li1": "**Conversation complète\u00a0:** Une base locale `.db` est présente et peut être copiée ou déplacée intégralement.",
+          "s6_li2": "**Titre seul\u00a0:** Seul un résumé existe (sans historique local `.db`). Ces lignes ne peuvent pas être **Déplacées**.",
+          "s6_li3": "**Inclure les sous-tâches (activé par défaut)\u00a0:** Regroupe automatiquement les conversations d'assistants liées (`parent_conversation_id` ∪ `conversation_parents`) et les chaînes `battle_id` afin de ne perdre aucun contexte (**+3 liées**).",
+          "s6_li4": "**Déjà présent — ignoré\u00a0:** Un identifiant déjà existant dans la destination n'est jamais écrasé.",
+          "s6_p2": "Consultez toujours l'**aperçu à blanc** avant d'exécuter. **Copier (Sûr)** est le mode par défaut et exige la fermeture complète de la destination. **Déplacer** exige que la source **et** la destination soient entièrement fermées (sans contournement forcé), vérifie l'espace disque des deux côtés, affiche un avertissement clair, demande une double confirmation et crée des sauvegardes de secours **à la source et à la destination**.",
+          "s6_h_phases": "Validation atomique en 4 phases (verrou d'annulation en phase 3)",
+          "s6_ph1_t": "Phase 1 — Sauvegardes de secours (Annuler disponible)",
+          "s6_ph1_b": "Crée des instantanés de retour arrière sur la destination et sur la source avant toute écriture.",
+          "s6_ph2_t": "Phase 2 — Préparation et écriture cible (Annuler disponible)",
+          "s6_ph2_b": "Copie bases, `brain`, annotations, résumés et protobuf dans `.staging-<tx_id>` avec sauvegarde SQLite interruptible (`pages=256`). Annuler ici rétablit tout proprement.",
+          "s6_ph3_t": "Phase 3 — Validation source (Annulation verrouillée)",
+          "s6_ph3_b": "Lors d'un **Déplacer**, les fichiers transférés de la source passent dans `.move-quarantine/<tx_id>/`. **Annuler est verrouillé** pendant cette brève étape afin d'éviter toute suppression partielle.",
+          "s6_ph4_t": "Phase 4 — Nettoyage final",
+          "s6_ph4_b": "Supprime `.move-quarantine/<tx_id>/` uniquement une fois la phase 3 validée et vérifiée.",
+          "s6_tech_sum": "Détails techniques\u00a0: médias, chemins et protection SQLite",
+          "s6_tech_li1": "**Médias `media_cas/` référencés\u00a0:** Une option dédiée copie uniquement les fichiers médias liés aux discussions choisies, sans tout dupliquer ni jamais supprimer les blobs partagés lors d'un **Déplacer**.",
+          "s6_tech_li2": "**Réécriture d'URI inter-machines uniquement\u00a0:** Les chemins `config/projects/*.json` et `workspace_uris` ne sont réécrits que lorsque le nom d'utilisateur ou le lecteur change. Sur la même machine (**Principal ↔ Profil**), vos chemins réels restent intacts.",
+          "s6_tech_li3": "**Mises à jour protobuf et FTS5 sûres\u00a0:** `agyhub_summaries_proto.pb` est mis à jour sans perte via `.pb.tmp` validé puis `os.replace`, et `Multi-Antigravity` n'appelle **jamais** `Antigravity-Database-Manager repair --summaries --all` (qui efface les titres personnalisés).",
+          "s7_title": "Garde de compatibilité et mises à jour",
+          "s7_p1": "Au démarrage comme sur demande, l'application lit la version d'`Antigravity.exe` / `Antigravity IDE.exe` via l'en-tête PE (`GetFileVersionInfoW`) et analyse en lecture seule (avec mise en cache) les marqueurs d'isolation de `resources/bin/language_server.exe`, le dossier `~/.gemini` et les cibles du trousseau Windows.",
+          "s7_th_state": "Badge",
+          "s7_th_meaning": "Signification",
+          "s7_th_action": "Action conseillée",
+          "s7_r1_s": "Vérifié",
+          "s7_r1_m": "Identique à la base `v2.43.1`\u00a0; tous les marqueurs sont intacts.",
+          "s7_r1_a": "Utilisation normale et sûre.",
+          "s7_r2_s": "Plus récent",
+          "s7_r2_m": "Version plus récente détectée, tous les marqueurs d'isolation présents.",
+          "s7_r2_a": "Testez la connexion sur 1 profil secondaire d'abord.",
+          "s7_r3_s": "Modifié — Attention",
+          "s7_r3_m": "Marqueurs principaux présents, mais un indicateur secondaire ou le numéro de version a changé.",
+          "s7_r3_a": "Consultez **Diagnostic** et testez 1 profil secondaire.",
+          "s7_r4_s": "Incompatible",
+          "s7_r4_m": "Marqueur essentiel (`shouldBypassKeyring` ou `SSH_CONNECTION`) ou `language_server.exe` absent.",
+          "s7_r4_a": "Ne vous connectez pas encore — une alerte de sécurité s'affiche avant le lancement.",
+          "s7_r5_s": "AG introuvable",
+          "s7_r5_m": "Exécutable non détecté aux emplacements standards.",
+          "s7_r5_a": "Installez Antigravity ou indiquez le fichier `.exe` dans **Paramètres**.",
+          "s7_r6_s": "Mise à jour active",
+          "s7_r6_m": "Le processus `antigravity-updater` est en cours d'exécution.",
+          "s7_r6_a": "Patientez jusqu'à la fin avant de lancer, sauvegarder ou transférer.",
+          "s7_p2": "Ouvrez **Diagnostic** à tout moment pour consulter le détail des marqueurs, la note `AntigravityHubAuthProvider`, le journal d'activité, ce guide ou la licence. Bon réflexe\u00a0: faites une sauvegarde avant une mise à jour majeure et testez la connexion sur un profil secondaire.",
+          "s7_cli_sum": "Détails techniques\u00a0: options en ligne de commande (`ag_cli.py`)",
+          "s7_cli_th_cmd": "Commande",
+          "s7_cli_th_desc": "Utilité",
+          "s7_cli_r1_d": "Liste les profils enregistrés (`--folder` facultatif et sortie JSON).",
+          "s7_cli_r2_d": "Lanceur sans console lié à l'identifiant immuable du profil.",
+          "s7_cli_r3_d": "Exécute l'audit d'environnement et d'isolation en lecture seule.",
+          "s7_cli_r4_d": "Vérifie la version PE d'Antigravity et les marqueurs de `language_server.exe`.",
+          "s7_cli_r5_d": "Contrôle et répare les raccourcis `.lnk` après déplacement ou renommage.",
+          "s7_cli_r6_d": "Utilitaire ponctuel de réparation DACL lancé par `Run-As-Admin.bat`.",
+          "s7_cli_note": "L'option `--folder <storage_root>` remplace temporairement le dossier de stockage pour cette commande sans modifier `data\\settings.json`.",
+          "s8_title": "Réparation optionnelle des permissions (Admin)",
+          "s8_callout_t": "Ne lancez jamais l'application ni Antigravity en Administrateur",
+          "s8_callout_b": "`Multi-Antigravity`, Edge/Chrome `--app=` et `Antigravity.exe` tournent **toujours** en utilisateur standard. Les élever peut verrouiller le dossier `data\\` sous un compte Admin, bloquer le glisser-déposer (UIPI), élever les terminaux intégrés et fausser `%USERPROFILE%`.",
+          "s8_p1": "L'utilisation courante, l'isolation, les jonctions NTFS (`mklink /J`), les raccourcis, les sauvegardes et les transferts ne demandent **aucun** droit Administrateur.",
+          "s8_p2": "Si un ancien outil bloque un jour les permissions de `data\\`, utilisez `Run-As-Admin.bat` (ou le bouton dédié dans **Paramètres**). Il relève votre SID Windows standard *avant* l'invite UAC, lance brièvement `ag_cli.py --admin-repair --app-dir <dossier> --target-user-sid <SID>` pour restaurer les droits DACL uniquement sur `data\\`, puis se ferme aussitôt.",
+          "sr_title": "Premier lancement, cache et récupération",
+          "sr_p1": "`Multi-Antigravity` conserve son état de premier lancement, son registre, ses journaux et le cache navigateur de l'interface uniquement dans des fichiers locaux — zéro clé de registre Windows et zéro état caché en ligne.",
+          "sr_h_locations": "Où sont stockés le premier lancement et le cache",
+          "sr_th_path": "Emplacement local",
+          "sr_th_stores": "Contenu",
+          "sr_r1_s": "Indicateur de premier lancement `\"onboarding_done\"` (`true` / `false`), langue, thème, dossier de stockage, rappel de sauvegarde et préférences.",
+          "sr_r2_s": "Liste des profils en mode **Près de l'application** (sinon dans `<Desktop>\\Multi-Antigravity-Data\\` ou votre dossier personnalisé).",
+          "sr_r3_s": "Journal du gestionnaire (`manager.log`).",
+          "sr_r4_s": "Cache et préférences de la fenêtre isolée Edge/Chrome `--app=`.",
+          "sr_r5_s": "Journal de secours du serveur (`server.log`) sous `pythonw.exe` et journal de lancement des raccourcis (`cli-launch.log`).",
+          "sr_h_inapp": "Réinitialisation depuis l'application (Paramètres → Réinitialiser et vider le cache)",
+          "sr_p_inapp": "Ouvrez **Paramètres → Réinitialiser et vider le cache** puis choisissez l'une des trois options\u00a0:",
+          "sr_inapp_li1": "**Relancer l'assistant de premier lancement (conserver réglages et profils)\u00a0:** Remet `\"onboarding_done\"` à `false` dans `data\\settings.json` sans effacer vos réglages ni vos profils.",
+          "sr_inapp_li2": "**Réinitialiser les réglages et vider le cache de l'interface (profils conservés)\u00a0:** Réinitialise `data\\settings.json` et vide `%LOCALAPPDATA%\\Multi-Antigravity\\ui-profile\\` tout en conservant `registry.json` et `profiles\\`.",
+          "sr_inapp_li3": "**Réinitialisation complète des réglages et journaux (profils conservés)\u00a0:** Vide également `data\\logs\\` et `%LOCALAPPDATA%\\Multi-Antigravity\\logs\\`, sans toucher à vos dossiers `profiles\\`.",
+          "sr_p_window_mode": "**Comportement selon le mode d'ouverture\u00a0:** En mode **Fenêtre dédiée** (`--app=`), `Multi-Antigravity` ferme automatiquement sa fenêtre isolée afin de vider `ui-profile\\` proprement. En mode **Onglet du navigateur**, Chrome/Edge et vos autres onglets restent ouverts (fermez d'abord l'onglet de l'outil pour nettoyer `ui-profile\\` manuellement).",
+          "sr_h_manual": "Procédure manuelle (fermer l'outil d'abord)",
+          "sr_man1_t": "Fermer complètement Multi-Antigravity",
+          "sr_man1_b": "Cliquez sur **Quitter** (ou fermez la fenêtre `--app=` et patientez quelques secondes que le serveur local s'arrête).",
+          "sr_man2_t": "Modifier ou supprimer uniquement les fichiers d'état",
+          "sr_man2_b": "Pour revoir uniquement l'assistant, ouvrez `data\\settings.json` et passez `\"onboarding_done\": false`. Pour réinitialiser réglages et cache UI, supprimez `data\\settings.json` et `%LOCALAPPDATA%\\Multi-Antigravity\\ui-profile\\`. Pour vider aussi les journaux, nettoyez `data\\logs\\` et `%LOCALAPPDATA%\\Multi-Antigravity\\logs\\`.",
+          "sr_man3_t": "Relancer normalement",
+          "sr_man3_b": "Double-cliquez sur `Run-Multi-Antigravity.bat`. L'assistant s'ouvre proprement et permet de reconnecter un dossier Bureau ou Personnalisé via **Connecter**.",
+          "sr_h_recovery": "Re-téléchargement et récupération (guide honnête)",
+          "sr_rec_th_case": "Situation",
+          "sr_rec_th_outcome": "Résultat et récupération",
+          "sr_rec1_c": "Ancien dossier `%USERPROFILE%\\AntigravityProfiles`",
+          "sr_rec1_o": "Détecté automatiquement sans destruction à l'accueil et sur le tableau de bord via **Importer**. Les dossiers d'origine restent intacts.",
+          "sr_rec2_c": "Dossier Bureau ou Personnalisé",
+          "sr_rec2_o": "Survit à la suppression ou au remplacement du dossier de l'application. Reconnectez-le via **Paramètres → Changer de dossier → Connecter**, puis cliquez sur **Réparer les raccourcis**.",
+          "sr_rec3_c": "Dossier portable `data\\`",
+          "sr_rec3_o": "**Perdu si vous supprimez tout le dossier de l'application.** Sauvegardez ou copiez `data\\profiles\\` et `data\\registry.json` avant de supprimer ou remplacer ce dossier.",
+          "sr_rec4_c": "Suppression de `data\\settings.json` seul",
+          "sr_rec4_o": "Replace le pointeur actif sur **Près de l'application** jusqu'à reconnexion de votre dossier Bureau ou Personnalisé via **Connecter**. Les profils sur disque restent intacts.",
+          "sr_rec5_c": "Récupération des dossiers `p-*` orphelins",
+          "sr_rec5_o": "Se déclenche **uniquement** lorsque `registry.json` est absent ou corrompu (restaure un `.bak` valide d'abord, puis analyse `profiles\\p-*`). Un `registry.json` sain est chargé tel quel.",
+          "sr_h_delete_note": "Suppression des anciens/nouveaux profils et raccourcis",
+          "sr_p_delete_note": "Dans l'interface, la case **Supprimer aussi les fichiers du profil sur le disque** est **décochée par défaut pour TOUS les profils** (gérés, externes ou importés). Effacer les fichiers d'un profil externe ou importé demande une **double confirmation**. La suppression retire les raccourcis `--launch-id` gérés **et** les anciens raccourcis `.lnk` pointant vers le dossier du profil supprimé.",
+          "sr_callout_t": "Ne supprimez jamais votre dossier profiles par erreur",
+          "sr_callout_b": "Ne supprimez **JAMAIS** `profiles\\` (`data\\profiles\\`, `Desktop\\Multi-Antigravity-Data\\` ou votre dossier personnalisé) sauf si vous souhaitez réellement effacer définitivement ces profils.",
+          "s9_title": "Dépannage et questions fréquentes",
+          "s9_q1": "La connexion affiche encore mon ancien compte Antigravity.",
+          "s9_a1": "Vérifiez que le profil utilise **Isolation standard (Recommandé)** (`strict`) et regardez **Diagnostic** pour confirmer qu'aucun marqueur essentiel ne manque. Voir vos vrais comptes Google dans **Chrome** est voulu (le vrai `LOCALAPPDATA` est conservé)\u00a0: choisissez simplement le compte souhaité. Si l'application bureau garde une autre session, relisez la note `AntigravityHubAuthProvider` dans **Diagnostic** et fermez toute fenêtre Antigravity résiduelle.",
+          "s9_q2": "Mon raccourci ne marche plus après avoir déplacé le dossier portable.",
+          "s9_a2": "Ouvrez `Multi-Antigravity` depuis son nouvel emplacement et cliquez sur **Réparer les raccourcis** dans **Paramètres** (ou exécutez `python ag_cli.py --repair-shortcuts`). L'ID `--launch-id` reste valide\u00a0: seul le chemin cible est mis à jour.",
+          "s9_q3": "Un profil affiche Actif (Admin) et bloque suppression ou sauvegarde.",
+          "s9_a3": "Un processus élevé ne révèle pas toujours sa ligne de commande à un utilisateur standard\u00a0; par prudence, l'outil bloque donc les actions sensibles. Fermez cette fenêtre Antigravity (ou terminez-la dans le Gestionnaire des tâches) puis laissez le statut se rafraîchir.",
+          "s9_q4": "Un avertissement indique que `antigravity-updater` est actif.",
+          "s9_a4": "Antigravity est en train de se mettre à jour. Attendez la fin complète afin d'éviter de lancer des profils ou de sauvegarder des fichiers partiellement remplacés.",
+          "s9_q5": "Une sauvegarde ou un transfert échoue par manque d'espace disque.",
+          "s9_a5": "Pour éviter toute écriture corrompue, l'outil exige au moins `1.2x` la taille des données plus `512 MiB` de marge — et vérifie **les deux** côtés lors d'un **Déplacer** (double sauvegarde de secours). Libérez de l'espace ou changez de disque dans **Paramètres**.",
+          "s9_q6": "Partager les extensions est désactivé sur ma clé USB.",
+          "s9_a6": "Cette option repose sur les jonctions NTFS (`mklink /J`). Les volumes `exFAT` et `FAT32` ne les gèrent pas\u00a0: choisissez **Extensions séparées** ou placez le stockage sur un volume NTFS.",
+          "s9_q7": "`Run-Multi-Antigravity.bat` ne trouve pas Python malgré l'alias Windows.",
+          "s9_a7": "Windows inclut un faux raccourci de `0` octet dans `WindowsApps` pour le Microsoft Store. Le lanceur l'ignore volontairement. Installez Python `3.10+` depuis `python.org` en cochant **Add python.exe to PATH**.",
+          "s9_q8": "Le bouton Annuler est grisé pendant la phase 3 d'un Déplacer.",
+          "s9_a8": "C'est une protection voulue. En **phase 3**, vos conversations sont déjà validées dans la destination et la source passe dans `.move-quarantine/<tx_id>/`. Verrouiller **Annuler** évite toute suppression partielle. Patientez quelques instants jusqu'à la fin de la **phase 4**.",
+          "s9_q9": "À quoi sert le badge ambre de rappel de sauvegarde\u00a0?",
+          "s9_a9": "Il signale calmement qu'un profil n'a pas été sauvegardé depuis **7**, **14** ou **30** jours. Ce contrôle se fait uniquement à l'affichage des métadonnées locales, sans service en arrière-plan. Vous pouvez le masquer ou choisir **Désactivé** dans **Paramètres**.",
+          "s9_q10": "Le fichier `guide.html` marche-t-il hors ligne (`file://`) et via `/guide.html?lang=...`, et garde-t-il mes choix\u00a0?",
+          "s9_a10": "Oui. Double-cliquer sur `guide.html` l'ouvre directement en `file://`, sans serveur Python ni internet. Depuis l'application, il est servi via `/guide.html?lang=fr` (ou `en` / `ar`) avec un nonce CSP par requête, et changer de langue met à jour `?lang=` automatiquement afin de garder votre choix au rechargement. Vos préférences passent aussi par `localStorage` protégé par `try/catch`\u00a0; si votre navigateur limite `localStorage` en `file://`, le guide reste parfaitement utilisable avec les réglages par défaut.",
+          "s10_title": "Licence et crédits",
+          "s10_p1": "`Multi-Antigravity` est un logiciel **source-available, non commercial** distribué sous la licence **PolyForm Noncommercial License 1.0.0**. Il ne s'agit **pas** d'une licence OSI Open Source\u00a0: l'usage personnel, la recherche, l'éducation, les associations et les organisations à but non lucratif sont autorisés\u00a0; tout usage commercial requiert une autorisation distincte de l'auteur.",
+          "s10_notice": "Required Notice: Copyright (c) 2026 Sizar-Dev (https://github.com/Sizar-Dev)",
+          "s10_link_author": "Créé par Sizar-Dev",
+          "s10_link_repo": "Dépôt GitHub",
+          "s10_link_license": "PolyForm Noncommercial 1.0.0",
+          "footer_created": "Créé par",
+          "footer_repo": "Dépôt GitHub",
+          "footer_license": "Licence"
+        },
+        "ar": {
+          "doc_title": "Multi-Antigravity — الدليل الكامل",
+          "skip": "انتقل إلى محتوى الدليل",
+          "nav_label": "المحتويات",
+          "aria_toc_sidebar": "جدول المحتويات",
+          "aria_nav_desktop": "أقسام الدليل",
+          "aria_mobile_quick_nav": "تنقل سريع",
+          "aria_nav_mobile": "روابط سريعة للأقسام",
+          "search_placeholder": "ابحث في الدليل...",
+          "search_clear": "مسح البحث",
+          "search_count": "تم عرض {count} قسم",
+          "empty_title": "لا توجد نتائج مطابقة",
+          "empty_body": "جرّب كلمة أبسط مثل: نسخ، اختصار، نقل، NTFS أو Chrome.",
+          "empty_reset": "عرض كل الأقسام",
+          "print": "طباعة",
+          "back_top": "العودة للأعلى",
+          "lang_aria": "اللغة",
+          "theme_aria": "المظهر",
+          "theme_dark": "داكن",
+          "theme_light": "فاتح",
+          "theme_system": "النظام",
+          "hero_title": "دليل استخدام Multi-Antigravity",
+          "hero_lead": "شغّل عدة حسابات Google Antigravity في الوقت نفسه على ويندوز دون تسجيل خروج متبادل، وخذ نسخاً احتياطية أو انقل محادثاتك بأمان تام — بدون إنترنت ودون نسخ أي بيانات دخول.",
+          "hero_chip_os": "Windows 10 / 11",
+          "hero_chip_ag": "متوافق مع: Antigravity v2.43.1",
+          "hero_chip_offline": "بدون إنترنت 100%",
+          "hero_chip_langs": "EN · FR · AR",
+          "hero_cta_start": "البدء السريع",
+          "hero_cta_faq": "حل المشكلات",
+          "toc_quick_start": "البدء السريع",
+          "toc_isolation": "كيف يعمل العزل",
+          "toc_profiles": "البروفايلات والاختصارات",
+          "toc_storage": "التخزين وتغيير المجلد",
+          "toc_backups": "النسخ والاستعادة",
+          "toc_transfer": "نقل المحادثات بأمان",
+          "toc_compat": "فحص التوافق",
+          "toc_admin": "إصلاح الصلاحيات",
+          "toc_reset_recovery": "إعادة الضبط والاستعادة",
+          "toc_faq": "حل المشكلات والأسئلة",
+          "toc_license": "الترخيص والحقوق",
+          "s1_title": "البدء السريع",
+          "s1_p1": "اضغط مرتين على `Run-Multi-Antigravity.bat` لفتح لوحة التحكم. تعمل الأداة بصلاحيات المستخدم العادي (بلا طلب مسؤول)، وتعثر تلقائياً على نسخة Python `3.10+` حقيقية مع تخطّي ملفات Microsoft Store الفارغة داخل `WindowsApps`.",
+          "s1_h_onboard": "الإعداد الأول في 3 خطوات",
+          "s1_step1_t": "اختر اللغة والمظهر",
+          "s1_step1_b": "اختر **English** أو **Français** أو **العربية** (تحويل فوري مع اتجاه من اليمين إلى اليسار للعربية) ثم حدّد المظهر **الداكن** أو **الفاتح** أو **حسب النظام**.",
+          "s1_step2_t": "حدّد مكان حفظ البروفايلات",
+          "s1_step2_b": "اختر أحد الخيارات الثلاثة المتساوية: **بجانب الأداة (محمول)** أو **مجلد سطح المكتب** أو **مجلد مخصص**. يمكنك التغيير لاحقاً بأمان من صفحة **الإعدادات والتخزين**.",
+          "s1_step3_t": "استورد بروفايلاتك القديمة أو ابدأ فوراً",
+          "s1_step3_b": "إذا وُجد المجلد `%USERPROFILE%\\AntigravityProfiles` فسيظهر خيار **استيراد القديمة** دون المساس بملفاتك الأصلية، وإلا يمكنك إنشاء أول بروفايل مباشرة أو دخول اللوحة.",
+          "s1_h_window": "نافذة تطبيق مستقلة أم تبويب متصفح؟",
+          "s1_p2": "تفتح أداة `Multi-Antigravity` افتراضياً في نافذة مستقلة نظيفة عبر Microsoft Edge أو Google Chrome المثبّتين على جهازك (وضع `--app=` مع ملف متصفح معزول داخل `%LOCALAPPDATA%\\Multi-Antigravity\\ui-profile`) دون أي حجم إضافي. وإن فضّلت التبويب العادي، بدّل الخيار من **الإعدادات والتخزين**.",
+          "s1_callout_t": "تشغيل أول بروفايل معزول",
+          "s1_callout_b": "اضغط **بروفايل جديد**، واكتب اسماً واضحاً، واختر لوناً وأيقونة، ثم اضغط **تشغيل**. سجّل الدخول بحسابك الثاني داخل النافذة الجديدة ليبقى حسابك الأساسي كما هو. بعدها يمكنك استخدام الاختصار داخل `Desktop\\Antigravity Profiles\\` لفتح البروفايل مباشرة حتى لو كانت لوحة التحكم مغلقة.",
+          "s2_title": "كيف يعمل عزل الحسابات المتعددة",
+          "s2_p1": "تخيّل أن كل بروفايل عبارة عن مكتب مستقل داخل الجهاز نفسه. تبقى إعداداته وإضافاته (عند اختيار **إضافات مستقلة**) ومحادثاته وجلسة دخوله داخل مجلده الخاص؛ لذلك لا يؤدي فتح حساب العمل والحساب الشخصي معاً إلى تسجيل خروج أحدهما.",
+          "s2_callout_ok_t": "لا قراءة ولا نسخ لكلمات السر أو الجلسات",
+          "s2_callout_ok_b": "لا تقرأ أداة `Multi-Antigravity` رموز OAuth أو ملفات cookies أو بيانات Windows Credential Manager ولا تسجّلها أو تنسخها أبداً. حتى عمليتا **نسخ بروفايل** و**نسخ احتياطي** تستبعدان ملفات الدخول اعتماداً على أسمائها فقط.",
+          "s2_tech_sum": "تفاصيل تقنية: المتغيرات وحسابات Chrome والمصادقة",
+          "s2_tech_li1": "**متغيرات للعملية الفرعية فقط:** ينسخ كل تشغيل `os.environ` للنافذة الجديدة من Antigravity فقط، دون تعديل بيئة ويندوز أو أي برنامج آخر.",
+          "s2_tech_li2": "**الحفاظ على `LOCALAPPDATA` الحقيقي:** عبر `SHGetKnownFolderPath` يظل مسار `LOCALAPPDATA` الأصلي كما هو، حتى يعرض لك متصفح Chrome حساباتك الحقيقية عند تسجيل الدخول.",
+          "s2_tech_li3": "**تجاوز مخزن المفاتيح:** يتم توجيه `USERPROFILE` و`HOME` و`HOMEDRIVE` و`HOMEPATH` و`APPDATA`، وتمرير `--user-data-dir=<profile>\\AppData\\Roaming\\Antigravity` و`--extensions-dir=<profile>\\(.antigravity|.antigravity-ide)\\extensions`، ومسح `SSH_AUTH_SOCK` و`DISPLAY` و`XAUTHORITY`، وإضافة `SSH_CONNECTION=\"127.0.0.1 50000 127.0.0.1 22\"` و/أو `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1`.",
+          "s2_tech_li4": "**أوضاع العزل الثلاثة:** يجمع **عزل كامل (موصى به)** (`strict`) بين `SSH_CONNECTION` و`AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1`. ويبقى **وضع توافق أ (SSH)** (`ssh-only`) و**وضع توافق ب (ملف)** (`force-file-only`) متاحين لاختبار التحديثات المستقبلية.",
+          "s2_tech_li5": "**معرّفات ثابتة لا تتغير:** يُسمّى مجلد كل بروفايل بمعرّف دائم مثل `p-a1b2c3d4` (`^p-[0-9a-f]{8}$`) بدلاً من الاسم المعروض، لذا تعمل الأسماء العربية والفرنسية والمسافات وإعادة التسمية بثبات تام.",
+          "s2_tech_li6": "**تنظيف اختياري للطرفية المدمجة:** تفعيل خيار **إصلاح تعرّف الطرفية المدمجة على أدوات SSH** (`clear_ssh_in_terminal`) في **الإعدادات والتخزين** يضيف `SSH_CONNECTION: null` إلى `terminal.integrated.env.windows` حتى تعمل أدوات مثل `git` و`ssh` داخل طرفية Antigravity بصورة طبيعية.",
+          "s2_note_t": "ملاحظة صريحة حول `AntigravityHubAuthProvider`",
+          "s2_note_b": "المتغير `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1` يوجّه مسار CLI و`language_server`؛ بينما قد يتعامل `AntigravityHubAuthProvider` في تطبيق سطح المكتب مع مخزن المفاتيح بشكل مستقل. لذلك يجمع وضع **عزل كامل (موصى به)** بين `SSH_CONNECTION` وهذا المتغير معاً.",
+          "s2_h_inspector": "الفاحص جنباً إلى جنب (بيانات وصفية فقط)",
+          "s2_p_inspector": "افتح **الفاحص** في أي وقت لمقارنة **Antigravity الأساسي** مع أي بروفايل: المسارات، ووضع وعدد الإضافات، وعدد المحادثات المحلية، وحجم المجلد عند الطلب، واختصارات سطح المكتب، ومتغيرات البيئة المُمرَّرة، ومعرّفات العمليات النشطة (PID)، وأسماء ملفات مؤشرات الدخول أو عناصر مدير بيانات الاعتماد — دون قراءة محتوى أي رمز دخول.",
+          "s3_title": "إنشاء البروفايلات وتسميتها ونسخها وحذفها",
+          "s3_h_create": "إنشاء واحد أو عدة بروفايلات دفعة واحدة",
+          "s3_p1": "استخدم **بروفايل جديد** لحساب واحد، أو **إنشاء عدة بروفايلات** لتوليد من **1 إلى 50** بروفايلاً معاً ببادئة موحّدة (مثل `Client`). في الواجهة الأساسية تختار فقط الاسم، ولون النقطة، والأيقونة، ووسماً قصيراً (**العمل** أو **شخصي** أو **عميل أ**).",
+          "s3_sw_sky": "سماوي",
+          "s3_sw_indigo": "نيلي",
+          "s3_sw_cyan": "أزرق فاتح",
+          "s3_sw_green": "أخضر",
+          "s3_sw_amber": "كهرماني",
+          "s3_sw_orange": "برتقالي",
+          "s3_sw_rose": "وردي",
+          "s3_sw_graphite": "رمادي داكن",
+          "s3_p2": "أما الخيارات المتقدمة فتبقى مطوية داخل **خيارات متقدمة**: **إضافات مستقلة** أو **مشاركة الإضافات الأساسية**، والبرنامج المستهدف (`Auto` أو `Antigravity App` أو `Antigravity IDE`)، ووضع العزل.",
+          "s3_h_shortcuts": "اختصارات سطح المكتب التي لا تتعطل عند التسمية",
+          "s3_li1": "**مرتبطة بالمعرّف الثابت:** يشغّل كل اختصار `.lnk` داخل `Desktop\\Antigravity Profiles\\` الملف `pythonw.exe` (أو `pyw -3`) مع `ag_cli.py --launch-id p-xxxxxxxx`. وحتى لو غيّرت اسم البروفايل أو اسم الاختصار نفسه يدوياً فسيظل يفتح الحساب الصحيح.",
+          "s3_li2": "**أسماء ملفات آمنة:** تُعالج أسماء ويندوز المحجوزة (`CON`، `PRN`، `AUX`، `NUL`، `COM1`–`COM9`، `LPT1`–`LPT9`) تلقائياً، وتُضاف لاحقة من آخر 4 رموز من المعرّف عند تشابه الأسماء (مثل `(c3d4)`).",
+          "s3_li3": "**يدعم OneDrive:** يُكتشف مسار سطح المكتب عبر `SHGetKnownFolderPath` حتى مع مزامنة OneDrive. اضغط **إصلاح الاختصارات** بعد نقل مجلد الأداة المحمولة.",
+          "s3_h_clone": "نسخ بروفايل نظيف",
+          "s3_p3": "ينسخ خيار **نسخ بروفايل** الترتيب والإعدادات والإضافات مع استبعاد رموز OAuth وcookies و`credential-user-scope` و`keyring-marker-*` و`google_accounts.json` والملفات المؤقتة، فيبدأ البروفايل الجديد مسجّل الخروج دائماً.",
+          "s3_h_delete": "حذف آمن يحمي الإضافات المشتركة",
+          "s3_p4": "يُمنع الحذف إذا كان البروفايل **قيد التشغيل** أو **يعمل (مسؤول)**. في نافذة الحذف داخل الواجهة، يبدأ خيار **حذف ملفات البروفايل من القرص أيضاً** **غير محدد لجميع البروفايلات** (المدارة والخارجية/المستوردة)، وتتطلب البروفايلات الخارجية أو المستوردة **تأكيداً مزدوجاً** قبل حذف ملفاتها. عند حذف الملفات تفحص الأداة المجلدات من الأعلى للأسفل وتفصل أي وصلة NTFS (`mklink /J`) باستخدام `rmdir` *قبل* الدخول إليها، كي لا تُمسح إضافاتك الأساسية أبداً. كما يحذف الإجراء اختصارات `--launch-id` المدارة وأي اختصارات `.lnk` قديمة تشير إلى مجلد البروفايل المحذوف. يمكن لاحقاً إعادة ربط أو حذف مجلدات `p-*` المدارة غير المرتبطة (التي أُزيلت مع ترك المربع غير محدد) من خلال **الإعدادات والتخزين ← المجلدات غير المرتبطة والمتبقية** (ويمكن الوصول إليه أيضاً عبر زر **المجلدات المتبقية** بجانب **إنشاء عدة بروفايلات** في صفحة **البروفايلات**، والذي يبقى ظاهراً حتى تخفيه من داخل ذلك القسم ويعود للظهور تلقائياً عند اكتشاف أي مجلد متبقٍ جديد).",
+          "s4_title": "أماكن التخزين وتبديل المجلد بأمان",
+          "s4_p1": "أنت تتحكم بالكامل في مكان تخزين البروفايلات، سواء عند الإعداد الأول أو لاحقاً من **الإعدادات والتخزين**:",
+          "s4_th_mode": "وضع التخزين",
+          "s4_th_path": "مسار البروفايلات",
+          "s4_th_note": "الأفضل لك وملاحظات مهمة",
+          "s4_r1_m": "بجانب الأداة (محمول)",
+          "s4_r1_n": "مثالي لوحدة USB أو مجلد متنقل. انقل المجلد كاملاً ثم اضغط **إصلاح الاختصارات**.",
+          "s4_r2_m": "مجلد سطح المكتب",
+          "s4_r2_n": "وصول سهل. تُحفظ البيانات داخل `Desktop\\Multi-Antigravity-Data\\` منفصلة عن مجلد الاختصارات `Desktop\\Antigravity Profiles\\`. قد يرفع OneDrive ملفات كبيرة إذا كانت مزامنة سطح المكتب مفعّلة.",
+          "s4_r3_m": "مجلد مخصص",
+          "s4_r3_n": "لأي قرص إضافي مثل `D:\\Multi-Antigravity\\`. ترفض الأداة جذر القرص (`C:\\`) و`.gemini` ومجلدات النظام ومسارات الشبكة UNC.",
+          "s4_callout_t": "يتطلب خيار مشاركة الإضافات نظام NTFS",
+          "s4_callout_b": "تفحص الأداة نوع القرص عبر `GetVolumeInformationW`. تعتمد **مشاركة الإضافات الأساسية** على وصلات NTFS دون صلاحيات مسؤول (`mklink /J`)؛ لذلك تُعطَّل تلقائياً على أقراص `exFAT` و`FAT32` وتُستخدم **إضافات مستقلة** بدلاً منها.",
+          "s4_h_switch": "معالج تغيير مجلد التخزين",
+          "s4_p2": "لا يُسمح بتبديل المجلد أثناء عمل أي بروفايل أو مهمة خلفية. وبعد الإغلاق تختار بوضوح إحدى الطرق الأربع (دون إخفاء بروفايلاتك القديمة أبداً):",
+          "s4_sw_li1": "**نقل:** ينقل البروفايلات الحالية للمجلد الجديد بعد التأكد من توفر مساحة ≥ `1.2x` ويعيد ربط الوصلات.",
+          "s4_sw_li2": "**نسخ:** ينشئ نسخة في المجلد الجديد مع إبقاء المجلد الأصلي سليماً كاحتياط.",
+          "s4_sw_li3": "**ربط:** يفتح ملف `registry.json` موجوداً مسبقاً داخل المجلد الذي اخترته.",
+          "s4_sw_li4": "**البدء من جديد:** يبقي المجلد القديم آمناً ويبدأ قائمة فارغة مع حفظ المسار السابق في `recent_roots` للعودة السريعة.",
+          "s4_p3": "يستخدم السجل (`registry.json` v2) قفل ملفات، واستبدالاً ذرياً داخل نفس المجلد، ونسخة `registry.json.bak` تلقائية. وتعمل استعادة مجلدات `p-*` اليتيمة فقط عند فقدان ملف `registry.json` أو تلفه.",
+          "s5_title": "النسخ الاحتياطي والتحقق والاستعادة",
+          "s5_p1": "من صفحة **النسخ والنقل** (تبويب **النسخ الاحتياطية**) يمكنك حفظ **Antigravity الأساسي** أو **بروفايل** واحد أو **الكل** (تُتخطى البروفايلات الفارغة ويُفحص مجموع المساحة الحرة: `total * 1.2 + 512 MiB`). يجب أن يكون الهدف المعني **مغلقاً تماماً** قبل النسخ الاحتياطي.",
+          "s5_h_how": "كيف تحافظ الأداة على سلامة النسخ",
+          "s5_li1": "**واجهة SQLite Online Backup API:** تُنسخ قواعد البيانات باتساق عبر `?mode=ro` ثم `.backup(pages=256)` ثم `PRAGMA quick_check`. وإذا كان ملف مقفولاً فتُنسخ الملفات `.db` و`-wal` و`-shm` و`-journal` معاً وتُوسم النسخة `degraded` — فلا توجد نسخة ناقصة صامتة أبداً.",
+          "s5_li2": "**ملف `manifest.json` ببصمة SHA-256 (`schema_version: 3`):** يوثّق بصمات الملفات والمصدر ومعرّف البروفايل ووقت UTC (`YYYYMMDDTHHMMSSZ-<4hex>`). تُبنى النسخة أولاً داخل `.partial`، وعند الفشل تُنقل إلى `FAILED-backup-*` دون تشغيل التدوير.",
+          "s5_li3": "**الملفات المستبعدة:** تُستبعد رموز الدخول وcookies و`credential-user-scope` وعلامات مخزن المفاتيح والملفات المؤقتة دائماً. ويتوفر خيار صريح لاستبعاد `config/config.json` و`config/mcp_config.json` إن كانت تحوي مفاتيح خاصة.",
+          "s5_li4": "**التدوير والتذكير الهادئ:** يحتفظ التدوير بآخر **7** نسخ سليمة افتراضياً (لا تُحسب نسخ الطوارئ أو الفاشلة). ويظهر تنبيه كهرماني لطيف قابل للإخفاء بعد **7 / 14 / 30 يوماً** أو يمكن **إيقافه** — فحص محلي بسيط بلا أي مجدول بالخلفية.",
+          "s5_h_verify": "تحقق كامل للقراءة فقط",
+          "s5_p2": "يعيد زر **تحقّق** حساب SHA-256 لكل ملف على دفعات **1 MiB**، ويشغّل `PRAGMA quick_check` لكل قاعدة `.db`، ويفحص فهرس البحث FTS5 للقراءة فقط، ويقرأ `agyhub_summaries_proto.pb`، ويكشف أي ملف `-journal` متبقٍ أو قاعدة مفقودة.",
+          "s5_h_restore": "استعادة آمنة مع نسخة رجوع تلقائية",
+          "s5_p3": "تتطلب الاستعادة إغلاق الهدف تماماً دون أي تجاوز قسري. وقبل تعديل أي ملف تنشئ الأداة تلقائياً نسخة طوارئ `pre-restore-safety-YYYYMMDDTHHMMSSZ-<4hex>`، وتحافظ على جلسة الدخول الحديثة و`installation_id` وملفي `config.json` و`mcp_config.json` المستبعدين، وتمسح ملفات `-wal` و`-shm` و`-journal` القديمة، وتنبّهك عند اختلاف الإصدار.",
+          "s6_title": "نقل المحادثات بأمان",
+          "s6_p1": "انتقل إلى تبويب **نقل المحادثات** لنسخ محادثات محددة أو نقلها بين **الأساسي ↔ بروفايل** أو **بروفايل ↔ بروفايل** (واستخدم تبويب **النسخ الاحتياطية** لاستعادة نسخة محفوظة). تعرض القائمة **50 محادثة في الصفحة** مع بحث فوري لتبقى سريعة حتى مع آلاف المحادثات.",
+          "s6_h_labels": "تسميات واضحة وضم تلقائي لمحادثات المساعدين",
+          "s6_li1": "**محادثة كاملة:** يوجد ملف `.db` محلي ويمكن نسخها أو نقلها بالكامل.",
+          "s6_li2": "**عنوان فقط (بلا سجل محلي):** يوجد عنوان ملخّص فقط بدون سجل `.db` محلي، ولا يمكن **نقلها وحذفها من المصدر**.",
+          "s6_li3": "**تضمين محادثات المساعدين (مفعّل افتراضياً):** يضم تلقائياً كل المحادثات الفرعية المرتبطة (`parent_conversation_id` ∪ `conversation_parents`) وسلاسل `battle_id` حتى لا يضيع السياق (**+3 مرتبطة**).",
+          "s6_li4": "**موجود مسبقاً — سيتم تخطيه:** لا يُستبدل أي معرّف محادثة موجود أصلاً في الوجهة.",
+          "s6_p2": "راجع دائماً **المعاينة المسبقة** أولاً. الخيار الافتراضي هو **نسخ (آمن)** ويتطلب إغلاق الوجهة تماماً ولا يحذف شيئاً من المصدر. أما **نقل وحذف من المصدر** فيتطلب إغلاق المصدر **والوجهة معاً** بالكامل (بلا تجاوز قسري)، ويفحص المساحة على الطرفين، ويُظهر تحذيراً واضحاً، ويطلب تأكيداً مزدوجاً، وينشئ نسختي طوارئ **في المصدر والوجهة معاً**.",
+          "s6_h_phases": "التنفيذ الذري من 4 مراحل (ولماذا يُقفل الإلغاء في المرحلة 3)",
+          "s6_ph1_t": "المرحلة 1 — نسخ الطوارئ (يمكن الإلغاء)",
+          "s6_ph1_b": "تُنشأ نسخ أمان للرجوع في كل من الوجهة والمصدر قبل لمس أي بيانات.",
+          "s6_ph2_t": "المرحلة 2 — تجهيز الوجهة وكتابتها (يمكن الإلغاء)",
+          "s6_ph2_b": "تُنسخ القواعد ومجلد `brain` والملاحظات والملخصات داخل `.staging-<tx_id>` عبر نسخ SQLite يقبل الإلغاء (`pages=256`). الإلغاء هنا يعيد كل شيء نظيفاً.",
+          "s6_ph3_t": "المرحلة 3 — اعتماد المصدر (الإلغاء مقفل)",
+          "s6_ph3_b": "في عملية **نقل وحذف من المصدر** تُنقل الملفات المنقولة من المصدر إلى `.move-quarantine/<tx_id>/`. **يُقفل زر الإلغاء** مؤقتاً لمنع بقاء المصدر محذوفاً جزئياً.",
+          "s6_ph4_t": "المرحلة 4 — التنظيف النهائي",
+          "s6_ph4_b": "يُحذف مجلد `.move-quarantine/<tx_id>/` فقط بعد نجاح المرحلة 3 واكتمال التحقق.",
+          "s6_tech_sum": "تفاصيل تقنية: الوسائط وتحديث المسارات وحماية القواعد",
+          "s6_tech_li1": "**وسائط `media_cas/` المرتبطة فقط:** ينسخ الخيار المخصص فقط ملفات الوسائط المشار إليها في المحادثات المختارة، ولا يحذف أي وسائط مشتركة عند **النقل**.",
+          "s6_tech_li2": "**تحديث المسارات عند نقل جهاز آخر فقط:** تُعدَّل مسارات `config/projects/*.json` و`workspace_uris` فقط عند اختلاف اسم المستخدم أو حرف القرص. أما النقل على نفس الجهاز (**الأساسي ↔ بروفايل**) فيترك مسارات مشاريعك كما هي.",
+          "s6_tech_li3": "**تحديث protobuf وFTS5 بأمان:** يُحدَّث `agyhub_summaries_proto.pb` بدون فقدان بيانات عبر `.pb.tmp` ثم `os.replace`، ولا تستدعي الأداة **أبداً** الأمر `Antigravity-Database-Manager repair --summaries --all` لأنه يمسح العناوين المخصصة.",
+          "s7_title": "فحص التوافق والتحديثات",
+          "s7_p1": "عند التشغيل أو عند الفحص، تقرأ الأداة إصدار `Antigravity.exe` / `Antigravity IDE.exe` مباشرة عبر `GetFileVersionInfoW` وتفحص للقراءة فقط (مع تخزين مؤقت سريع) علامات العزل داخل `resources/bin/language_server.exe` ومجلد `~/.gemini` وأهداف مخزن الاعتماد.",
+          "s7_th_state": "الشارة",
+          "s7_th_meaning": "المعنى",
+          "s7_th_action": "الإجراء المقترح",
+          "s7_r1_s": "متوافق",
+          "s7_r1_m": "مطابق للنسخة المختبرة `v2.43.1` وجميع علامات العزل سليمة.",
+          "s7_r1_a": "آمن للاستخدام الطبيعي.",
+          "s7_r2_s": "أحدث — جرّب أولاً",
+          "s7_r2_m": "تم اكتشاف إصدار أحدث من Antigravity مع بقاء كل العلامات سليمة.",
+          "s7_r2_a": "جرّب تسجيل الدخول على بروفايل ثانوي واحد أولاً.",
+          "s7_r3_s": "متغيّر — تنبيه",
+          "s7_r3_m": "العلامات الأساسية موجودة لكن علامة ثانوية أو الإصدار أو هدف اعتماد تغيّر.",
+          "s7_r3_a": "راجع **الفحص والمساعدة** وجرّب بروفايلاً ثانوياً أولاً.",
+          "s7_r4_s": "غير متوافق",
+          "s7_r4_m": "علامة أساسية (`shouldBypassKeyring` أو `SSH_CONNECTION`) أو `language_server.exe` مفقودة.",
+          "s7_r4_a": "توقّف قبل تسجيل الدخول — تظهر نافذة تحذير تحمي جلستك.",
+          "s7_r5_s": "AG غير موجود",
+          "s7_r5_m": "لم يُعثر على ملف التشغيل في المسارات المعتادة.",
+          "s7_r5_a": "ثبّت Antigravity أو حدّد مسار ملف `.exe` من **الإعدادات والتخزين**.",
+          "s7_r6_s": "تحديث جارٍ",
+          "s7_r6_m": "العملية `antigravity-updater` تعمل حالياً.",
+          "s7_r6_a": "انتظر اكتمال التحديث قبل التشغيل أو النسخ أو النقل.",
+          "s7_p2": "افتح **الفحص والمساعدة** في أي وقت لمشاهدة حالة العلامات، وملاحظة `AntigravityHubAuthProvider`، وسجل النشاط، ورابط هذا الدليل، ومعلومات الترخيص. نصيحة بسيطة: قبل أي تحديث كبير خذ نسخة احتياطية سريعة وجرّب تسجيل الدخول في بروفايل ثانوي أولاً.",
+          "s7_cli_sum": "تفاصيل تقنية: خيارات سطر الأوامر (`ag_cli.py`)",
+          "s7_cli_th_cmd": "الأمر",
+          "s7_cli_th_desc": "الوظيفة",
+          "s7_cli_r1_d": "عرض البروفايلات المسجلة (مع `--folder` اختياري ومخرجات JSON).",
+          "s7_cli_r2_d": "مشغّل اختصار صامت مرتبط بالمعرّف الثابت للبروفايل.",
+          "s7_cli_r3_d": "تشغيل تدقيق البيئة والعزل للقراءة فقط.",
+          "s7_cli_r4_d": "فحص إصدار PE لبرنامج Antigravity ومؤشرات `language_server.exe`.",
+          "s7_cli_r5_d": "فحص اختصارات `.lnk` وإصلاحها بعد النقل أو إعادة التسمية.",
+          "s7_cli_r6_d": "أداة إصلاح صلاحيات DACL يستدعيها `Run-As-Admin.bat` فقط.",
+          "s7_cli_note": "تمرير `--folder <storage_root>` يتجاوز مجلد التخزين لذلك الأمر فقط دون تعديل `data\\settings.json`.",
+          "s8_title": "إصلاح الصلاحيات الاختياري (مسؤول)",
+          "s8_callout_t": "لا تشغّل الأداة أو Antigravity أبداً كمسؤول",
+          "s8_callout_b": "تعمل أداة `Multi-Antigravity` ونافذة Edge/Chrome و`Antigravity.exe` **دائماً** كمستخدم عادي. تشغيلها بصلاحيات مسؤول قد يقفل مجلد `data\\`، ويعطّل السحب والإفلات (UIPI)، ويمنح الطرفيات المدمجة صلاحيات خطرة، ويغيّر مسار `%USERPROFILE%`.",
+          "s8_p1": "الاستخدام العادي والعزل ووصلات NTFS (`mklink /J`) والاختصارات والنسخ الاحتياطي ونقل المحادثات لا تحتاج **أي** صلاحيات مسؤول.",
+          "s8_p2": "وإذا أقفلت أداة قديمة صلاحيات مجلد `data\\`، شغّل `Run-As-Admin.bat` (أو الزر المخصص في **الإعدادات والتخزين**). يلتقط الملف معرّف SID لحسابك العادي *قبل* نافذة UAC، ثم ينفّذ أمراً سريعاً `ag_cli.py --admin-repair --app-dir <dir> --target-user-sid <SID>` لإعادة صلاحيات DACL على مجلد `data\\` فقط ويُغلق فوراً.",
+          "sr_title": "العودة للتشغيل الأول، مسح الذاكرة والاستعادة",
+          "sr_p1": "تحفظ أداة `Multi-Antigravity` حالة التشغيل الأول والسجل والسجلات وذاكرة متصفح الواجهة داخل ملفات محلية فقط — دون أي مفاتيح في سجل ويندوز أو بيانات سحابية مخفية.",
+          "sr_h_locations": "أين تُحفظ حالة التشغيل الأول والذاكرة المؤقتة",
+          "sr_th_path": "المسار المحلي",
+          "sr_th_stores": "المحتوى",
+          "sr_r1_s": "مفتاح التشغيل الأول `\"onboarding_done\"` (`true` / `false`)، واللغة، والمظهر، ومكان التخزين، والتذكير بالنسخ، والتفضيلات.",
+          "sr_r2_s": "قائمة البروفايلات في وضع **بجانب الأداة (محمول)** (وإلا داخل `<Desktop>\\Multi-Antigravity-Data\\` أو المجلد المخصص).",
+          "sr_r3_s": "سجل نشاط الأداة (`manager.log`).",
+          "sr_r4_s": "ذاكرة المتصفح المؤقتة وتفضيلات نافذة Edge/Chrome المعزولة (`--app=`).",
+          "sr_r5_s": "سجل الخادم الاحتياطي (`server.log`) تحت `pythonw.exe` وسجل تشغيل الاختصارات (`cli-launch.log`).",
+          "sr_h_inapp": "إعادة الضبط من داخل الأداة (الإعدادات والتخزين ← إعادة الضبط ومسح الذاكرة المؤقتة)",
+          "sr_p_inapp": "افتح **الإعدادات والتخزين ← إعادة الضبط ومسح الذاكرة المؤقتة** واختر أحد الخيارات الثلاثة الواضحة:",
+          "sr_inapp_li1": "**إعادة إظهار شاشة الإعداد الأول (مع حفظ الإعدادات والبروفايلات):** يعيد ضبط `\"onboarding_done\"` إلى `false` داخل `data\\settings.json` دون حذف التفضيلات أو البروفايلات.",
+          "sr_inapp_li2": "**إعادة ضبط الإعدادات ومسح ذاكرة الواجهة (مع بقاء البروفايلات آمنة):** يعيد ضبط `data\\settings.json` ويمسح `%LOCALAPPDATA%\\Multi-Antigravity\\ui-profile\\` مع إبقاء `registry.json` و`profiles\\` كما هما.",
+          "sr_inapp_li3": "**مسح كامل لحالة الأداة والسجلات (مع بقاء البروفايلات آمنة):** يمسح أيضاً `data\\logs\\` و`%LOCALAPPDATA%\\Multi-Antigravity\\logs\\` دون المساس بمجلدات `profiles\\`.",
+          "sr_p_window_mode": "**سلوك نافذة التشغيل:** في وضع **نافذة تطبيق** (`--app=`) تغلق `Multi-Antigravity` نافذتها المعزولة تلقائياً لمسح `ui-profile\\` بأمان. وفي وضع **تبويب متصفح** عادي تبقي Chrome/Edge وتبويباتك الأخرى مفتوحة (أغلق تبويب الأداة أولاً إذا أردت مسح `ui-profile\\` يدوياً).",
+          "sr_h_manual": "الخطوات اليدوية البديلة (أغلق الأداة أولاً)",
+          "sr_man1_t": "أغلق Multi-Antigravity بالكامل",
+          "sr_man1_b": "اضغط **إغلاق** (أو أغلق نافذة `--app=` وانتظر بضع ثوانٍ حتى يتوقف الخادم المحلي).",
+          "sr_man2_t": "عدّل أو احذف ملفات حالة الأداة فقط",
+          "sr_man2_b": "لإعادة شاشة الإعداد فقط، افتح `data\\settings.json` وغيّر `\"onboarding_done\": false`. لإعادة ضبط الإعدادات وذاكرة الواجهة، احذف `data\\settings.json` و`%LOCALAPPDATA%\\Multi-Antigravity\\ui-profile\\`. ولمسح السجلات أيضاً أفرغ `data\\logs\\` و`%LOCALAPPDATA%\\Multi-Antigravity\\logs\\`.",
+          "sr_man3_t": "أعد التشغيل بشكل طبيعي",
+          "sr_man3_b": "اضغط مرتين على `Run-Multi-Antigravity.bat` لتفتح شاشة الإعداد الأول، ويمكنك إعادة ربط مجلد سطح المكتب أو المجلد المخصص عبر **ربط**.",
+          "sr_h_recovery": "إعادة التحميل والاستعادة (توضيح صريح)",
+          "sr_rec_th_case": "الحالة",
+          "sr_rec_th_outcome": "ما يحدث وكيفية الاستعادة",
+          "sr_rec1_c": "المجلد القديم `%USERPROFILE%\\AntigravityProfiles`",
+          "sr_rec1_o": "يُكتشف تلقائياً دون تعديل الأصل عبر خيار **استيراد القديمة** عند الإعداد أو من لوحة البروفايلات.",
+          "sr_rec2_c": "مجلد سطح المكتب أو المجلد المخصص",
+          "sr_rec2_o": "يبقى آمناً حتى لو حذفت مجلد الأداة أو أعدت تنزيلها. أعد ربطه من **الإعدادات والتخزين ← تغيير مجلد التخزين ← ربط** ثم اضغط **إصلاح الاختصارات**.",
+          "sr_rec3_c": "المجلد المحمول `data\\`",
+          "sr_rec3_o": "**يُفقد إذا حذفت مجلد الأداة بالكامل.** انسخ `data\\profiles\\` و`data\\registry.json` احتياطياً قبل حذف مجلد الأداة أو استبداله.",
+          "sr_rec4_c": "حذف `data\\settings.json` فقط",
+          "sr_rec4_o": "يعيد مؤشر التخزين مؤقتاً إلى **بجانب الأداة (محمول)** إلى أن تعيد ربط مجلد سطح المكتب أو المخصص عبر **ربط**؛ وتبقى بروفايلاتك سليمة على القرص.",
+          "sr_rec5_c": "استعادة مجلدات `p-*` اليتيمة",
+          "sr_rec5_o": "تعمل **فقط** عند فقدان `registry.json` أو تلفه (تستعيد `.bak` صالحاً أولاً ثم تفحص `profiles\\p-*`). أما إذا كان `registry.json` سليماً فيُحمّل كما هو.",
+          "sr_h_delete_note": "حذف البروفايلات القديمة والجديدة وتنظيف الاختصارات",
+          "sr_p_delete_note": "في الواجهة، يبدأ خيار **حذف ملفات البروفايل من القرص أيضاً** **غير محدد لجميع البروفايلات** (المدارة والخارجية/المستوردة)، وتتطلب البروفايلات الخارجية أو المستوردة **تأكيداً مزدوجاً**. كما يحذف الإجراء اختصارات `--launch-id` المدارة **و**اختصارات `.lnk` القديمة المطابقة التي تشير إلى مجلد البروفايل المحذوف.",
+          "sr_callout_t": "لا تحذف مجلد البروفايلات بالخطأ",
+          "sr_callout_b": "لا تحذف **أبداً** مجلد `profiles\\` (`data\\profiles\\` أو `Desktop\\Multi-Antigravity-Data\\` أو المجلد المخصص) إلا إذا كنت تقصد حذف تلك البروفايلات نهائياً.",
+          "s9_title": "حل المشكلات والأسئلة الشائعة",
+          "s9_q1": "ما زال تسجيل الدخول يظهر حسابي القديم.",
+          "s9_a1": "تأكّد أن البروفايل يعمل بوضع **عزل كامل (موصى به)** (`strict`) وافحص **الفحص والمساعدة** للتأكد من سلامة العلامات الأساسية. ظهور حسابات Google الحقيقية داخل **Chrome** أمر مقصود (للحفاظ على `LOCALAPPDATA` الحقيقي) — اختر الحساب المطلوب ببساطة. وإذا تذكّر تطبيق سطح المكتب جلسة أخرى، راجع ملاحظة `AntigravityHubAuthProvider` في **الفحص والمساعدة** وأغلق أي نافذة Antigravity مفتوحة.",
+          "s9_q2": "توقف اختصار سطح المكتب بعد نقل مجلد الأداة المحمولة.",
+          "s9_a2": "افتح `Multi-Antigravity` من موقعه الجديد ثم اضغط **إصلاح الاختصارات** في **الإعدادات والتخزين** (أو شغّل `python ag_cli.py --repair-shortcuts`). المعرّف `--launch-id` ثابت ويتم تحديث المسار فقط.",
+          "s9_q3": "يظهر البروفايل بحالة يعمل (مسؤول) ويمنع الحذف أو النسخ.",
+          "s9_a3": "لا يُظهر ويندوز دائماً سطر أوامر العمليات المرفوعة للمستخدم العادي، لذا تتوقف الأداة بأمان بدلاً من التخمين. أغلق نافذة Antigravity بشكل طبيعي (أو من مدير المهام) وانتظر ثوانٍ ليتحدث المؤشر.",
+          "s9_q4": "ظهر تحذير بأن `antigravity-updater` قيد التشغيل.",
+          "s9_a4": "يقوم Antigravity بالتحديث الآن. انتظر حتى ينتهي تماماً كي لا تتداخل الملفات أثناء التشغيل أو النسخ أو النقل.",
+          "s9_q5": "يفشل النسخ الاحتياطي أو النقل بسبب المساحة الحرة.",
+          "s9_a5": "لمنع الملفات الناقصة، تطلب الأداة مساحة حرة ≥ `1.2x` من حجم البيانات مضافاً إليها `512 MiB` (وتفحص **الطرفين** عند **النقل** لوجود نسختي أمان). وفّر مساحة إضافية أو اختر قرصاً أكبر من **الإعدادات والتخزين**.",
+          "s9_q6": "خيار مشاركة الإضافات الأساسية معطّل على وحدة USB.",
+          "s9_a6": "يحتاج هذا الخيار إلى وصلات NTFS (`mklink /J`). أقراص `exFAT` و`FAT32` لا تدعمها، لذا يُعطَّل تلقائياً. استخدم **إضافات مستقلة** أو انقل التخزين إلى قرص بنظام NTFS.",
+          "s9_q7": "تقول `Run-Multi-Antigravity.bat` إن Python غير موجود رغم عمل الأمر سابقاً.",
+          "s9_a7": "يضع ويندوز اختصاراً وهمياً بحجم `0` بايت داخل `WindowsApps` لمتجر Microsoft Store، فتتخطاه الأداة تلقائياً. ثبّت Python `3.10+` من `python.org` مع تفعيل **Add python.exe to PATH**.",
+          "s9_q8": "أصبح زر الإلغاء معطّلاً أثناء المرحلة 3 من النقل.",
+          "s9_a8": "هذا لحماية محادثاتك. في **المرحلة 3** تكون البيانات قد حُفظت في الوجهة وتُحوّل ملفات المصدر إلى `.move-quarantine/<tx_id>/`. إيقاف **إلغاء** مؤقتاً يمنع حذفاً جزئياً أو فهرساً غير متطابق. انتظر لحظة حتى تنتهي **المرحلة 4**.",
+          "s9_q9": "ما هي الشارة الكهرمانية للتذكير بالنسخ وكيف أتحكم بها؟",
+          "s9_a9": "تنبيه لطيف قابل للإغلاق يذكّرك بأن بروفايلاً لم يُنسخ احتياطياً منذ **7** أو **14** أو **30** يوماً. يعمل فقط عند فحص البيانات المحلية داخل الواجهة دون أي برنامج خلفي. يمكنك إخفاؤه أو ضبطه على **إيقاف** من **الإعدادات والتخزين**.",
+          "s9_q10": "هل يعمل `guide.html` دون Python (`file://`) وعبر `/guide.html?lang=...` وهل يحفظ اللغة والمظهر؟",
+          "s9_a10": "نعم. اضغط على `guide.html` مرتين ليفتح عبر `file://` بلا خادم Python وبلا إنترنت. وعند فتحه من داخل الأداة يُعرض عبر `/guide.html?lang=ar` (أو `en` / `fr`) مع nonce CSP لكل طلب، وعند تبديل اللغة يُحدَّث المعامل `?lang=` تلقائياً ليحتفظ باختيارك بعد تحديث الصفحة. كما تُحفظ اللغة والمظهر داخل `localStorage` المحمي بـ `try/catch`؛ وإذا قيد متصفحك `localStorage` على `file://` فسيعمل الدليل بسلاسة بالإعدادات الافتراضية.",
+          "s10_title": "الترخيص والحقوق",
+          "s10_p1": "برنامج `Multi-Antigravity` متاح المصدر للاستخدام غير التجاري (**source-available, non-commercial**) بموجب ترخيص **PolyForm Noncommercial License 1.0.0**. وهو **ليس** ترخيص OSI Open Source: يُسمح بالاستخدام الشخصي والبحث والتعليم والجمعيات والمؤسسات غير الربحية، بينما يتطلب أي استخدام تجاري إذناً منفصلاً من المؤلف.",
+          "s10_notice": "Required Notice: Copyright (c) 2026 Sizar-Dev (https://github.com/Sizar-Dev)",
+          "s10_link_author": "تطوير Sizar-Dev",
+          "s10_link_repo": "مستودع GitHub",
+          "s10_link_license": "PolyForm Noncommercial 1.0.0",
+          "footer_created": "تطوير",
+          "footer_repo": "مستودع GitHub",
+          "footer_license": "الترخيص"
+        }
+      };
+
+      const ALLOWED_EXTERNAL_URLS = {
+        author: "https://github.com/Sizar-Dev",
+        repo: "https://github.com/Sizar-Dev/multi-antigravity",
+        license: "https://polyformproject.org/licenses/noncommercial/1.0.0"
+      };
+
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const STORAGE_LANG_KEY = "ma_guide_lang";
+      const STORAGE_THEME_KEY = "ma_guide_theme";
+      const VALID_LANGS = ["en", "fr", "ar"];
+      const VALID_THEMES = ["dark", "light", "system"];
+
+      const SECTION_META = [
+        { id: "quick-start", tocKey: "toc_quick_start", icon: "zap" },
+        { id: "isolation",   tocKey: "toc_isolation",   icon: "shield" },
+        { id: "profiles",    tocKey: "toc_profiles",    icon: "users" },
+        { id: "storage",     tocKey: "toc_storage",     icon: "folder" },
+        { id: "backups",     tocKey: "toc_backups",     icon: "archive" },
+        { id: "transfer",    tocKey: "toc_transfer",    icon: "swap" },
+        { id: "compat",      tocKey: "toc_compat",      icon: "activity" },
+        { id: "admin",          tocKey: "toc_admin",          icon: "lock" },
+        { id: "reset-recovery", tocKey: "toc_reset_recovery", icon: "refresh" },
+        { id: "faq",            tocKey: "toc_faq",            icon: "help" },
+        { id: "license",        tocKey: "toc_license",        icon: "file" }
+      ];
+
+      const SWATCH_ITEMS = [
+        { id: "sky", key: "s3_sw_sky" },
+        { id: "indigo", key: "s3_sw_indigo" },
+        { id: "cyan", key: "s3_sw_cyan" },
+        { id: "green", key: "s3_sw_green" },
+        { id: "amber", key: "s3_sw_amber" },
+        { id: "orange", key: "s3_sw_orange" },
+        { id: "rose", key: "s3_sw_rose" },
+        { id: "graphite", key: "s3_sw_graphite" }
+      ];
+
+      let currentLang = "en";
+      let currentTheme = "dark";
+      let currentQuery = "";
+      let activeObserver = null;
+      let activeSpyScrollHandler = null;
+      let activeSpyRaf = 0;
+      let isApplyingFilter = false;
+
+      function safeGetStorage(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function safeSetStorage(key, val) {
+        try {
+          window.localStorage.setItem(key, val);
+        } catch (_) {
+          /* Ignore storage errors under strict file:// policies */
+        }
+      }
+
+      function formatWesternNumber(n) {
+        try {
+          const locale = currentLang === "ar" ? "ar-EG-u-nu-latn" : currentLang;
+          return new Intl.NumberFormat(locale).format(n);
+        } catch (_) {
+          return String(n);
+        }
+      }
+
+      function t(key) {
+        const dict = GUIDE_I18N[currentLang] || GUIDE_I18N.en;
+        return dict[key] !== undefined ? dict[key] : (GUIDE_I18N.en[key] || key);
+      }
+
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function svgIcon(name, className) {
+        const svg = document.createElementNS(SVG_NS, "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("stroke-width", "1.65");
+        svg.setAttribute("stroke-linecap", "round");
+        svg.setAttribute("stroke-linejoin", "round");
+        svg.setAttribute("aria-hidden", "true");
+        svg.setAttribute("class", className || "icon");
+
+        const paths = {
+          zap:      ["M13 2 3 14h8l-1 8 10-12h-8l1-8Z"],
+          shield:   ["M12 3 5 6v6c0 4.5 3.1 7.9 7 9 3.9-1.1 7-4.5 7-9V6l-7-3Z", "m9 12 2 2 4-4"],
+          users:    ["M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2", "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z", "M22 21v-2a4 4 0 0 0-3-3.87", "M16 3.13a4 4 0 0 1 0 7.75"],
+          folder:   ["M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"],
+          archive:  ["M3 5h18v4H3z", "M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9", "M10 13h4"],
+          swap:     ["M16 3l4 4-4 4", "M20 7H4", "M8 21l-4-4 4-4", "M4 17h16"],
+          activity: ["M3 12h4l3-7 4 14 3-7h4"],
+          lock:     ["M5 11h14v10H5z", "M8 11V7a4 4 0 0 1 8 0v4"],
+          refresh:  ["M21 12a9 9 0 1 1-2.6-6.4L21 8", "M21 3v5h-5"],
+          help:     ["M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z", "M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4", "M12 17h.01"],
+          file:     ["M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Z", "M14 2v6h6", "M8 13h8", "M8 17h5"],
+          check:    ["M20 6 9 17l-5-5"],
+          warn:     ["M12 3 2 20h20L12 3Z", "M12 9v4", "M12 17h.01"],
+          info:     ["M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z", "M12 16v-4", "M12 8h.01"],
+          chevron:  ["m9 18 6-6-6-6"],
+          up:       ["m18 15-6-6-6 6"],
+          ext:      ["M14 4h6v6", "M10 14 20 4", "M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"]
+        };
+
+        (paths[name] || paths.info).forEach(function (d) {
+          const p = document.createElementNS(SVG_NS, "path");
+          p.setAttribute("d", d);
+          svg.appendChild(p);
+        });
+        return svg;
+      }
+
+      /* Safe inline formatter: supports **bold**, *italic*, and `code` (wrapped in <bdi dir="ltr">)
+         strictly via createTextNode / createElement — zero raw HTML string parsing. */
+      function appendRichText(parent, text) {
+        if (!text) return;
+        const tokenRe = /(`[^`]+`|\*\*[^*]+\*\*|\*[^*\s][^*]*\*)/g;
+        let last = 0;
+        let match;
+        while ((match = tokenRe.exec(text)) !== null) {
+          if (match.index > last) {
+            parent.appendChild(document.createTextNode(text.slice(last, match.index)));
+          }
+          const tok = match[0];
+          if (tok.startsWith("`")) {
+            const bdi = document.createElement("bdi");
+            bdi.setAttribute("dir", "ltr");
+            const code = document.createElement("code");
+            code.className = "inline-code";
+            code.textContent = tok.slice(1, -1);
+            bdi.appendChild(code);
+            parent.appendChild(bdi);
+          } else if (tok.startsWith("**")) {
+            const strong = document.createElement("strong");
+            appendRichText(strong, tok.slice(2, -2));
+            parent.appendChild(strong);
+          } else {
+            const em = document.createElement("em");
+            appendRichText(em, tok.slice(1, -1));
+            parent.appendChild(em);
+          }
+          last = tokenRe.lastIndex;
+        }
+        if (last < text.length) {
+          parent.appendChild(document.createTextNode(text.slice(last)));
+        }
+      }
+
+      function makeRichEl(tag, className, text) {
+        const node = el(tag, className);
+        appendRichText(node, text);
+        return node;
+      }
+
+      function makeCallout(variant, titleKey, bodyKey) {
+        const box = el("div", "callout" + (variant ? " callout-" + variant : ""));
+        const iconName = variant === "ok" ? "check" : (variant === "warn" || variant === "danger" ? "warn" : "info");
+        const iconWrap = el("span", "callout-icon");
+        iconWrap.appendChild(svgIcon(iconName, "icon"));
+        const body = el("div", "callout-body");
+        if (titleKey) {
+          body.appendChild(makeRichEl("span", "callout-title", t(titleKey)));
+        }
+        body.appendChild(makeRichEl("span", "callout-text", t(bodyKey)));
+        box.appendChild(iconWrap);
+        box.appendChild(body);
+        return box;
+      }
+
+      function makeList(keys) {
+        const ul = el("ul");
+        keys.forEach(function (k) {
+          ul.appendChild(makeRichEl("li", "", t(k)));
+        });
+        return ul;
+      }
+
+      function makeSteps(items) {
+        const ol = el("ol", "step-list");
+        items.forEach(function (it, idx) {
+          const li = el("li", "step-item");
+          const num = el("span", "step-num" + (it.locked ? " step-num-locked" : ""), formatWesternNumber(idx + 1));
+          const body = el("div", "step-body");
+          body.appendChild(makeRichEl("strong", "", t(it.t)));
+          body.appendChild(makeRichEl("span", "", t(it.b)));
+          li.appendChild(num);
+          li.appendChild(body);
+          ol.appendChild(li);
+        });
+        return ol;
+      }
+
+      function makeDisclosure(summaryKey, contentBuilder, extraClass) {
+        const details = el("details", "disclosure" + (extraClass ? " " + extraClass : ""));
+        const summary = el("summary", "disclosure-summary");
+        const label = makeRichEl("span", "", t(summaryKey));
+        const chev = el("span", "disclosure-chevron");
+        chev.appendChild(svgIcon("chevron", "icon icon-sm"));
+        summary.appendChild(label);
+        summary.appendChild(chev);
+        const content = el("div", "disclosure-content");
+        contentBuilder(content);
+        details.appendChild(summary);
+        details.appendChild(content);
+        details.addEventListener("toggle", function () {
+          if (!isApplyingFilter && !details.open) {
+            details.removeAttribute("data-search-opened");
+          }
+        });
+        return details;
+      }
+
+      function makeTable(headers, rows) {
+        const wrap = el("div", "table-wrap");
+        const table = el("table");
+        const thead = el("thead");
+        const htr = el("tr");
+        headers.forEach(function (hk) {
+          const th = el("th", "", t(hk));
+          th.setAttribute("scope", "col");
+          htr.appendChild(th);
+        });
+        thead.appendChild(htr);
+        table.appendChild(thead);
+
+        const tbody = el("tbody");
+        rows.forEach(function (row) {
+          const tr = el("tr");
+          row.forEach(function (cell) {
+            const td = el("td");
+            if (typeof cell === "string") {
+              appendRichText(td, t(cell));
+            } else if (cell.literal) {
+              const bdi = document.createElement("bdi");
+              bdi.setAttribute("dir", "ltr");
+              const code = el("code", "inline-code", cell.literal);
+              bdi.appendChild(code);
+              td.appendChild(bdi);
+            } else if (cell.badge) {
+              td.appendChild(el("span", "badge badge-" + cell.badge, t(cell.key)));
+            } else if (cell.strong) {
+              td.appendChild(makeRichEl("strong", "", t(cell.strong)));
+            }
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+        table.appendChild(tbody);
+        wrap.appendChild(table);
+        return wrap;
+      }
+
+      function makeExternalLink(href, labelText, className) {
+        const a = el("a", className || "action-pill");
+        a.setAttribute("href", href);
+        a.setAttribute("target", "_blank");
+        a.setAttribute("rel", "noopener noreferrer");
+        a.appendChild(document.createTextNode(labelText));
+        a.appendChild(svgIcon("ext", "icon icon-sm"));
+        return a;
+      }
+
+      function makeSectionShell(meta, titleKey) {
+        const sec = el("section", "guide-section");
+        sec.setAttribute("id", meta.id);
+        sec.setAttribute("data-section-id", meta.id);
+        const hdr = el("div", "section-header");
+        const iconWrap = el("span", "section-icon");
+        iconWrap.appendChild(svgIcon(meta.icon, "icon icon-lg"));
+        const h2 = el("h2", "section-title", t(titleKey));
+        hdr.appendChild(iconWrap);
+        hdr.appendChild(h2);
+        sec.appendChild(hdr);
+        const prose = el("div", "prose");
+        sec.appendChild(prose);
+        return { sec: sec, prose: prose };
+      }
+
+      function appendSectionFooter(sec) {
+        const foot = el("div", "section-foot");
+        const top = el("a", "back-top");
+        top.setAttribute("href", "#top");
+        top.appendChild(svgIcon("up", "icon icon-sm"));
+        top.appendChild(document.createTextNode(t("back_top")));
+        foot.appendChild(top);
+        sec.appendChild(foot);
+      }
+
+      function buildHero() {
+        const hero = document.getElementById("hero-box");
+        hero.textContent = "";
+        hero.appendChild(el("h1", "", t("hero_title")));
+        hero.appendChild(makeRichEl("p", "hero-lead", t("hero_lead")));
+
+        const chips = el("div", "meta-chips");
+        const c1 = el("span", "chip");
+        c1.appendChild(el("bdi", "", t("hero_chip_os"))).setAttribute("dir", "ltr");
+        chips.appendChild(c1);
+
+        const c2 = el("span", "chip chip-ok");
+        c2.appendChild(svgIcon("check", "icon icon-sm"));
+        c2.appendChild(document.createTextNode(t("hero_chip_ag")));
+        chips.appendChild(c2);
+
+        chips.appendChild(el("span", "chip", t("hero_chip_offline")));
+
+        const c4 = el("span", "chip");
+        const b4 = el("bdi", "", t("hero_chip_langs"));
+        b4.setAttribute("dir", "ltr");
+        c4.appendChild(b4);
+        chips.appendChild(c4);
+
+        hero.appendChild(chips);
+
+        const acts = el("div", "hero-actions");
+        const a1 = el("a", "action-pill action-pill-primary", t("hero_cta_start"));
+        a1.setAttribute("href", "#quick-start");
+        const a2 = el("a", "action-pill", t("hero_cta_faq"));
+        a2.setAttribute("href", "#faq");
+        acts.appendChild(a1);
+        acts.appendChild(a2);
+        hero.appendChild(acts);
+      }
+
+      function buildToc() {
+        const list = document.getElementById("toc-list");
+        const chipNav = document.getElementById("chip-nav");
+        list.textContent = "";
+        chipNav.textContent = "";
+
+        SECTION_META.forEach(function (meta, idx) {
+          const li = el("li");
+          const a = el("a", "toc-link");
+          a.setAttribute("href", "#" + meta.id);
+          a.setAttribute("data-toc-id", meta.id);
+          if (idx === 0) a.setAttribute("aria-current", "true");
+          a.appendChild(svgIcon(meta.icon, "icon icon-sm"));
+          a.appendChild(el("span", "", t(meta.tocKey)));
+          li.appendChild(a);
+          list.appendChild(li);
+
+          const chip = el("a", "chip-nav-link", t(meta.tocKey));
+          chip.setAttribute("href", "#" + meta.id);
+          chip.setAttribute("data-toc-id", meta.id);
+          if (idx === 0) chip.setAttribute("aria-current", "true");
+          chipNav.appendChild(chip);
+        });
+      }
+
+      function buildSections() {
+        const main = document.getElementById("guide-main");
+        main.textContent = "";
+
+        /* 1. Quick Start */
+        let s = makeSectionShell(SECTION_META[0], "s1_title");
+        s.prose.appendChild(makeRichEl("p", "", t("s1_p1")));
+        s.prose.appendChild(el("h3", "", t("s1_h_onboard")));
+        s.prose.appendChild(makeSteps([
+          { t: "s1_step1_t", b: "s1_step1_b" },
+          { t: "s1_step2_t", b: "s1_step2_b" },
+          { t: "s1_step3_t", b: "s1_step3_b" }
+        ]));
+        s.prose.appendChild(el("h3", "", t("s1_h_window")));
+        s.prose.appendChild(makeRichEl("p", "", t("s1_p2")));
+        s.prose.appendChild(makeCallout("info", "s1_callout_t", "s1_callout_b"));
+        appendSectionFooter(s.sec);
+        main.appendChild(s.sec);
+
+        /* 2. Isolation */
+        s = makeSectionShell(SECTION_META[1], "s2_title");
+        s.prose.appendChild(makeRichEl("p", "", t("s2_p1")));
+        s.prose.appendChild(makeCallout("ok", "s2_callout_ok_t", "s2_callout_ok_b"));
+        s.prose.appendChild(makeDisclosure("s2_tech_sum", function (box) {
+          box.appendChild(makeList([
+            "s2_tech_li1", "s2_tech_li2", "s2_tech_li3",
+            "s2_tech_li4", "s2_tech_li5", "s2_tech_li6"
+          ]));
+        }));
+        s.prose.appendChild(makeCallout("warn", "s2_note_t", "s2_note_b"));
+        s.prose.appendChild(el("h3", "", t("s2_h_inspector")));
+        s.prose.appendChild(makeRichEl("p", "", t("s2_p_inspector")));
+        appendSectionFooter(s.sec);
+        main.appendChild(s.sec);
+
+        /* 3. Profiles & Shortcuts */
+        s = makeSectionShell(SECTION_META[2], "s3_title");
+        s.prose.appendChild(el("h3", "", t("s3_h_create")));
+        s.prose.appendChild(makeRichEl("p", "", t("s3_p1")));
+        const swRow = el("div", "swatch-row");
+        SWATCH_ITEMS.forEach(function (sw) {
+          const chip = el("span", "swatch-chip");
+          const dot = el("span", "swatch-dot");
+          dot.setAttribute("data-swatch", sw.id);
+          chip.appendChild(dot);
+          chip.appendChild(el("span", "", t(sw.key)));
+          swRow.appendChild(chip);
+        });
+        s.prose.appendChild(swRow);
+        s.prose.appendChild(makeRichEl("p", "", t("s3_p2")));
+        s.prose.appendChild(el("h3", "", t("s3_h_shortcuts")));
+        s.prose.appendChild(makeList(["s3_li1", "s3_li2", "s3_li3"]));
+        s.prose.appendChild(el("h3", "", t("s3_h_clone")));
+        s.prose.appendChild(makeRichEl("p", "", t("s3_p3")));
+        s.prose.appendChild(el("h3", "", t("s3_h_delete")));
+        s.prose.appendChild(makeRichEl("p", "", t("s3_p4")));
+        appendSectionFooter(s.sec);
+        main.appendChild(s.sec);
+
+        /* 4. Storage & Switching */
+        s = makeSectionShell(SECTION_META[3], "s4_title");
+        s.prose.appendChild(makeRichEl("p", "", t("s4_p1")));
+        s.prose.appendChild(makeTable(
+          ["s4_th_mode", "s4_th_path", "s4_th_note"],
+          [
+            [{ strong: "s4_r1_m" }, { literal: "<app_dir>\\data\\profiles\\" }, "s4_r1_n"],
+            [{ strong: "s4_r2_m" }, { literal: "<Desktop>\\Multi-Antigravity-Data\\profiles\\" }, "s4_r2_n"],
+            [{ strong: "s4_r3_m" }, { literal: "D:\\Multi-Antigravity\\profiles\\" }, "s4_r3_n"]
+          ]
+        ));
+        s.prose.appendChild(makeCallout("info", "s4_callout_t", "s4_callout_b"));
+        s.prose.appendChild(el("h3", "", t("s4_h_switch")));
+        s.prose.appendChild(makeRichEl("p", "", t("s4_p2")));
+        s.prose.appendChild(makeList(["s4_sw_li1", "s4_sw_li2", "s4_sw_li3", "s4_sw_li4"]));
+        s.prose.appendChild(makeRichEl("p", "", t("s4_p3")));
+        appendSectionFooter(s.sec);
+        main.appendChild(s.sec);
+
+        /* 5. Backups & Restore */
+        s = makeSectionShell(SECTION_META[4], "s5_title");
+        s.prose.appendChild(makeRichEl("p", "", t("s5_p1")));
+        s.prose.appendChild(el("h3", "", t("s5_h_how")));
+        s.prose.appendChild(makeList(["s5_li1", "s5_li2", "s5_li3", "s5_li4"]));
+        s.prose.appendChild(el("h3", "", t("s5_h_verify")));
+        s.prose.appendChild(makeRichEl("p", "", t("s5_p2")));
+        s.prose.appendChild(el("h3", "", t("s5_h_restore")));
+        s.prose.appendChild(makeRichEl("p", "", t("s5_p3")));
+        appendSectionFooter(s.sec);
+        main.appendChild(s.sec);
+
+        /* 6. Safe Chat Transfer */
+        s = makeSectionShell(SECTION_META[5], "s6_title");
+        s.prose.appendChild(makeRichEl("p", "", t("s6_p1")));
+        s.prose.appendChild(el("h3", "", t("s6_h_labels")));
+        s.prose.appendChild(makeList(["s6_li1", "s6_li2", "s6_li3", "s6_li4"]));
+        s.prose.appendChild(makeRichEl("p", "", t("s6_p2")));
+        s.prose.appendChild(el("h3", "", t("s6_h_phases")));
+        s.prose.appendChild(makeSteps([
+          { t: "s6_ph1_t", b: "s6_ph1_b" },
+          { t: "s6_ph2_t", b: "s6_ph2_b" },
+          { t: "s6_ph3_t", b: "s6_ph3_b", locked: true },
+          { t: "s6_ph4_t", b: "s6_ph4_b" }
+        ]));
+        s.prose.appendChild(makeDisclosure("s6_tech_sum", function (box) {
+          box.appendChild(makeList(["s6_tech_li1", "s6_tech_li2", "s6_tech_li3"]));
+        }));
+        appendSectionFooter(s.sec);
+        main.appendChild(s.sec);
+
+        /* 7. Compatibility Guard */
+        s = makeSectionShell(SECTION_META[6], "s7_title");
+        s.prose.appendChild(makeRichEl("p", "", t("s7_p1")));
+        s.prose.appendChild(makeTable(
+          ["s7_th_state", "s7_th_meaning", "s7_th_action"],
+          [
+            [{ badge: "ok", key: "s7_r1_s" }, "s7_r1_m", "s7_r1_a"],
+            [{ badge: "warn", key: "s7_r2_s" }, "s7_r2_m", "s7_r2_a"],
+            [{ badge: "warn", key: "s7_r3_s" }, "s7_r3_m", "s7_r3_a"],
+            [{ badge: "danger", key: "s7_r4_s" }, "s7_r4_m", "s7_r4_a"],
+            [{ badge: "danger", key: "s7_r5_s" }, "s7_r5_m", "s7_r5_a"],
+            [{ badge: "warn", key: "s7_r6_s" }, "s7_r6_m", "s7_r6_a"]
+          ]
+        ));
+        s.prose.appendChild(makeRichEl("p", "", t("s7_p2")));
+        s.prose.appendChild(makeDisclosure("s7_cli_sum", function (box) {
+          box.appendChild(makeTable(
+            ["s7_cli_th_cmd", "s7_cli_th_desc"],
+            [
+              [{ literal: "python ag_cli.py --list [--folder <dir>] [--json]" }, "s7_cli_r1_d"],
+              [{ literal: "pythonw ag_cli.py --launch-id p-xxxxxxxx [--folder <dir>]" }, "s7_cli_r2_d"],
+              [{ literal: "python ag_cli.py --doctor [--folder <dir>] [--json]" }, "s7_cli_r3_d"],
+              [{ literal: "python ag_cli.py --check-compat [--json]" }, "s7_cli_r4_d"],
+              [{ literal: "python ag_cli.py --repair-shortcuts [--folder <dir>]" }, "s7_cli_r5_d"],
+              [{ literal: "ag_cli.py --admin-repair --app-dir <dir> --target-user-sid <SID>" }, "s7_cli_r6_d"]
+            ]
+          ));
+          box.appendChild(makeRichEl("p", "", t("s7_cli_note")));
+        }));
+        appendSectionFooter(s.sec);
+        main.appendChild(s.sec);
+
+        /* 8. Admin Repair Helper */
+        s = makeSectionShell(SECTION_META[7], "s8_title");
+        s.prose.appendChild(makeCallout("danger", "s8_callout_t", "s8_callout_b"));
+        s.prose.appendChild(makeRichEl("p", "", t("s8_p1")));
+        s.prose.appendChild(makeRichEl("p", "", t("s8_p2")));
+        appendSectionFooter(s.sec);
+        main.appendChild(s.sec);
+
+        /* 9. Reset to First Run, Cache & Recovery */
+        s = makeSectionShell(SECTION_META[8], "sr_title");
+        s.prose.appendChild(makeRichEl("p", "", t("sr_p1")));
+        s.prose.appendChild(el("h3", "", t("sr_h_locations")));
+        s.prose.appendChild(makeTable(
+          ["sr_th_path", "sr_th_stores"],
+          [
+            [{ literal: "data\\settings.json" }, "sr_r1_s"],
+            [{ literal: "data\\registry.json (+ .bak / .lock)" }, "sr_r2_s"],
+            [{ literal: "data\\logs\\" }, "sr_r3_s"],
+            [{ literal: "%LOCALAPPDATA%\\Multi-Antigravity\\ui-profile\\" }, "sr_r4_s"],
+            [{ literal: "%LOCALAPPDATA%\\Multi-Antigravity\\logs\\" }, "sr_r5_s"]
+          ]
+        ));
+        s.prose.appendChild(el("h3", "", t("sr_h_inapp")));
+        s.prose.appendChild(makeRichEl("p", "", t("sr_p_inapp")));
+        s.prose.appendChild(makeList(["sr_inapp_li1", "sr_inapp_li2", "sr_inapp_li3"]));
+        s.prose.appendChild(makeRichEl("p", "", t("sr_p_window_mode")));
+        s.prose.appendChild(el("h3", "", t("sr_h_manual")));
+        s.prose.appendChild(makeSteps([
+          { t: "sr_man1_t", b: "sr_man1_b" },
+          { t: "sr_man2_t", b: "sr_man2_b" },
+          { t: "sr_man3_t", b: "sr_man3_b" }
+        ]));
+        s.prose.appendChild(el("h3", "", t("sr_h_recovery")));
+        s.prose.appendChild(makeTable(
+          ["sr_rec_th_case", "sr_rec_th_outcome"],
+          [
+            ["sr_rec1_c", "sr_rec1_o"],
+            ["sr_rec2_c", "sr_rec2_o"],
+            ["sr_rec3_c", "sr_rec3_o"],
+            ["sr_rec4_c", "sr_rec4_o"],
+            ["sr_rec5_c", "sr_rec5_o"]
+          ]
+        ));
+        s.prose.appendChild(el("h3", "", t("sr_h_delete_note")));
+        s.prose.appendChild(makeRichEl("p", "", t("sr_p_delete_note")));
+        s.prose.appendChild(makeCallout("warn", "sr_callout_t", "sr_callout_b"));
+        appendSectionFooter(s.sec);
+        main.appendChild(s.sec);
+
+        /* 10. Troubleshooting & FAQ */
+        s = makeSectionShell(SECTION_META[9], "s9_title");
+        const faqList = el("div", "faq-list");
+        for (let i = 1; i <= 10; i++) {
+          const qKey = "s9_q" + i;
+          const aKey = "s9_a" + i;
+          faqList.appendChild(makeDisclosure(qKey, function (box) {
+            box.appendChild(makeRichEl("p", "", t(aKey)));
+          }, "faq-item"));
+        }
+        s.prose.appendChild(faqList);
+        appendSectionFooter(s.sec);
+        main.appendChild(s.sec);
+
+        /* 11. License & Credits */
+        s = makeSectionShell(SECTION_META[10], "s10_title");
+        s.prose.appendChild(makeRichEl("p", "", t("s10_p1")));
+        const notice = el("div", "notice-box");
+        const nbdi = el("bdi", "", t("s10_notice"));
+        nbdi.setAttribute("dir", "ltr");
+        notice.appendChild(nbdi);
+        s.prose.appendChild(notice);
+        const links = el("div", "link-row");
+        links.appendChild(makeExternalLink(ALLOWED_EXTERNAL_URLS.author, t("s10_link_author"), "action-pill"));
+        links.appendChild(makeExternalLink(ALLOWED_EXTERNAL_URLS.repo, t("s10_link_repo"), "action-pill"));
+        links.appendChild(makeExternalLink(ALLOWED_EXTERNAL_URLS.license, t("s10_link_license"), "action-pill"));
+        s.prose.appendChild(links);
+        appendSectionFooter(s.sec);
+        main.appendChild(s.sec);
+      }
+
+      function buildFooter() {
+        const footer = document.getElementById("guide-footer");
+        footer.textContent = "";
+        const row = el("div", "footer-links");
+
+        const credit = el("span");
+        credit.appendChild(document.createTextNode(t("footer_created") + " "));
+        const authorA = el("a", "", "Sizar-Dev");
+        authorA.setAttribute("href", ALLOWED_EXTERNAL_URLS.author);
+        authorA.setAttribute("target", "_blank");
+        authorA.setAttribute("rel", "noopener noreferrer");
+        credit.appendChild(authorA);
+        row.appendChild(credit);
+
+        const repoA = el("a", "", t("footer_repo"));
+        repoA.setAttribute("href", ALLOWED_EXTERNAL_URLS.repo);
+        repoA.setAttribute("target", "_blank");
+        repoA.setAttribute("rel", "noopener noreferrer");
+        row.appendChild(repoA);
+
+        const licA = el("a", "", t("footer_license"));
+        licA.setAttribute("href", ALLOWED_EXTERNAL_URLS.license);
+        licA.setAttribute("target", "_blank");
+        licA.setAttribute("rel", "noopener noreferrer");
+        row.appendChild(licA);
+
+        footer.appendChild(row);
+
+        const note = el("div");
+        const bdi = el("bdi", "", t("s10_notice"));
+        bdi.setAttribute("dir", "ltr");
+        note.appendChild(bdi);
+        footer.appendChild(note);
+      }
+
+      function updateChromeLabels() {
+        document.title = t("doc_title");
+        document.documentElement.setAttribute("lang", currentLang);
+        document.documentElement.setAttribute("dir", currentLang === "ar" ? "rtl" : "ltr");
+
+        document.getElementById("skip-link").textContent = t("skip");
+        document.getElementById("toc-heading").textContent = t("nav_label");
+        document.getElementById("print-label").textContent = t("print");
+        document.getElementById("empty-title").textContent = t("empty_title");
+        document.getElementById("empty-body").textContent = t("empty_body");
+        document.getElementById("empty-reset").textContent = t("empty_reset");
+
+        document.getElementById("lang-group").setAttribute("aria-label", t("lang_aria"));
+        document.getElementById("theme-group").setAttribute("aria-label", t("theme_aria"));
+        document.getElementById("toc-sidebar").setAttribute("aria-label", t("aria_toc_sidebar"));
+        document.getElementById("toc-nav-desktop").setAttribute("aria-label", t("aria_nav_desktop"));
+        document.getElementById("mobile-toc-wrap").setAttribute("aria-label", t("aria_mobile_quick_nav"));
+        document.getElementById("chip-nav").setAttribute("aria-label", t("aria_nav_mobile"));
+
+        const sDesk = document.getElementById("search-desktop");
+        const sMob = document.getElementById("search-mobile");
+        sDesk.setAttribute("placeholder", t("search_placeholder"));
+        sMob.setAttribute("placeholder", t("search_placeholder"));
+        sDesk.setAttribute("aria-label", t("search_placeholder"));
+        sMob.setAttribute("aria-label", t("search_placeholder"));
+        document.getElementById("clear-desktop").setAttribute("aria-label", t("search_clear"));
+        document.getElementById("clear-mobile").setAttribute("aria-label", t("search_clear"));
+
+        document.querySelectorAll("[data-lang]").forEach(function (btn) {
+          btn.setAttribute("aria-pressed", btn.getAttribute("data-lang") === currentLang ? "true" : "false");
+        });
+
+        const themeNames = { dark: t("theme_dark"), light: t("theme_light"), system: t("theme_system") };
+        document.querySelectorAll("[data-theme-choice]").forEach(function (btn) {
+          const choice = btn.getAttribute("data-theme-choice");
+          btn.setAttribute("aria-pressed", choice === currentTheme ? "true" : "false");
+          btn.setAttribute("title", themeNames[choice] || choice);
+          btn.setAttribute("aria-label", themeNames[choice] || choice);
+        });
+      }
+
+      function applyTheme(choice) {
+        currentTheme = VALID_THEMES.indexOf(choice) !== -1 ? choice : "dark";
+        let resolved = currentTheme;
+        if (currentTheme === "system") {
+          const prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+          resolved = prefersLight ? "light" : "dark";
+        }
+        document.documentElement.setAttribute("data-theme", resolved);
+        document.querySelectorAll("[data-theme-choice]").forEach(function (btn) {
+          btn.setAttribute("aria-pressed", btn.getAttribute("data-theme-choice") === currentTheme ? "true" : "false");
+        });
+        safeSetStorage(STORAGE_THEME_KEY, currentTheme);
+      }
+
+      function setActiveToc(id) {
+        document.querySelectorAll("[data-toc-id]").forEach(function (link) {
+          if (link.getAttribute("data-toc-id") === id) {
+            link.setAttribute("aria-current", "true");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+      }
+
+      function normalizeSearchText(str) {
+        let out = String(str || "").toLowerCase().replace(/\u00a0/g, " ");
+        if (typeof out.normalize === "function") {
+          out = out.normalize("NFD").replace(/[\u0300-\u036f\u064b-\u065f\u0670]/g, "");
+        }
+        return out
+          .replace(/\u0640/g, "")
+          .replace(/\u0153/g, "oe")
+          .replace(/\u00e6/g, "ae")
+          .replace(/[\u0623\u0625\u0622\u0671]/g, "\u0627")
+          .replace(/\u0629/g, "\u0647")
+          .replace(/\u0649/g, "\u064a");
+      }
+
+      function setSearchStatusText(text) {
+        const sDeskStatus = document.getElementById("search-status");
+        const sMobStatus = document.getElementById("search-status-mobile");
+        if (sDeskStatus) sDeskStatus.textContent = text;
+        if (sMobStatus) sMobStatus.textContent = text;
+      }
+
+      function syncLangUrlParam(lang) {
+        try {
+          if (
+            window.location &&
+            String(window.location.protocol || "").startsWith("http") &&
+            window.history &&
+            typeof window.history.replaceState === "function"
+          ) {
+            const url = new URL(window.location.href);
+            url.searchParams.set("lang", lang);
+            window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+          }
+        } catch (_) {
+          /* Ignore URL update errors under restricted contexts */
+        }
+      }
+
+      function updateSpyFromScroll() {
+        activeSpyRaf = 0;
+        const sections = Array.prototype.filter.call(
+          document.querySelectorAll(".guide-section"),
+          function (sec) {
+            return !sec.classList.contains("is-hidden");
+          }
+        );
+        if (!sections.length) return;
+
+        const docEl = document.documentElement;
+        const scrollTop = window.scrollY || window.pageYOffset || 0;
+        if (scrollTop + window.innerHeight >= docEl.scrollHeight - 24) {
+          const lastId = sections[sections.length - 1].getAttribute("data-section-id");
+          if (lastId) setActiveToc(lastId);
+          return;
+        }
+
+        const vw = window.innerWidth || docEl.clientWidth || 1280;
+        const offsetY = vw <= 640 ? 128 : (vw <= 1039 ? 224 : 110);
+        let chosen = sections[0];
+        for (let i = 0; i < sections.length; i++) {
+          const rect = sections[i].getBoundingClientRect();
+          if (rect.top <= offsetY) {
+            chosen = sections[i];
+          } else {
+            break;
+          }
+        }
+        const cid = chosen.getAttribute("data-section-id");
+        if (cid) setActiveToc(cid);
+      }
+
+      function scheduleSpyUpdate() {
+        if (activeSpyRaf) return;
+        if (window.requestAnimationFrame) {
+          activeSpyRaf = window.requestAnimationFrame(updateSpyFromScroll);
+        } else {
+          updateSpyFromScroll();
+        }
+      }
+
+      function setupScrollSpy() {
+        if (activeObserver) {
+          activeObserver.disconnect();
+          activeObserver = null;
+        }
+        if (activeSpyScrollHandler) {
+          window.removeEventListener("scroll", activeSpyScrollHandler);
+          window.removeEventListener("resize", activeSpyScrollHandler);
+          activeSpyScrollHandler = null;
+        }
+        activeSpyScrollHandler = scheduleSpyUpdate;
+        window.addEventListener("scroll", activeSpyScrollHandler, { passive: true });
+        window.addEventListener("resize", activeSpyScrollHandler, { passive: true });
+        if ("IntersectionObserver" in window) {
+          activeObserver = new IntersectionObserver(scheduleSpyUpdate, {
+            rootMargin: "-12% 0px -60% 0px",
+            threshold: [0, 0.25]
+          });
+          document.querySelectorAll(".guide-section").forEach(function (sec) {
+            activeObserver.observe(sec);
+          });
+        }
+        updateSpyFromScroll();
+      }
+
+      function applyFilter(queryRaw) {
+        const raw = queryRaw || "";
+        currentQuery = raw.trim();
+        const q = normalizeSearchText(currentQuery);
+
+        const sDesk = document.getElementById("search-desktop");
+        const sMob = document.getElementById("search-mobile");
+        if (sDesk.value !== raw) sDesk.value = raw;
+        if (sMob.value !== raw) sMob.value = raw;
+
+        document.getElementById("clear-desktop").hidden = !currentQuery;
+        document.getElementById("clear-mobile").hidden = !currentQuery;
+
+        let visibleCount = 0;
+        const visibleIds = {};
+
+        isApplyingFilter = true;
+        try {
+          document.querySelectorAll(".guide-section").forEach(function (sec) {
+            const sid = sec.getAttribute("data-section-id");
+            if (!q) {
+              sec.classList.remove("is-hidden");
+              sec.querySelectorAll(".faq-item").forEach(function (item) {
+                item.classList.remove("is-hidden");
+              });
+              sec.querySelectorAll("details[data-search-opened]").forEach(function (d) {
+                d.open = false;
+                d.removeAttribute("data-search-opened");
+              });
+              visibleCount++;
+              visibleIds[sid] = true;
+              return;
+            }
+
+            if (sid === "faq") {
+              let faqMatches = 0;
+              sec.querySelectorAll(".faq-item").forEach(function (item) {
+                const hit = normalizeSearchText(item.textContent).indexOf(q) !== -1;
+                item.classList.toggle("is-hidden", !hit);
+                if (hit) {
+                  faqMatches++;
+                  if (!item.open) {
+                    item.setAttribute("data-search-opened", "1");
+                    item.open = true;
+                  }
+                } else if (item.hasAttribute("data-search-opened")) {
+                  item.open = false;
+                  item.removeAttribute("data-search-opened");
+                }
+              });
+              const headingHit = normalizeSearchText(sec.querySelector(".section-title").textContent).indexOf(q) !== -1;
+              const showFaq = faqMatches > 0 || headingHit;
+              sec.classList.toggle("is-hidden", !showFaq);
+              if (showFaq && faqMatches === 0) {
+                sec.querySelectorAll(".faq-item").forEach(function (item) {
+                  item.classList.remove("is-hidden");
+                });
+              }
+              if (showFaq) {
+                visibleCount++;
+                visibleIds[sid] = true;
+              }
+              return;
+            }
+
+            const hit = normalizeSearchText(sec.textContent).indexOf(q) !== -1;
+            sec.classList.toggle("is-hidden", !hit);
+            sec.querySelectorAll("details.disclosure").forEach(function (d) {
+              const content = d.querySelector(".disclosure-content");
+              const contentHit = hit && content && normalizeSearchText(content.textContent).indexOf(q) !== -1;
+              if (contentHit) {
+                if (!d.open) {
+                  d.setAttribute("data-search-opened", "1");
+                  d.open = true;
+                }
+              } else if (d.hasAttribute("data-search-opened")) {
+                d.open = false;
+                d.removeAttribute("data-search-opened");
+              }
+            });
+            if (hit) {
+              visibleCount++;
+              visibleIds[sid] = true;
+            }
+          });
+        } finally {
+          isApplyingFilter = false;
+        }
+
+        document.querySelectorAll("[data-toc-id]").forEach(function (link) {
+          const tid = link.getAttribute("data-toc-id");
+          link.classList.toggle("is-hidden", !visibleIds[tid]);
+        });
+
+        document.getElementById("empty-state").hidden = visibleCount > 0;
+        setSearchStatusText(
+          q ? t("search_count").replace("{count}", formatWesternNumber(visibleCount)) : ""
+        );
+        scheduleSpyUpdate();
+      }
+
+      function renderAll() {
+        updateChromeLabels();
+        buildHero();
+        buildToc();
+        buildSections();
+        buildFooter();
+        setupScrollSpy();
+        if (currentQuery) {
+          applyFilter(currentQuery);
+        } else {
+          setSearchStatusText("");
+          document.getElementById("empty-state").hidden = true;
+        }
+      }
+
+      function bindEvents() {
+        document.querySelectorAll("[data-lang]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const lang = btn.getAttribute("data-lang");
+            if (VALID_LANGS.indexOf(lang) === -1 || lang === currentLang) return;
+            currentLang = lang;
+            safeSetStorage(STORAGE_LANG_KEY, currentLang);
+            syncLangUrlParam(currentLang);
+            currentQuery = "";
+            renderAll();
+            applyFilter("");
+          });
+        });
+
+        document.querySelectorAll("[data-theme-choice]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            applyTheme(btn.getAttribute("data-theme-choice"));
+          });
+        });
+
+        document.getElementById("print-btn").addEventListener("click", function () {
+          window.print();
+        });
+
+        let printOpenStates = null;
+        window.addEventListener("beforeprint", function () {
+          if (!printOpenStates) {
+            printOpenStates = new WeakMap();
+          }
+          document.querySelectorAll("details").forEach(function (d) {
+            if (!printOpenStates.has(d)) {
+              printOpenStates.set(d, d.open);
+            }
+            d.open = true;
+          });
+        });
+        window.addEventListener("afterprint", function () {
+          if (!printOpenStates) return;
+          const saved = printOpenStates;
+          printOpenStates = null;
+          document.querySelectorAll("details").forEach(function (d) {
+            if (saved.has(d)) {
+              d.open = saved.get(d);
+            }
+          });
+        });
+
+        document.getElementById("search-desktop").addEventListener("input", function (e) {
+          applyFilter(e.target.value);
+        });
+        document.getElementById("search-mobile").addEventListener("input", function (e) {
+          applyFilter(e.target.value);
+        });
+        document.getElementById("clear-desktop").addEventListener("click", function () {
+          applyFilter("");
+          document.getElementById("search-desktop").focus();
+        });
+        document.getElementById("clear-mobile").addEventListener("click", function () {
+          applyFilter("");
+          document.getElementById("search-mobile").focus();
+        });
+        document.getElementById("empty-reset").addEventListener("click", function () {
+          applyFilter("");
+        });
+
+        if (window.matchMedia) {
+          const mq = window.matchMedia("(prefers-color-scheme: light)");
+          if (mq.addEventListener) {
+            mq.addEventListener("change", function () {
+              if (currentTheme === "system") applyTheme("system");
+            });
+          }
+        }
+      }
+
+      function init() {
+        let queryLang = null;
+        try {
+          const qp = new URLSearchParams(window.location.search || "");
+          queryLang = qp.get("lang");
+        } catch (_) {
+          queryLang = null;
+        }
+        const savedLang = safeGetStorage(STORAGE_LANG_KEY);
+        if (VALID_LANGS.indexOf(queryLang) !== -1) {
+          currentLang = queryLang;
+        } else if (VALID_LANGS.indexOf(savedLang) !== -1) {
+          currentLang = savedLang;
+        }
+        const savedTheme = safeGetStorage(STORAGE_THEME_KEY);
+        if (VALID_THEMES.indexOf(savedTheme) !== -1) {
+          currentTheme = savedTheme;
+        }
+        applyTheme(currentTheme);
+        bindEvents();
+        renderAll();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
