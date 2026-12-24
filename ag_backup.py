@@ -43,6 +43,7 @@ import secrets
 import shutil
 import sqlite3
 import tempfile
+import time
 from pathlib import Path
 from typing import Any, Callable
 from urllib.parse import quote
@@ -66,9 +67,12 @@ MIN_FREE_BUFFER_BYTES = 512 * 1024 * 1024  # 512 MiB
 DEFAULT_KEEP_COUNT = 7
 DEFAULT_FAILED_KEEP_COUNT = 5
 
-BACKUP_DIR_NAME_RE = re.compile(r"^\d{8}T\d{6}Z-[0-9a-f]{4}$")
+BACKUP_DIR_NAME_RE = re.compile(
+    r"^(?:backup-\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}-[0-9a-f]{4}|\d{8}T\d{6}Z-[0-9a-f]{4})$"
+)
 FAILED_BACKUP_PREFIX = "FAILED-backup-"
 PRE_RESTORE_SAFETY_PREFIX = "pre-restore-safety-"
+BACKUP_LOG_NAME = "backup.log"
 
 UUID_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
 UUID_BYTES_RE = re.compile(rb"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
@@ -386,9 +390,11 @@ def validate_backup_destination(
     return safety
 
 
-def _make_backup_folder_name() -> str:
-    """Return sortable UTC compact timestamp + 4 hex suffix: YYYYMMDDTHHMMSSZ-<4hex>."""
-    return f"{core.now_utc_compact()}-{secrets.token_hex(2)}"
+def _make_backup_folder_name(*, with_prefix: bool = True) -> str:
+    """Return readable local-time folder name + 4 hex suffix: backup-YYYY-MM-DD_HH-MM-SS-<4hex>."""
+    ts = dt.datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+    suffix = secrets.token_hex(2)
+    return f"backup-{ts}-{suffix}" if with_prefix else f"{ts}-{suffix}"
 
 
 def _safe_remove_confined(path: Path, allowed_root: Path) -> None:
@@ -516,6 +522,128 @@ def _copy_file_streaming(
         except OSError:
             pass
         raise
+
+
+def _copy_file_with_sha256(
+    src: Path,
+    dst: Path,
+    *,
+    cancel_check: CancelCheck | None = None,
+    on_bytes: Callable[[int], None] | None = None,
+) -> tuple[int, str]:
+    """
+    Fast single-pass copy + SHA-256 directly into the atomic `.partial` staging dir.
+    Avoids per-file temp/fsync/replace overhead and avoids reopening the destination
+    a second time for hashing; `manifest.json` is fsynced before final atomic rename.
+    """
+    if win.is_reparse_point(src):
+        raise ValidationError(f"Refused to copy reparse point: {src}")
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    h = hashlib.sha256()
+    bytes_copied = 0
+    try:
+        with src.open("rb") as f_in, dst.open("wb") as f_out:
+            while True:
+                _check_cancel(cancel_check)
+                chunk = f_in.read(COPY_CHUNK_BYTES)
+                if not chunk:
+                    break
+                f_out.write(chunk)
+                h.update(chunk)
+                n = len(chunk)
+                bytes_copied += n
+                if on_bytes is not None:
+                    on_bytes(n)
+        try:
+            shutil.copystat(src, dst, follow_symlinks=False)
+        except OSError:
+            pass
+        return bytes_copied, h.hexdigest()
+    except Exception:
+        try:
+            dst.unlink(missing_ok=True)
+        except OSError:
+            pass
+        raise
+
+
+def _append_backup_log(backup_root: Path, level: str, message: str) -> None:
+    """Append a timestamped UTF-8 line to `<backup_root>/backup.log` (best-effort)."""
+    try:
+        if not backup_root.is_dir() or win.is_reparse_point(backup_root):
+            return
+        log_path = ensure_confined_path(backup_root / BACKUP_LOG_NAME, backup_root, allow_root=False, reject_reparse=True)
+        ts = core.now_iso()
+        line = f"[{ts}] [{level.upper()}] {message}\n"
+        with log_path.open("a", encoding="utf-8", newline="\n") as fh:
+            fh.write(line)
+    except (OSError, ValidationError):
+        pass
+
+
+class _BackupProgressTracker:
+    """Throttled byte/file progress reporter emitting monotonic 0.02..0.96 updates."""
+
+    def __init__(
+        self,
+        on_progress: ProgressCallback | None,
+        *,
+        total_bytes: int,
+        total_files: int,
+        min_interval_s: float = 0.25,
+    ) -> None:
+        self._cb = on_progress
+        self.total_bytes = max(0, int(total_bytes))
+        self.total_files = max(0, int(total_files))
+        self.bytes_done = 0
+        self.files_done = 0
+        self._min_interval_s = max(0.05, float(min_interval_s))
+        self._last_emit = 0.0
+        self._last_frac = 0.0
+        self._label = "Starting backup..."
+
+    def set_label(self, label: str, *, force: bool = True) -> None:
+        self._label = label
+        if force:
+            self.emit(force=True)
+
+    def add_bytes(self, delta: int) -> None:
+        if delta > 0:
+            self.bytes_done += int(delta)
+            self.emit(force=False)
+
+    def file_done(self, size_bytes: int = 0, *, already_counted_bytes: bool = False) -> None:
+        self.files_done += 1
+        if not already_counted_bytes and size_bytes > 0:
+            self.bytes_done += int(size_bytes)
+        self.emit(force=False)
+
+    def _fraction(self) -> float:
+        if self.total_bytes > 0:
+            raw = min(1.0, self.bytes_done / self.total_bytes)
+        elif self.total_files > 0:
+            raw = min(1.0, self.files_done / self.total_files)
+        else:
+            raw = 0.0
+        frac = 0.02 + raw * 0.94
+        if frac < self._last_frac:
+            frac = self._last_frac
+        self._last_frac = min(0.96, frac)
+        return self._last_frac
+
+    def emit(self, *, force: bool = False) -> None:
+        if self._cb is None:
+            return
+        now = time.monotonic()
+        if not force and (now - self._last_emit) < self._min_interval_s:
+            return
+        self._last_emit = now
+        frac = self._fraction()
+        if self.total_files > 0:
+            msg = f"{self._label} ({self.files_done:,} / {self.total_files:,} files)"
+        else:
+            msg = self._label
+        self._cb(msg, frac)
 
 
 def is_sqlite_file(path: Path) -> bool:
@@ -1278,7 +1406,7 @@ def assert_target_closed(
 # ---------------------------------------------------------------------------
 
 
-def _estimate_gemini_source_bytes(
+def _estimate_gemini_source_stats(
     gemini_dir: Path,
     *,
     appdata_ag_dir: Path | None,
@@ -1288,14 +1416,16 @@ def _estimate_gemini_source_bytes(
     agents_skills_dir: Path | None,
     shortcuts_dir: Path | None,
     cancel_check: CancelCheck | None = None,
-) -> int:
-    """Estimate backup payload size skipping reparse points and excluded paths."""
-    total = 0
+) -> tuple[int, int]:
+    """Estimate backup payload (total_bytes, total_files) skipping reparse points and excluded paths."""
+    total_bytes = 0
+    total_files = 0
 
-    def _sum_tree(root: Path) -> int:
-        subtotal = 0
+    def _sum_tree(root: Path) -> tuple[int, int]:
+        sub_bytes = 0
+        sub_files = 0
         if not root.is_dir() or win.is_reparse_point(root):
-            return 0
+            return 0, 0
         stack = [root]
         while stack:
             _check_cancel(cancel_check)
@@ -1312,75 +1442,116 @@ def _estimate_gemini_source_bytes(
                         elif entry.is_file(follow_symlinks=False):
                             if not is_excluded_file_name(entry.name):
                                 try:
-                                    subtotal += entry.stat(follow_symlinks=False).st_size
+                                    sub_bytes += entry.stat(follow_symlinks=False).st_size
+                                    sub_files += 1
                                 except OSError:
                                     pass
             except OSError:
                 continue
-        return subtotal
+        return sub_bytes, sub_files
+
+    def _add_file(fp: Path) -> None:
+        nonlocal total_bytes, total_files
+        if fp.is_file() and not win.is_reparse_point(fp):
+            try:
+                total_bytes += fp.stat(follow_symlinks=False).st_size
+                total_files += 1
+            except OSError:
+                pass
 
     ag_dir = gemini_dir / "antigravity"
     if ag_dir.is_dir() and not win.is_reparse_point(ag_dir):
-        total += _sum_tree(ag_dir / "conversations")
-        sdb = ag_dir / "conversation_summaries.db"
-        if sdb.is_file() and not win.is_reparse_point(sdb):
-            total += sdb.stat(follow_symlinks=False).st_size
+        b, n = _sum_tree(ag_dir / "conversations")
+        total_bytes += b
+        total_files += n
+        _add_file(ag_dir / "conversation_summaries.db")
         try:
             for e in os.scandir(ag_dir):
                 low = e.name.lower()
                 if e.is_file(follow_symlinks=False) and not win.is_reparse_point(Path(e.path)):
-                    if low.startswith("agyhub_summaries_proto.pb") and not low.endswith(".pb.tmp"):
-                        total += e.stat(follow_symlinks=False).st_size
+                    if low.startswith("agyhub_summaries_proto.pb") and not low.endswith(".pb.tmp") and not is_excluded_file_name(e.name):
+                        try:
+                            total_bytes += e.stat(follow_symlinks=False).st_size
+                            total_files += 1
+                        except OSError:
+                            pass
         except OSError:
             pass
         for sub in AG_SUBDIRS:
-            total += _sum_tree(ag_dir / sub)
+            b, n = _sum_tree(ag_dir / sub)
+            total_bytes += b
+            total_files += n
 
     cfg_dir = gemini_dir / "config"
     if cfg_dir.is_dir() and not win.is_reparse_point(cfg_dir):
         for sub in CONFIG_SUBDIRS:
-            total += _sum_tree(cfg_dir / sub)
+            b, n = _sum_tree(cfg_dir / sub)
+            total_bytes += b
+            total_files += n
         cfg_files = list(CONFIG_FILES_NON_SECRET)
         if include_secrets_config:
             cfg_files.extend(CONFIG_FILES_SECRETS)
         for fn in cfg_files:
-            fp = cfg_dir / fn
-            if fp.is_file() and not win.is_reparse_point(fp):
-                total += fp.stat(follow_symlinks=False).st_size
+            _add_file(cfg_dir / fn)
 
     if include_ide:
         ide_dir = gemini_dir / "antigravity-ide"
         if ide_dir.is_dir() and not win.is_reparse_point(ide_dir):
             for sub in AG_IDE_SUBDIRS:
-                total += _sum_tree(ide_dir / sub)
+                b, n = _sum_tree(ide_dir / sub)
+                total_bytes += b
+                total_files += n
 
     if include_agents_skills and agents_skills_dir is not None:
-        total += _sum_tree(agents_skills_dir)
+        b, n = _sum_tree(agents_skills_dir)
+        total_bytes += b
+        total_files += n
 
     if shortcuts_dir is not None and shortcuts_dir.is_dir() and not win.is_reparse_point(shortcuts_dir):
         try:
             for e in os.scandir(shortcuts_dir):
                 if e.is_file(follow_symlinks=False) and e.name.lower().endswith(".lnk") and not win.is_reparse_point(Path(e.path)):
-                    total += e.stat(follow_symlinks=False).st_size
+                    try:
+                        total_bytes += e.stat(follow_symlinks=False).st_size
+                        total_files += 1
+                    except OSError:
+                        pass
         except OSError:
             pass
 
     for rel_src, _ in GEMINI_REFERENCE_FILES:
-        fp = gemini_dir / rel_src
-        if fp.is_file() and not win.is_reparse_point(fp):
-            try:
-                total += fp.stat(follow_symlinks=False).st_size
-            except OSError:
-                pass
+        _add_file(gemini_dir / rel_src)
     if appdata_ag_dir is not None and appdata_ag_dir.is_dir() and not win.is_reparse_point(appdata_ag_dir):
         for fn in APPDATA_REFERENCE_FILES:
             fp = appdata_ag_dir / fn
-            if fp.is_file() and not win.is_reparse_point(fp):
-                try:
-                    total += fp.stat(follow_symlinks=False).st_size
-                except OSError:
-                    pass
-    return total
+            if not is_excluded_file_name(fn):
+                _add_file(fp)
+    return total_bytes, total_files
+
+
+def _estimate_gemini_source_bytes(
+    gemini_dir: Path,
+    *,
+    appdata_ag_dir: Path | None,
+    include_secrets_config: bool,
+    include_ide: bool,
+    include_agents_skills: bool,
+    agents_skills_dir: Path | None,
+    shortcuts_dir: Path | None,
+    cancel_check: CancelCheck | None = None,
+) -> int:
+    """Estimate backup payload size skipping reparse points and excluded paths."""
+    total_bytes, _ = _estimate_gemini_source_stats(
+        gemini_dir,
+        appdata_ag_dir=appdata_ag_dir,
+        include_secrets_config=include_secrets_config,
+        include_ide=include_ide,
+        include_agents_skills=include_agents_skills,
+        agents_skills_dir=agents_skills_dir,
+        shortcuts_dir=shortcuts_dir,
+        cancel_check=cancel_check,
+    )
+    return total_bytes
 
 
 def _record_manifest_file(
@@ -1389,12 +1560,14 @@ def _record_manifest_file(
     file_path: Path,
     *,
     cancel_check: CancelCheck | None = None,
+    size: int | None = None,
+    sha256: str | None = None,
 ) -> None:
     resolved = ensure_confined_path(file_path, backup_root, allow_root=False, reject_reparse=True)
     rel = resolved.relative_to(backup_root.resolve(strict=False)).as_posix()
-    size = resolved.stat(follow_symlinks=False).st_size
-    digest = sha256_file(resolved, cancel_check=cancel_check)
-    files_map[rel] = {"size": int(size), "sha256": digest}
+    final_size = int(resolved.stat(follow_symlinks=False).st_size if size is None else size)
+    digest = sha256 if sha256 is not None else sha256_file(resolved, cancel_check=cancel_check)
+    files_map[rel] = {"size": final_size, "sha256": digest}
 
 
 def _copy_tree_into_backup(
@@ -1406,6 +1579,9 @@ def _copy_tree_into_backup(
     *,
     sqlite_online: bool = False,
     cancel_check: CancelCheck | None = None,
+    progress: _BackupProgressTracker | None = None,
+    log_root: Path | None = None,
+    log_prefix: str = "",
 ) -> None:
     """Copy a directory tree into backup staging with exclusions, reparse skip, and optional SQLite Online Backup."""
     if not src_root.is_dir() or win.is_reparse_point(src_root):
@@ -1438,25 +1614,48 @@ def _copy_tree_into_backup(
                 continue
             dst_f = ensure_confined_path(out_dir / fn, backup_stage_root, allow_root=False, reject_reparse=True)
             if sqlite_online and fn.lower().endswith(".db") and is_sqlite_file(src_f):
+                try:
+                    src_size = src_f.stat(follow_symlinks=False).st_size
+                except OSError:
+                    src_size = 0
                 rec = sqlite_online_backup(src_f, dst_f, cancel_check=cancel_check, run_quick_check=True)
                 _record_manifest_file(files_map, backup_stage_root, dst_f, cancel_check=cancel_check)
                 if rec.get("degraded"):
                     rel_db = dst_f.resolve(strict=False).relative_to(backup_stage_root.resolve(strict=False)).as_posix()
+                    reason = str(rec.get("reason", ""))
                     degraded_files.append(
                         {
                             "path": rel_db,
-                            "reason": rec.get("reason", ""),
+                            "reason": reason,
                             "method": rec.get("method", "degraded_sidecar_bundle"),
                             "sidecars_copied": list(rec.get("sidecars_copied") or []),
                         }
                     )
+                    if log_root is not None:
+                        _append_backup_log(log_root, "WARN", f"{log_prefix}DEGRADED SQLite backup for {rel_db}: {reason}")
                     for sc_name in rec.get("sidecars_copied") or []:
                         sc_path = dst_f.parent / sc_name
                         if sc_path.is_file():
                             _record_manifest_file(files_map, backup_stage_root, sc_path, cancel_check=cancel_check)
+                if progress is not None:
+                    progress.file_done(src_size, already_counted_bytes=False)
             else:
-                _copy_file_streaming(src_f, dst_f, cancel_check=cancel_check)
-                _record_manifest_file(files_map, backup_stage_root, dst_f, cancel_check=cancel_check)
+                copied_bytes, digest = _copy_file_with_sha256(
+                    src_f,
+                    dst_f,
+                    cancel_check=cancel_check,
+                    on_bytes=(progress.add_bytes if progress is not None else None),
+                )
+                _record_manifest_file(
+                    files_map,
+                    backup_stage_root,
+                    dst_f,
+                    cancel_check=cancel_check,
+                    size=copied_bytes,
+                    sha256=digest,
+                )
+                if progress is not None:
+                    progress.file_done(copied_bytes, already_counted_bytes=True)
 
 
 def _find_missing_root_dbs(ag_backup_dir: Path, *, prefix: str = "") -> list[str]:
@@ -1512,6 +1711,9 @@ def _backup_one_home_into_stage(
     agents_skills_dir: Path | None,
     shortcuts_dir: Path | None,
     cancel_check: CancelCheck | None = None,
+    progress: _BackupProgressTracker | None = None,
+    log_root: Path | None = None,
+    target_label: str = "main",
 ) -> dict[str, Any]:
     """Back up one .gemini home into target_stage_dir (inside backup_stage_root)."""
     ensure_confined_path(target_stage_dir, backup_stage_root, allow_root=True, reject_reparse=True)
@@ -1521,10 +1723,36 @@ def _backup_one_home_into_stage(
     ag_dst.mkdir(parents=True, exist_ok=True)
 
     entry_degraded_start = len(degraded_files)
+    log_prefix = f"[{target_label}] "
+
+    def _stage_label(section: str, log_msg: str | None = None) -> None:
+        if progress is not None:
+            progress.set_label(f"Backing up {target_label} — {section}", force=True)
+        if log_root is not None and log_msg:
+            _append_backup_log(log_root, "INFO", f"{log_prefix}{log_msg}")
+
+    def _copy_single(src_fp: Path, dst_fp: Path) -> None:
+        copied_bytes, digest = _copy_file_with_sha256(
+            src_fp,
+            dst_fp,
+            cancel_check=cancel_check,
+            on_bytes=(progress.add_bytes if progress is not None else None),
+        )
+        _record_manifest_file(
+            files_map,
+            backup_stage_root,
+            dst_fp,
+            cancel_check=cancel_check,
+            size=copied_bytes,
+            sha256=digest,
+        )
+        if progress is not None:
+            progress.file_done(copied_bytes, already_counted_bytes=True)
 
     # conversations/*.db
     conv_src = ag_src / "conversations"
     if conv_src.is_dir() and not win.is_reparse_point(conv_src):
+        _stage_label("conversations", "Backing up conversations/ (SQLite Online Backup)...")
         _copy_tree_into_backup(
             conv_src,
             ag_dst / "conversations",
@@ -1533,42 +1761,57 @@ def _backup_one_home_into_stage(
             degraded_files,
             sqlite_online=True,
             cancel_check=cancel_check,
+            progress=progress,
+            log_root=log_root,
+            log_prefix=log_prefix,
         )
 
     # conversation_summaries.db
     sdb_src = ag_src / "conversation_summaries.db"
     if sdb_src.is_file() and not win.is_reparse_point(sdb_src):
+        _stage_label("conversation_summaries.db", "Backing up conversation_summaries.db...")
+        try:
+            sdb_size = sdb_src.stat(follow_symlinks=False).st_size
+        except OSError:
+            sdb_size = 0
         sdb_dst = ensure_confined_path(ag_dst / "conversation_summaries.db", backup_stage_root, allow_root=False)
         if is_sqlite_file(sdb_src):
             rec = sqlite_online_backup(sdb_src, sdb_dst, cancel_check=cancel_check, run_quick_check=True)
             _record_manifest_file(files_map, backup_stage_root, sdb_dst, cancel_check=cancel_check)
             if rec.get("degraded"):
                 rel_db = sdb_dst.resolve(strict=False).relative_to(backup_stage_root.resolve(strict=False)).as_posix()
+                reason = str(rec.get("reason", ""))
                 degraded_files.append(
                     {
                         "path": rel_db,
-                        "reason": rec.get("reason", ""),
+                        "reason": reason,
                         "method": rec.get("method", "degraded_sidecar_bundle"),
                         "sidecars_copied": list(rec.get("sidecars_copied") or []),
                     }
                 )
+                if log_root is not None:
+                    _append_backup_log(log_root, "WARN", f"{log_prefix}DEGRADED SQLite backup for {rel_db}: {reason}")
                 for sc_name in rec.get("sidecars_copied") or []:
                     sc_path = sdb_dst.parent / sc_name
                     if sc_path.is_file():
                         _record_manifest_file(files_map, backup_stage_root, sc_path, cancel_check=cancel_check)
+            if progress is not None:
+                progress.file_done(sdb_size, already_counted_bytes=False)
         else:
             # Non-SQLite corrupt file: copy bytes and mark degraded explicitly
-            _copy_file_streaming(sdb_src, sdb_dst, cancel_check=cancel_check)
-            _record_manifest_file(files_map, backup_stage_root, sdb_dst, cancel_check=cancel_check)
+            _copy_single(sdb_src, sdb_dst)
             rel_db = sdb_dst.resolve(strict=False).relative_to(backup_stage_root.resolve(strict=False)).as_posix()
+            reason = "conversation_summaries.db failed is_sqlite_file() header/size check"
             degraded_files.append(
                 {
                     "path": rel_db,
-                    "reason": "conversation_summaries.db failed is_sqlite_file() header/size check",
+                    "reason": reason,
                     "method": "raw_invalid_header",
                     "sidecars_copied": [],
                 }
             )
+            if log_root is not None:
+                _append_backup_log(log_root, "WARN", f"{log_prefix}DEGRADED {rel_db}: {reason}")
 
     # agyhub_summaries_proto.pb* (STRICTLY excluding *.pb.tmp!)
     if ag_src.is_dir() and not win.is_reparse_point(ag_src):
@@ -1584,25 +1827,31 @@ def _backup_one_home_into_stage(
             if is_excluded_file_name(pb.name) or not pb.is_file() or win.is_reparse_point(pb):
                 continue
             dst_pb = ensure_confined_path(ag_dst / pb.name, backup_stage_root, allow_root=False)
-            _copy_file_streaming(pb, dst_pb, cancel_check=cancel_check)
-            _record_manifest_file(files_map, backup_stage_root, dst_pb, cancel_check=cancel_check)
+            _copy_single(pb, dst_pb)
 
     # 10 AG_SUBDIRS
     for sub in AG_SUBDIRS:
-        _copy_tree_into_backup(
-            ag_src / sub,
-            ag_dst / sub,
-            backup_stage_root,
-            files_map,
-            degraded_files,
-            sqlite_online=False,
-            cancel_check=cancel_check,
-        )
+        sub_src = ag_src / sub
+        if sub_src.is_dir() and not win.is_reparse_point(sub_src):
+            _stage_label(sub, f"Backing up {sub}/..." if sub in ("brain", "media_cas", "sidecar_data") else None)
+            _copy_tree_into_backup(
+                sub_src,
+                ag_dst / sub,
+                backup_stage_root,
+                files_map,
+                degraded_files,
+                sqlite_online=False,
+                cancel_check=cancel_check,
+                progress=progress,
+                log_root=log_root,
+                log_prefix=log_prefix,
+            )
 
     # .gemini/config/{projects,plugins,sidecars} + hooks.json + remote_plugin_sync_state.json + optional secrets
     cfg_src = gemini_src / "config"
     cfg_dst = target_stage_dir / "config"
     if cfg_src.is_dir() and not win.is_reparse_point(cfg_src):
+        _stage_label("config")
         cfg_dst.mkdir(parents=True, exist_ok=True)
         for sub in CONFIG_SUBDIRS:
             _copy_tree_into_backup(
@@ -1613,6 +1862,9 @@ def _backup_one_home_into_stage(
                 degraded_files,
                 sqlite_online=False,
                 cancel_check=cancel_check,
+                progress=progress,
+                log_root=log_root,
+                log_prefix=log_prefix,
             )
         cfg_files = list(CONFIG_FILES_NON_SECRET)
         if include_secrets_config:
@@ -1622,12 +1874,12 @@ def _backup_one_home_into_stage(
             fp = cfg_src / fn
             if fp.is_file() and not win.is_reparse_point(fp):
                 dst_fp = ensure_confined_path(cfg_dst / fn, backup_stage_root, allow_root=False)
-                _copy_file_streaming(fp, dst_fp, cancel_check=cancel_check)
-                _record_manifest_file(files_map, backup_stage_root, dst_fp, cancel_check=cancel_check)
+                _copy_single(fp, dst_fp)
 
     # Optional antigravity-ide/
     ide_src = gemini_src / "antigravity-ide"
     if include_ide and ide_src.is_dir() and not win.is_reparse_point(ide_src):
+        _stage_label("antigravity-ide", "Backing up legacy antigravity-ide/...")
         ide_dst = target_stage_dir / "antigravity-ide"
         for sub in AG_IDE_SUBDIRS:
             _copy_tree_into_backup(
@@ -1638,10 +1890,14 @@ def _backup_one_home_into_stage(
                 degraded_files,
                 sqlite_online=(sub == "conversations"),
                 cancel_check=cancel_check,
+                progress=progress,
+                log_root=log_root,
+                log_prefix=log_prefix,
             )
 
     # Optional ~/.agents/skills/
     if include_agents_skills and agents_skills_dir is not None and agents_skills_dir.is_dir() and not win.is_reparse_point(agents_skills_dir):
+        _stage_label("skills", "Copying ~/.agents/skills/...")
         _copy_tree_into_backup(
             agents_skills_dir,
             target_stage_dir / "agents_skills",
@@ -1650,6 +1906,9 @@ def _backup_one_home_into_stage(
             degraded_files,
             sqlite_online=False,
             cancel_check=cancel_check,
+            progress=progress,
+            log_root=log_root,
+            log_prefix=log_prefix,
         )
 
     # Optional Desktop shortcuts (.lnk only)
@@ -1664,8 +1923,7 @@ def _backup_one_home_into_stage(
             if sc.is_file() and not win.is_reparse_point(sc) and sc.name.lower().endswith(".lnk"):
                 sc_dst.mkdir(parents=True, exist_ok=True)
                 dst_sc = ensure_confined_path(sc_dst / sc.name, backup_stage_root, allow_root=False)
-                _copy_file_streaming(sc, dst_sc, cancel_check=cancel_check)
-                _record_manifest_file(files_map, backup_stage_root, dst_sc, cancel_check=cancel_check)
+                _copy_single(sc, dst_sc)
 
     # Reference-only non-auth state files
     ref_dst = target_stage_dir / "reference"
@@ -1675,8 +1933,7 @@ def _backup_one_home_into_stage(
         if fp.is_file() and not win.is_reparse_point(fp):
             ref_dst.mkdir(parents=True, exist_ok=True)
             dst_fp = ensure_confined_path(ref_dst / out_name, backup_stage_root, allow_root=False)
-            _copy_file_streaming(fp, dst_fp, cancel_check=cancel_check)
-            _record_manifest_file(files_map, backup_stage_root, dst_fp, cancel_check=cancel_check)
+            _copy_single(fp, dst_fp)
     if appdata_ag_dir is not None and appdata_ag_dir.is_dir() and not win.is_reparse_point(appdata_ag_dir):
         for fn in APPDATA_REFERENCE_FILES:
             _check_cancel(cancel_check)
@@ -1684,8 +1941,7 @@ def _backup_one_home_into_stage(
             if fp.is_file() and not win.is_reparse_point(fp) and not is_excluded_file_name(fn):
                 ref_dst.mkdir(parents=True, exist_ok=True)
                 dst_fp = ensure_confined_path(ref_dst / fn, backup_stage_root, allow_root=False)
-                _copy_file_streaming(fp, dst_fp, cancel_check=cancel_check)
-                _record_manifest_file(files_map, backup_stage_root, dst_fp, cancel_check=cancel_check)
+                _copy_single(fp, dst_fp)
 
     missing_prefix = f"{entry_label}:" if entry_label else ""
     root_missing = _find_missing_root_dbs(ag_dst, prefix=missing_prefix)
@@ -1860,7 +2116,8 @@ def _move_partial_to_failed(
     """Move a failed/cancelled .partial stage to FAILED-backup-* and cap old failed dirs."""
     if not partial_dir.exists() and not win.is_reparse_point(partial_dir):
         return None
-    failed_name = f"{FAILED_BACKUP_PREFIX}{backup_name}"
+    clean_failed_suffix = backup_name[7:] if backup_name.startswith("backup-") else backup_name
+    failed_name = f"{FAILED_BACKUP_PREFIX}{clean_failed_suffix}"
     failed_dir = backup_root / failed_name
     counter = 1
     while failed_dir.exists():
@@ -2026,8 +2283,9 @@ def create_backup(
     # Aggregate disk space preflight: sum(source_sizes) * 1.2 + 512 MiB
     _check_cancel(cancel_check)
     total_source_bytes = 0
+    total_source_files = 0
     for t in targets:
-        total_source_bytes += _estimate_gemini_source_bytes(
+        t_bytes, t_files = _estimate_gemini_source_stats(
             t["gemini"],
             appdata_ag_dir=t["appdata_ag"],
             include_secrets_config=include_secrets_config,
@@ -2037,20 +2295,25 @@ def create_backup(
             shortcuts_dir=t["shortcuts_dir"],
             cancel_check=cancel_check,
         )
+        total_source_bytes += t_bytes
+        total_source_files += t_files
     required_bytes = int(total_source_bytes * MIN_FREE_MARGIN_RATIO) + MIN_FREE_BUFFER_BYTES
     dest_abs.mkdir(parents=True, exist_ok=True)
     free_bytes = int(free_fn(dest_abs))
     if free_bytes < required_bytes:
-        raise InsufficientSpaceError(
+        msg = (
             f"Insufficient free space at backup destination '{dest_abs}': "
             f"need {core.human_size(required_bytes)} (1.2x + 512 MiB), "
             f"available {core.human_size(free_bytes)}."
         )
+        _append_backup_log(dest_abs, "ERROR", f"BACKUP BLOCKED (scope={clean_scope}): {msg}")
+        raise InsufficientSpaceError(msg)
 
-    backup_name = f"{folder_prefix}{_make_backup_folder_name()}"
+    backup_name = f"{folder_prefix}{_make_backup_folder_name(with_prefix=not bool(folder_prefix))}"
     partial_dir = ensure_confined_path(dest_abs / f"{backup_name}.partial", dest_abs, allow_root=False)
     final_dir = ensure_confined_path(dest_abs / backup_name, dest_abs, allow_root=False)
     created_at_utc = core.now_utc_iso()
+    started_at = time.monotonic()
 
     files_map: dict[str, dict[str, Any]] = {}
     degraded_files: list[dict[str, Any]] = []
@@ -2062,12 +2325,23 @@ def create_backup(
     if not resolved_ag_version:
         resolved_ag_version = core.VERIFIED_AG_VERSION
 
+    progress = _BackupProgressTracker(
+        on_progress,
+        total_bytes=total_source_bytes,
+        total_files=total_source_files,
+    )
+    _append_backup_log(
+        dest_abs,
+        "INFO",
+        f"Backup started (scope={clean_scope}) -> {final_dir} "
+        f"(est. {total_source_files:,} files, {core.human_size(total_source_bytes)})",
+    )
+
     try:
         partial_dir.mkdir(parents=True, exist_ok=False)
-        for idx, t in enumerate(targets):
+        for t in targets:
             _check_cancel(cancel_check)
-            if on_progress is not None:
-                on_progress(f"Backing up {t['profile_id']}...", idx / max(1, len(targets)))
+            progress.set_label(f"Backing up {t['profile_id']}...", force=True)
             stage_sub = partial_dir if not t["rel_root"] else ensure_confined_path(
                 partial_dir.joinpath(*t["rel_root"].split("/")),
                 partial_dir,
@@ -2088,6 +2362,9 @@ def create_backup(
                 agents_skills_dir=t["agents_skills"],
                 shortcuts_dir=t["shortcuts_dir"],
                 cancel_check=cancel_check,
+                progress=progress,
+                log_root=dest_abs,
+                target_label=t["profile_id"],
             )
             root_dbs_missing.extend(res["root_dbs_missing"])
             entries_meta.append(
@@ -2118,19 +2395,41 @@ def create_backup(
         }
 
         _check_cancel(cancel_check)
+        if on_progress is not None:
+            on_progress("Finalizing manifest.json...", 0.98)
         manifest_path = ensure_confined_path(partial_dir / "manifest.json", partial_dir, allow_root=False)
         core.atomic_write_json(manifest_path, manifest, make_backup=False, use_lock=False)
 
         _check_cancel(cancel_check)
         os.replace(partial_dir, final_dir)
+    except CancelledError:
+        # User explicitly cancelled: DELETE the partial folder cleanly (no FAILED-backup-* junk)
+        try:
+            _safe_remove_confined(partial_dir, dest_abs)
+        except (OSError, ValidationError):
+            pass
+        elapsed = time.monotonic() - started_at
+        _append_backup_log(
+            dest_abs,
+            "CANCELLED",
+            f"BACKUP CANCELLED ({backup_name}) after {elapsed:.1f}s — partial folder deleted cleanly.",
+        )
+        raise
     except Exception as exc:
-        # Move .partial -> FAILED-backup-*, SKIP healthy rotation, and cap failed dirs
-        _move_partial_to_failed(
+        # Real error/failure: preserve FAILED-backup-* + FAILURE_REASON.txt, SKIP healthy rotation
+        failed_dir = _move_partial_to_failed(
             partial_dir,
             dest_abs,
             backup_name,
             reason=f"{type(exc).__name__}: {exc}",
             failed_keep_count=failed_keep_count,
+        )
+        elapsed = time.monotonic() - started_at
+        extra = f" -> {failed_dir}" if failed_dir is not None else ""
+        _append_backup_log(
+            dest_abs,
+            "ERROR",
+            f"BACKUP FAILED ({backup_name}) after {elapsed:.1f}s: {type(exc).__name__}: {exc}{extra}",
         )
         raise
 
@@ -2144,6 +2443,22 @@ def create_backup(
     rotated: list[str] = []
     if rotate and not is_safety_snapshot:
         rotated = _rotate_healthy_backups(dest_abs, keep_count=keep_count)
+
+    elapsed = time.monotonic() - started_at
+    total_backed_bytes = sum(int(meta.get("size") or 0) for meta in files_map.values())
+    status_tag = "WARN" if degraded_files else "INFO"
+    degraded_note = f", degraded={len(degraded_files)}" if degraded_files else ""
+    _append_backup_log(
+        dest_abs,
+        status_tag,
+        f"BACKUP OK: {final_dir} ({len(files_map):,} files, {core.human_size(total_backed_bytes)}, "
+        f"{elapsed:.1f}s{degraded_note})",
+    )
+    if rotated:
+        _append_backup_log(dest_abs, "INFO", f"Rotated out old healthy backups: {', '.join(rotated)}")
+    if not is_safety_snapshot:
+        healthy_count = sum(1 for item in list_backups(dest_abs, include_safety=False))
+        _append_backup_log(dest_abs, "INFO", f"Healthy backups kept in destination: {healthy_count} (limit: {keep_count}).")
 
     if on_progress is not None:
         on_progress("Backup complete.", 1.0)

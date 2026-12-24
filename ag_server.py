@@ -1857,7 +1857,7 @@ class AppServer:
             raw = str(self.manager.settings.get("backup_root") or "").strip()
             if raw:
                 return Path(os.path.abspath(raw))
-            return (self.manager.storage_root / "backups").resolve(strict=False)
+            return (self.app_dir / "Backups").resolve(strict=False)
 
     def _resolve_target_endpoint(self, ref: str) -> tuple[str, Path, str | None]:
         """Resolve 'main' or immutable profile ID into (kind, home_path, profile_id_or_None)."""
